@@ -73,7 +73,7 @@ En esta sección se incorporará el código SQL de las políticas efectivamente 
 - Las credenciales se gestionarán mediante variables de entorno.
 - Las claves secretas no se expondrán en el navegador ni en el repositorio.
 - Las cuentas y los datos utilizados para las pruebas serán ficticios.
-- Las credenciales de evaluación se entregarán al profesor por correo electrónico.
+- Las credenciales de evaluación se entregarán a la profesora por correo electrónico.
 
 ## 4. Pruebas de rotura
 
