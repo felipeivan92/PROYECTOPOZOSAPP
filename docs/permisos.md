@@ -1,11 +1,13 @@
 
+
 # Permisos · Aqua Trace
 
 **Equipo:** 7  
 **Avance:** 8  
 **Responsable de seguridad:** Felipe Hernández  
-**Última actualización:** 28 de noviembre de 2026  
-**Estado:** Seguridad implementada en el código e integrada con el robustecimiento funcional. Pendiente de validación integral en Vercel y pruebas independientes de seguridad.
+**Última actualización:** 29 de noviembre de 2026  
+**Estado:** Seguridad implementada, integrada y verificada en Vercel Preview y Supabase. Pendiente de cierre de pruebas independientes y validación del despliegue definitivo.
+
 
 ## 1. Alcance
 
@@ -365,6 +367,9 @@ La implementación completa se encuentra en:
 
 Los bloques SQL anteriores documentan la implementación versionada. No deben ejecutarse nuevamente sobre una base de datos previamente configurada sin revisar su estado.
 
+
+- Realizar la revisión grupal antes de integrar los cambios hacia dev y main.
+
 ## 5. Gestión de credenciales
 
 - Las variables de entorno se administran fuera del repositorio.
@@ -373,12 +378,34 @@ Los bloques SQL anteriores documentan la implementación versionada. No deben ej
 - Las cookies de sesión utilizan los atributos HttpOnly, Secure y SameSite.
 - La administración de las cuentas de prueba corresponde a Felipe Hernández.
 - Los datos y las cuentas de evaluación son ficticios.
-- Las credenciales de evaluación se entregarán al profesor mediante correo electrónico.
-- La revisión independiente del repositorio y su historial en busca de secretos permanece pendiente.
+- Las credenciales de evaluación se entregarán a la profesora por correo electrónico.
+- La revisión independiente de credenciales expuestas permanece sujeta a la validación de su alcance y evidencias.
+
+### 5.1. Perfiles de evaluación
+
+| Perfil | Rol | Estado |
+| --- | --- | --- |
+| Analista Demo | Analista | Activo |
+| Analista B | Analista | Activo |
+| Supervisor Demo | Supervisor | Activo |
+
+La incorporación del segundo Analista permite
+comprobar el aislamiento de registros entre usuarios
+que poseen el mismo rol.
+
+Esta cuenta no constituye un nuevo rol ni modifica
+la matriz de permisos definida anteriormente.
+
+Evidencia:
+
+- [A8_25 - Configuración del segundo Analista](evidencias/avance8/A8_25_configuracion_analista_b.png)
 
 ## 6. Verificación técnica
 
 ### 6.1. Pruebas automatizadas de seguridad
+
+Durante el desarrollo inicial se ejecutaron las
+siguientes pruebas automatizadas:
 
 | Grupo | Ejecutadas | Aprobadas | Fallidas |
 | --- | --- | --- | --- |
@@ -387,52 +414,175 @@ Los bloques SQL anteriores documentan la implementación versionada. No deben ej
 | Autorización compartida | 9 | 9 | 0 |
 | Total | 24 | 24 | 0 |
 
-Ejecución de referencia:
+[Ejecución inicial de referencia](https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/46114376018)
 
-https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/46114376018
+Posteriormente se incorporaron dos pruebas adicionales
+para verificar el acceso autorizado al panel privado
+con los perfiles Analista y Supervisor.
+
+Estas pruebas fueron integradas mediante el PR 24.
 
 ### 6.2. Comprobaciones de base de datos
 
-El responsable de seguridad reportó 26 comprobaciones SQL aprobadas durante el desarrollo.
+Las comprobaciones SQL fueron realizadas directamente
+en Supabase por el responsable de seguridad.
 
-Estas comprenden verificaciones de permisos, restricciones, pertenencia de registros, roles operativos, resumen agregado y acceso anónimo.
+| Grupo | Ejecutadas | Aprobadas | Fallidas |
+| --- | --- | --- | --- |
+| RLS del Analista | 6 | 6 | 0 |
+| RLS del Supervisor | 10 | 10 | 0 |
+| Pertenencia y resumen operativo | 5 | 5 | 0 |
+| Acceso anónimo | 5 | 5 | 0 |
+| Total | 26 | 26 | 0 |
 
-La incorporación de las consultas y evidencias correspondientes al repositorio permanece pendiente.
+Las comprobaciones permitieron verificar:
+
+- Asignación automática de identidad y estado.
+- Creación de gestiones por el Analista.
+- Prevención de duplicados por folio.
+- Rechazo de eventos sin respaldo suficiente.
+- Aislamiento de registros entre analistas.
+- Restricciones de creación para el Supervisor.
+- Cierre y anulación de gestiones.
+- Conservación de la decisión original.
+- Rechazo de transiciones de estado inválidas.
+- Registro automático de campos de auditoría.
+- Prohibición de eliminación física.
+- Protección del acceso anónimo.
+- Disponibilidad del resumen operativo agregado.
+
+Las consultas y evidencias correspondientes se
+encuentran versionadas en el repositorio.
+
+| Consulta | Respaldo |
+| --- | --- |
+| [Pruebas del Analista](../db/prueba_01_analista.sql) | [A8_08](evidencias/avance8/A8_08_pruebas_RLS_analista.png) |
+| [Pruebas del Supervisor](../db/prueba_02_supervisor.sql) | [A8_09](evidencias/avance8/A8_09_pruebas_RLS_supervisor.png) |
+| [Pruebas de pertenencia](../db/prueba_03_pertenencia.sql) | [A8_10](evidencias/avance8/A8_10_pruebas_pertenencia_resumen.png) |
+| [Pruebas de acceso anónimo](../db/prueba_04_acceso_anonimo.sql) | [A8_11](evidencias/avance8/A8_11_pruebas_acceso_anonimo.png) |
+| [Verificación de integridad](../db/prueba_05_integridad.sql) | [A8_12](evidencias/avance8/A8_12_integridad_posterior_pruebas.png) |
+
+La verificación de integridad posterior a las pruebas
+confirmó la conservación de los perfiles originales,
+los eventos y las políticas RLS, sin gestiones
+temporales persistentes.
+
+Este resultado corresponde al momento de ejecución
+de las pruebas SQL, antes de incorporar las gestiones
+reales de evaluación y el segundo Analista.
+
+Las consultas se mantienen como respaldo histórico.
+No deben ejecutarse nuevamente en una base de datos
+compartida sin revisar sus condiciones de ejecución.
 
 ### 6.3. Integración funcional
 
-La rama de seguridad fue integrada en avance8/robustecimiento mediante el Pull Request número 23.
+La rama de seguridad fue integrada en
+avance8/robustecimiento mediante el Pull Request
+número 23.
 
-https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/23
+- [PR 23 - Integración de seguridad y robustecimiento](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/23)
 
-El responsable del robustecimiento informó 54 pruebas automatizadas aprobadas sobre la versión integrada.
+La versión integrada obtuvo inicialmente 54 pruebas
+automatizadas aprobadas.
 
-Las pruebas automatizadas utilizan servicios simulados y no sustituyen la validación integral con sesiones reales ni las pruebas independientes.
+Posteriormente, mediante el PR 24, se incorporaron
+las dos pruebas adicionales de acceso autorizado
+al panel privado.
 
-### 6.4. Verificaciones reales pendientes
+- [PR 24 - Integración del apoyo a seguridad](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/24)
 
-| Verificación | Estado |
-| --- | --- |
-| Existencia y permisos de resumen_gestiones en Supabase | Pendiente |
-| Acceso sin autenticación en Vercel | Pendiente |
-| Sesión real de Analista | Pendiente |
-| Sesión real de Supervisor | Pendiente |
-| Cierre de sesión y persistencia | Pendiente |
+El resultado de la ejecución posterior fue:
+
+| Ejecutadas | Aprobadas | Fallidas |
+| --- | --- | --- |
+| 56 | 56 | 0 |
+
+[Ejecución de GitHub Actions](https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/46211391672)
+
+Las 56 pruebas corresponden al conjunto integrado
+de seguridad y robustecimiento funcional.
+
+Las pruebas automatizadas utilizan servicios simulados
+y no sustituyen las verificaciones reales de integración
+ni las pruebas independientes del equipo.
+
+### 6.4. Verificaciones reales de integración
+
+El 28 de noviembre de 2026 se realizaron las
+verificaciones de funcionamiento en Supabase
+y Vercel Preview.
+
+| ID | Verificación | Resultado |
+| --- | --- | --- |
+| VI-01 | Existencia y permisos de resumen_gestiones | Aprobado |
+| VI-02 | Acceso sin autenticación | Aprobado |
+| VI-03 | Sesión real de Analista | Aprobado |
+| VI-04 | Sesión real de Supervisor | Aprobado |
+| VI-05 | Cierre de sesión y persistencia | Aprobado |
+
+| Ejecutadas | Aprobadas | Fallidas |
+| --- | --- | --- |
+| 5 | 5 | 0 |
+
+Se comprobó el funcionamiento de ambos roles,
+las restricciones de acceso, la persistencia
+de una gestión y sus campos de auditoría.
+
+La gestión utilizada durante las verificaciones
+conservó su folio y decisión original después
+del cierre y la anulación.
+
+La auditoría permite identificar al creador
+y al último usuario que actualizó la gestión.
+No constituye un historial completo de cambios.
+
+Documentos y respaldos:
+
+- [Verificación real de integración](verificacion_integracion.md)
+- [Índice de evidencias del Avance 8](evidencias/avance8/README.md)
+- [Verificación del resumen operativo](../db/prueba_06_resumen_operativo.sql)
+- [Verificación de persistencia y auditoría](../db/prueba_07_persistencia_auditoria.sql)
+
+Estas verificaciones corresponden al entorno Preview.
+La validación del despliegue definitivo de producción
+permanece pendiente.
 
 ## 7. Pruebas independientes de rotura
 
 **Responsable:** Pablo Urrutia.
 
-| Prueba | Resultado | Minuto del video |
+Las pruebas independientes son ejecutadas por
+un integrante distinto del responsable de implementar
+la seguridad.
+
+Al 29 de noviembre de 2026 existe un informe de
+ejecución en la rama avance8/pruebas-seguridad.
+
+Los siguientes resultados corresponden a lo reportado
+por el responsable de las pruebas y permanecen sujetos
+a revisión e integración definitiva.
+
+| Prueba | Resultado reportado | Minuto del video |
 | --- | --- | --- |
-| Acceder a una dirección interna sin iniciar sesión. | Pendiente de ejecución. | Pendiente |
-| Solicitar el registro de otro usuario modificando su identificador en la URL. | Pendiente de ejecución. | Pendiente |
-| Ejecutar una acción no permitida para el rol mediante una petición directa, sin utilizar la interfaz. | Pendiente de ejecución. | Pendiente |
-| Revisar el repositorio y su historial en busca de credenciales expuestas. | Pendiente de ejecución. | Pendiente |
+| PS-01. Acceder a una dirección interna sin iniciar sesión. | Redirección al inicio de sesión y HTTP 401 en la API. | Pendiente |
+| PS-02. Solicitar el registro de otro usuario modificando su identificador en la URL. | HTTP 200 para el propietario, HTTP 404 para otro Analista y HTTP 200 para el Supervisor. | Pendiente |
+| PS-03. Ejecutar una acción no permitida mediante una petición directa. | HTTP 403 ante una solicitud de creación realizada por el Supervisor. | Pendiente |
+| PS-04. Revisar el repositorio y su historial en busca de credenciales expuestas. | Sin secretos detectados dentro del alcance revisado. Pendiente de validar la cobertura del historial. | Pendiente |
 
-Cada prueba debe ser ejecutada por un integrante distinto de quien implementó la funcionalidad evaluada.
+Los resultados definitivos deberán respaldarse
+con las evidencias correspondientes y los minutos
+reales del video de demostración.
 
-Los resultados deben corresponder a observaciones reales. Los fallos detectados deben documentarse, corregirse o declararse como pendientes.
+La revisión de archivos visibles y plantillas de
+variables de entorno no constituye por sí sola una
+comprobación exhaustiva de todo el historial Git.
+
+No se considerarán cerradas estas pruebas hasta
+revisar sus resultados, evidencias y limitaciones.
+
+Los fallos detectados deberán documentarse,
+corregirse o declararse como pendientes.
 
 ## 8. Responsabilidades
 
@@ -443,15 +593,38 @@ Los resultados deben corresponder a observaciones reales. Los fallos detectados 
 | Edgar Romero | Pruebas independientes de robustez funcional. |
 | Pablo Urrutia | Pruebas independientes de seguridad. |
 
-Las modificaciones se realizan en ramas de trabajo independientes y se integran mediante Pull Requests sujetos a revisión.
+Las modificaciones se realizan en ramas de trabajo
+independientes y se integran mediante Pull Requests
+sujetos a revisión.
 
-## 9. Actividades pendientes
+## 9. Seguimiento de actividades
 
-- Confirmar la configuración real de Supabase.
-- Verificar el funcionamiento de ambos roles en Vercel.
-- Comprobar el cierre de sesión y la persistencia.
-- Incorporar las evidencias de seguridad pendientes.
-- Completar la bitácora de IA.
-- Ejecutar las cuatro pruebas independientes de seguridad.
-- Incorporar el video de demostración y su enlace desde el README.
-- Realizar la revisión grupal antes de integrar los cambios hacia dev y main.
+### Actividades completadas
+
+- [x] Implementación de autenticación.
+- [x] Implementación de autorización compartida.
+- [x] Definición de roles y permisos.
+- [x] Implementación de políticas RLS.
+- [x] Verificación de permisos y restricciones en Supabase.
+- [x] Integración con el robustecimiento funcional.
+- [x] Ejecución de pruebas automatizadas.
+- [x] Verificación de ambos roles en Vercel Preview.
+- [x] Verificación de cierre de sesión y persistencia.
+- [x] Incorporación de evidencias de seguridad.
+- [x] Versionamiento de consultas SQL.
+- [x] Documentación de resultados de integración.
+- [x] Habilitación de perfiles para pruebas independientes.
+
+### Actividades pendientes
+
+- [ ] Completar la bitácora de IA de seguridad.
+- [ ] Revisar e integrar los resultados de las pruebas independientes.
+- [ ] Validar el alcance de la revisión del historial Git.
+- [ ] Incorporar los minutos reales del video de seguridad.
+- [ ] Incorporar el enlace al video desde el README.
+- [ ] Completar la revisión grupal.
+- [ ] Verificar las variables de entorno de producción.
+- [ ] Revisar el acceso a despliegues anteriores.
+- [ ] Integrar los cambios hacia dev y main.
+- [ ] Validar el despliegue definitivo de producción.
+- [ ] Entregar las credenciales de evaluación por correo electrónico a la profesora.
