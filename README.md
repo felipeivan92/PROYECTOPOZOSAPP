@@ -61,48 +61,181 @@ El supervisor o jefatura responsable del servicio de monitoreo de Unisource vali
 
 
 
+
+
 ## Cómo se instala y se ejecuta
 
-La PoC permite registrar una gestión sobre un evento de ejemplo, con acción, resultado y comentario, y obtener un folio vinculado al evento. El backend valida la solicitud y permite guardar únicamente cuando el evento tiene respaldo suficiente.
+La versión correspondiente al Avance 8 amplía la
+prueba de concepto desarrollada durante el Avance 7.
 
-1. Clona este repositorio y abre una terminal en su raíz.
-2. Instala Node.js 24. El proyecto usa sus módulos incorporados.
-3. Ejecuta `npm run dev` y abre <http://127.0.0.1:3000>. La app crea `aqua-local.sqlite` con dos eventos ficticios. Este modo funciona sin credenciales.
-4. Para verificar los casos de backend y persistencia, ejecuta `npm test`.
+La aplicación permite registrar decisiones sobre
+eventos ficticios de monitoreo, consultar gestiones
+y realizar cambios de estado según los permisos
+del usuario autenticado.
 
-**Caso exitoso.** Selecciona el evento 7001, elige «Validar evento» y «Sin ticket», escribe «Se revisó la lectura de ejemplo» y presiona «Guardar gestión». La pantalla indica el evento y el folio del registro.
+### Arquitectura actual
 
-**Caso de error.** Elige el evento 7002. La pantalla muestra «Pendiente» y «Se requieren antecedentes adicionales para continuar». El guardado queda deshabilitado. Los pasos para repetir el rechazo enviando una petición directa al backend y comprobar el almacenamiento están en [la evidencia de arquitectura](docs/arquitectura.md#evidencia).
+| Componente | Tecnología |
+| --- | --- |
+| Interfaz de usuario | HTML, CSS y JavaScript |
+| Backend | Node.js 24 |
+| Servicios de aplicación | Vercel Functions |
+| Base de datos | PostgreSQL mediante Supabase |
+| Autenticación | Supabase Auth |
+| Seguridad de datos | Políticas RLS y permisos por columna |
+| Control de versiones | GitHub |
+| Pruebas automatizadas | Node.js y GitHub Actions |
+| Despliegue | Vercel |
 
-### Publicación de la PoC
+La interfaz envía las solicitudes al servidor,
+donde se verifican la sesión, el rol del usuario
+y las reglas de validación correspondientes.
 
-- **Dirección pública en Vercel:** https://proyecto-pozos-app.vercel.app
-- **Video de 1 a 2 minutos:** https://drive.google.com/file/d/18-KrztY35g75AMe-iVTkiagLQ9COtO_B/view
+Supabase mantiene las restricciones de integridad
+y las políticas de acceso sobre los registros.
 
-Pasos para publicar:
+### Preparación del entorno
 
-1. Crea una base exclusiva para la demo en [Turso](https://docs.turso.tech/) y ejecuta las sentencias de [src/datos.sql](src/datos.sql) en su consola SQL. El script se puede volver a ejecutar y conserva los registros ya creados.
-2. Importa el repositorio en Vercel. Selecciona la raíz del repositorio, el preset `Other`, Node.js 24 y `main` como rama de producción. El archivo `vercel.json` indica dónde están los archivos públicos.
-3. En las variables de entorno de Vercel, para **Production**, configura `TURSO_DATABASE_URL` (URL de la base de demo) y `TURSO_AUTH_TOKEN` (token servidor de esa base con permisos de escritura). `.env.example` enumera las variables. El código del navegador no las usa.
-4. Una vez integrado el PR de `dev` a `main`, abre el dominio de producción en incógnito. Si pide cuenta de Vercel, revisa la protección de ese despliegue. Prueba en producción el éxito y el error, contrasta el folio con la base y agrega este enlace y el del video al README.
+1. Clonar el repositorio.
+2. Instalar Node.js 24.
+3. Configurar un entorno de demostración en Supabase.
+4. Revisar los archivos SQL del directorio db.
+5. Configurar las variables de entorno en Vercel.
+6. Habilitar las cuentas ficticias de evaluación.
+7. Ejecutar las pruebas automatizadas.
 
-Para el video, muestra la URL abierta en incógnito, guarda una gestión del evento 7001 y muestra su folio. Luego intenta guardar con el comentario vacío para mostrar el error debajo del campo. Puedes cerrar mostrando el bloqueo del evento 7002. Graba la pantalla y explica el recorrido con tu voz.
+Los archivos de implementación de la base de datos son:
+
+- [Esquema inicial](db/001_esquema_inicial.sql)
+- [Seguridad y validaciones](db/002_seguridad_y_validaciones.sql)
+
+Estos archivos están destinados a configurar un
+entorno nuevo. No deben ejecutarse nuevamente
+sobre una base de datos existente sin revisar
+previamente su configuración.
+
+### Variables de entorno
+
+| Variable | Descripción |
+| --- | --- |
+| SUPABASE_URL | Dirección del proyecto Supabase. |
+| SUPABASE_PUBLISHABLE_KEY | Clave publicable utilizada por el servidor para conectarse a Supabase. |
+
+Las variables se configuran en Vercel para los
+entornos Preview y Production.
+
+Los valores de configuración y las credenciales
+de evaluación no se incorporan al repositorio.
+
+La aplicación utiliza la sesión del usuario para
+realizar las operaciones sujetas a las políticas RLS.
+
+El archivo [.env.example](.env.example) contiene
+los nombres de las variables de referencia.
+
+Las variables de Turso pertenecen a la arquitectura
+anterior del Avance 7 y se mantienen como referencia
+histórica.
+
+### Ejecución de pruebas automatizadas
+
+Desde una terminal ubicada en la raíz del repositorio,
+utilizando Node.js 24, ejecutar:
+
+```bash
+npm test
+```
+
+Las pruebas verifican los mecanismos de autenticación,
+autorización, validación de datos y operaciones
+sobre las gestiones.
+
+También se ejecutan mediante GitHub Actions.
+
+El comando npm run dev corresponde al servidor
+local de la arquitectura anterior del Avance 7.
+
+Este modo no representa actualmente el entorno
+integrado de autenticación y seguridad del Avance 8.
+
+Para evaluar el funcionamiento real de la versión
+actual se utiliza la aplicación desplegada en
+Vercel y conectada a Supabase.
+
+### Publicación de la aplicación
+
+- **Dominio de producción:** https://proyecto-pozos-app.vercel.app
+- **Rama de producción:** main
+- **Entorno de integración:** Vercel Preview
+
+La publicación definitiva del Avance 8 se realizará
+mediante la integración de las ramas de trabajo
+hacia dev y posteriormente hacia main.
+
+Una vez publicada, la aplicación deberá permitir
+el acceso a su página de inicio de sesión sin
+requerir una cuenta de Vercel.
+
+El acceso al panel interno requiere una cuenta
+autorizada de Aqua Trace.
+
+La validación definitiva de producción permanece
+pendiente hasta completar la integración del equipo.
+
+### Evaluación de la aplicación
+
+La evaluación utiliza exclusivamente cuentas
+y datos ficticios.
+
+| Rol | Operaciones permitidas |
+| --- | --- |
+| Analista | Registrar y consultar sus propias gestiones. |
+| Supervisor | Consultar todas las gestiones, cerrar y anular registros. |
+
+Ambos roles pueden consultar el resumen operativo
+agregado.
+
+Las credenciales de evaluación se entregan
+directamente a la profesora por correo electrónico.
+
+No se incluyen contraseñas, tokens de acceso ni
+claves secretas en el repositorio.
 
 ## En qué estado está
 
-El proyecto se encuentra en una etapa inicial de desarrollo. Actualmente se cuenta con:
+El proyecto cuenta con los siguientes avances:
 
-- definición del desafío y propuesta de valor;
-- alcance preliminar;
-- identificación de usuarios y beneficiarios;
-- caso de uso principal;
-- maqueta digital preliminar;
-- roadmap inicial;
-- estructura preliminar de datos;
-- prototipo navegable de fidelidad media del flujo principal;
-- repositorio organizado para continuar el desarrollo.
+- Definición del desafío y propuesta de valor.
+- Identificación de usuarios y beneficiarios.
+- Alcance preliminar y roadmap.
+- Historias de usuario y wireframes.
+- Prototipo navegable del flujo principal.
+- Diseño de prueba de usuarios.
+- Arquitectura de la prueba de concepto.
+- Registro y persistencia de gestiones.
+- Operaciones de consulta, cierre y anulación.
+- Validación de datos en el formulario,
+  servidor y base de datos.
+- Autenticación y gestión de sesiones.
+- Autorización según roles y pertenencia.
+- Políticas RLS y permisos por columna.
+- Resumen operativo y campos de auditoría.
+- Pruebas automatizadas.
+- Verificaciones reales de integración.
 
-La PoC del Avance 7 implementa un registro de gestión con una base de demostración. El alcance restante del MVP continúa en diseño.
+El alcance actual se concentra en el objeto GESTION
+y sus tablas asociadas, de acuerdo con los requisitos
+del Avance 8.
+
+El resto de las funcionalidades propuestas para el MVP
+continúa en etapas posteriores de desarrollo.
+
+El desarrollo integrado fue verificado en Vercel
+Preview y Supabase.
+
+La revisión de las pruebas independientes y la
+publicación definitiva permanecen pendientes.
+
 
 ## Quiénes la desarrollan
 
