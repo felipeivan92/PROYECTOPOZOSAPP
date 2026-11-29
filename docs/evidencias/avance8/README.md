@@ -1,7 +1,7 @@
 
 # Evidencias - Avance 8
 
-**Proyecto:** Aqua Trace
+**Proyecto:** Aqua Trace  
 **Equipo:** 7
 
 En esta carpeta se reúnen las evidencias de las pruebas
@@ -9,7 +9,7 @@ realizadas durante el desarrollo del Avance 8.
 
 El objetivo es respaldar el funcionamiento de la aplicación,
 los controles de seguridad y las verificaciones realizadas
-por los integrantes del equipo.
+durante el proceso de desarrollo e integración.
 
 ## 1. Seguridad y autenticación
 
@@ -24,7 +24,91 @@ utilizando GitHub Actions y Node.js 24.
 | [A8_03](A8_03_pruebas_proteccion_panel.png) | Resumen de pruebas integradas de seguridad. |
 | [A8_04](A8_04_resultados_integrados_seguridad.png) | Resultados de las quince pruebas automatizadas. |
 
-## 2. Apoyo a seguridad
+Estas evidencias corresponden a etapas iniciales del
+desarrollo y se conservan como respaldo histórico.
+
+## 2. Seguridad y políticas RLS en Supabase
+
+Las siguientes evidencias respaldan la implementación
+de permisos y las comprobaciones SQL realizadas
+directamente en Supabase.
+
+| Evidencia | Descripción |
+| --- | --- |
+| [A8_05](A8_05_politicas_RLS_implementadas.png) | Políticas RLS implementadas en la base de datos. |
+| [A8_06](A8_06_permisos_por_columna.png) | Permisos de acceso y modificación por columna. |
+| [A8_07](A8_07_controles_seguridad_supabase.png) | Verificación de controles de seguridad. |
+| [A8_08](A8_08_pruebas_RLS_analista.png) | Resultado de las seis pruebas SQL del Analista. |
+| [A8_09](A8_09_pruebas_RLS_supervisor.png) | Resultado de las diez pruebas SQL del Supervisor. |
+| [A8_10](A8_10_pruebas_pertenencia_resumen.png) | Cinco pruebas de pertenencia y resumen operativo. |
+| [A8_11](A8_11_pruebas_acceso_anonimo.png) | Cinco pruebas de acceso anónimo. |
+| [A8_12](A8_12_integridad_posterior_pruebas.png) | Verificación de integridad posterior a las pruebas. |
+| [A8_13](A8_13_pruebas_autorizacion_compartida.png) | Pruebas de autorización compartida. |
+
+### Resultados de pruebas SQL
+
+| Grupo de pruebas | Ejecutadas | Aprobadas |
+| --- | --- | --- |
+| Analista | 6 | 6 |
+| Supervisor | 10 | 10 |
+| Pertenencia y resumen | 5 | 5 |
+| Acceso anónimo | 5 | 5 |
+| Total | 26 | 26 |
+
+### Consultas SQL respaldadas
+
+- [Pruebas del Analista](../../../db/prueba_01_analista.sql)
+- [Pruebas del Supervisor](../../../db/prueba_02_supervisor.sql)
+- [Pruebas de pertenencia](../../../db/prueba_03_pertenencia.sql)
+- [Pruebas de acceso anónimo](../../../db/prueba_04_acceso_anonimo.sql)
+- [Verificación de integridad](../../../db/prueba_05_integridad.sql)
+- [Verificación del resumen operativo](../../../db/prueba_06_resumen_operativo.sql)
+- [Verificación de persistencia y auditoría](../../../db/prueba_07_persistencia_auditoria.sql)
+
+Las consultas se conservan como respaldo de las
+comprobaciones originales. Algunas dependen de las
+cuentas ficticias y condiciones iniciales del entorno.
+
+No deben ejecutarse nuevamente sobre una base de datos
+compartida sin revisar previamente sus condiciones
+y los posibles efectos sobre los datos existentes.
+
+## 3. Verificación real de integración
+
+Las siguientes evidencias corresponden a las
+verificaciones realizadas en Vercel Preview y Supabase.
+
+| Evidencia | Verificación | Descripción |
+| --- | --- | --- |
+| [A8_14](A8_14_verificacion_resumen_operativo.png) | VI-01 | Configuración y permisos del resumen operativo. |
+| [A8_15A](A8_15A_acceso_sin_autenticacion.png) | VI-02 | Protección del panel sin sesión. |
+| [A8_15B](A8_15B_api_sin_autenticacion.png) | VI-02 | Rechazo del acceso no autenticado a la API. |
+| [A8_15C](A8_15C_archivo_privado_no_disponible.png) | VI-02 | Archivo HTML privado no disponible públicamente. |
+| [A8_16](A8_16_sesion_analista.png) | VI-03 | Inicio de sesión con perfil Analista. |
+| [A8_17](A8_17_registro_gestion_real.png) | VI-03 | Registro real de gestión y actualización del resumen operativo. |
+| [A8_19](A8_19_sesion_supervisor.png) | VI-04 | Inicio de sesión con perfil Supervisor. |
+| [A8_20](A8_20_cierre_gestion.png) | VI-04 | Cierre de la gestión. |
+| [A8_21](A8_21_anulacion_gestion.png) | VI-04 | Anulación lógica de la gestión. |
+| [A8_22](A8_22_cierre_sesion.png) | VI-05 | Protección posterior al cierre de sesión. |
+| [A8_23](A8_23_persistencia_datos.png) | VI-05 | Persistencia de la gestión y campos de auditoría. |
+
+La numeración A8_18 no corresponde a un archivo
+independiente, debido a que la actualización del
+resumen operativo se encuentra respaldada en A8_17.
+
+### Resultados de integración
+
+| Verificación | Resultado |
+| --- | --- |
+| VI-01 - Resumen operativo | Aprobado |
+| VI-02 - Acceso sin autenticación | Aprobado |
+| VI-03 - Sesión de Analista | Aprobado |
+| VI-04 - Sesión de Supervisor | Aprobado |
+| VI-05 - Cierre de sesión y persistencia | Aprobado |
+
+[Consultar documento completo de verificación](../../verificacion_integracion.md)
+
+## 4. Apoyo a seguridad e integración
 
 Después de integrar el desarrollo de Felipe con el de Omar,
 se incorporaron dos pruebas adicionales para comprobar
@@ -33,29 +117,47 @@ privado cuando cuentan con una sesión y un perfil autorizado.
 
 | Evidencia | Descripción |
 | --- | --- |
-| [AS_01](AS_01_pruebas_acceso_autorizado.png) | Resultado de las dos nuevas pruebas de acceso autorizado y de las 56 pruebas automatizadas aprobadas. |
+| [AS_01](AS_01_pruebas_acceso_autorizado.png) | Pruebas adicionales de acceso autorizado. |
+| [A8_24](A8_24_integracion_apoyo_seguridad.png) | Respaldo de la integración del apoyo a seguridad. |
+| [A8_25](A8_25_configuracion_analista_b.png) | Configuración del segundo Analista para pruebas independientes. |
 
-### Resultado de las pruebas
+### Resultado de las pruebas automatizadas
 
 | Ejecutadas | Aprobadas | Fallidas |
 | --- | --- | --- |
 | 56 | 56 | 0 |
 
-Ejecución de GitHub Actions:
+[Ejecución de GitHub Actions posterior al PR 24](https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/46211391672)
 
-https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/46170121687
+## 5. Resumen de respaldos
 
-## 3. Evidencias pendientes
+| Grupo | Imágenes |
+| --- | --- |
+| Seguridad y autenticación | 4 |
+| Seguridad y políticas RLS | 9 |
+| Verificación real de integración | 11 |
+| Apoyo a seguridad e integración | 3 |
+| Total | 27 |
 
-Queda pendiente incorporar las capturas de las
-comprobaciones SQL realizadas por Felipe, junto con
-las verificaciones de integración en Supabase y Vercel.
+Las pruebas automatizadas, las comprobaciones SQL
+y las verificaciones reales corresponden a diferentes
+niveles de evaluación y se presentan por separado.
 
-También se incorporarán las evidencias correspondientes
-a las pruebas independientes de robustecimiento funcional
-y seguridad, una vez que sean ejecutadas.
+## 6. Pruebas independientes del equipo
 
-## 4. Documentos relacionados
+Las evidencias correspondientes a las pruebas
+independientes de robustecimiento funcional y seguridad
+se documentan por separado.
+
+| Responsable | Actividad |
+| --- | --- |
+| Edgar Romero | Pruebas independientes funcionales. |
+| Pablo Urrutia | Pruebas independientes de seguridad. |
+
+Sus resultados se incorporarán mediante las ramas
+y los Pull Requests correspondientes.
+
+## 7. Documentos relacionados
 
 - [Permisos y seguridad](../../permisos.md)
 - [Robustecimiento funcional](../../robustecimiento.md)
@@ -63,12 +165,19 @@ y seguridad, una vez que sean ejecutadas.
 - [Bitácora de IA de seguridad](../../bitacora-ia/avance8-seguridad.md)
 - [Bitácora de IA de robustecimiento](../../bitacora-ia/avance8-robustecimiento.md)
 
-## 5. Consideraciones
+## 8. Consideraciones
 
-Las pruebas automatizadas utilizan entornos simulados
-y no reemplazan las pruebas reales de integración ni
-las pruebas independientes exigidas en el Avance 8.
+Las pruebas automatizadas no reemplazan las pruebas
+reales de integración ni las pruebas independientes
+exigidas en el Avance 8.
+
+Las verificaciones reales fueron realizadas en
+Vercel Preview. La validación definitiva del entorno
+de producción deberá efectuarse antes de la entrega.
 
 Las evidencias deben corresponder a pruebas efectivamente
 realizadas y no deben contener contraseñas, tokens
 ni claves secretas.
+
+Los registros ficticios generados durante las pruebas
+deben conservarse como respaldo.
