@@ -271,4 +271,108 @@ Equipo N° 7:
 
 ## Avance 7 · Arquitectura y prueba de concepto
 
+
+- [Video de la prueba de concepto del Avance 7](https://drive.google.com/file/d/18-KrztY35g75AMe-iVTkiagLQ9COtO_B/view)
+
+## Avance 8 · Robustecimiento funcional, seguridad y permisos
+
+El Avance 8 amplía la acción principal de la prueba
+de concepto, incorporando controles de validación,
+operaciones completas sobre el dato y mecanismos
+de seguridad según los roles del sistema.
+
+El objeto evaluado corresponde a GESTION y sus
+tablas asociadas: perfil y evento.
+
+### Parte A. Robustecimiento funcional
+
+- Operaciones de creación, consulta, actualización
+  y anulación lógica de gestiones.
+- Validación de datos en tres capas.
+- Control de solicitudes duplicadas.
+- Manejo de errores y estados de la interfaz.
+- Conservación de los datos ingresados ante errores.
+- Pruebas independientes de robustecimiento.
+
+[Documento de robustecimiento funcional](docs/robustecimiento.md)
+
+### Parte B. Seguridad y permisos
+
+- Autenticación mediante Supabase Auth.
+- Protección de rutas internas.
+- Autorización en el servidor.
+- Verificación de rol y pertenencia.
+- Políticas de seguridad a nivel de fila (RLS).
+- Permisos mínimos por columna.
+- Control de transiciones de estado.
+- Conservación de los registros y campos de auditoría.
+- Pruebas independientes de seguridad.
+
+[Documento de permisos y seguridad](docs/permisos.md)
+
+### Resultados técnicos
+
+| Tipo de verificación | Ejecutadas | Aprobadas |
+| --- | --- | --- |
+| Pruebas automatizadas integradas | 56 | 56 |
+| Comprobaciones SQL de seguridad | 26 | 26 |
+| Verificaciones reales de integración | 5 | 5 |
+
+Las verificaciones reales fueron realizadas en
+Vercel Preview y Supabase con cuentas y datos ficticios.
+
+Estos resultados corresponden a diferentes niveles
+de comprobación y no sustituyen las pruebas
+independientes requeridas por la pauta.
+
+[Ejecución de GitHub Actions](https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/46211391672)
+
+### Documentación y evidencias
+
+| Documento | Enlace |
+| --- | --- |
+| Reglas de validación y robustecimiento | [Consultar](docs/robustecimiento.md) |
+| Matriz de roles y políticas RLS | [Consultar](docs/permisos.md) |
+| Verificación real de integración | [Consultar](docs/verificacion_integracion.md) |
+| Evidencias del Avance 8 | [Consultar](docs/evidencias/avance8/README.md) |
+| Implementación y consultas SQL | [Consultar](db/) |
+| Bitácora de IA de robustecimiento | [Consultar](docs/bitacora-ia/avance8-robustecimiento.md) |
+| Bitácora de IA de seguridad | [Consultar](docs/bitacora-ia/avance8-seguridad.md) |
+
+### Distribución de responsabilidades
+
+| Integrante | Responsabilidad |
+| --- | --- |
+| Omar Carvajal | Robustecimiento funcional e integración. |
+| Felipe Hernández | Autenticación, seguridad, permisos y verificación real de integración. |
+| Edgar Romero | Pruebas independientes de robustecimiento funcional. |
+| Pablo Urrutia | Pruebas independientes de seguridad y permisos. |
+
+### Pruebas independientes
+
+Los resultados independientes se encuentran en
+proceso de revisión e integración.
+
+Se incorporarán los informes, evidencias y resultados
+definitivos antes del cierre de la entrega.
+
+### Video de demostración del Avance 8
+
+Pendiente de incorporación del video narrado de
+seguridad y permisos, con una duración de dos
+a tres minutos.
+
+### Estado de publicación
+
+- Desarrollo funcional: implementado.
+- Seguridad y permisos: implementados.
+- Integración real en Preview: verificada.
+- Pruebas independientes: en revisión.
+- Entrega definitiva en producción: pendiente.
+
+La aplicación utiliza exclusivamente datos ficticios.
+Las credenciales de evaluación serán entregadas
+a la profesora por correo electrónico.
+
+
 - [Diagrama de componentes, camino delgado y casos de prueba](docs/arquitectura.md)
