@@ -1,283 +1,160 @@
 
-# Pruebas independientes de robustecimiento funcional
+# Pruebas de robustecimiento funcional
 
-**Proyecto:** Aqua Trace
-**Equipo:** 7
-**Avance:** 8
-**Responsable:** Edgar Romero
+**Proyecto:** Aqua Trace  
+**Equipo:** 7  
+**Avance:** 8  
+**Responsable del área:** Edgar Romero  
+**Fecha de ejecución:** 29 de noviembre de 2026  
 **Rama:** avance8/pruebas-funcionales
-**Estado:** Preparación de pruebas.
 
 ## 1. Objetivo
 
-Comprobar que las funcionalidades desarrolladas durante
-el Avance 8 respondan correctamente ante condiciones
-normales de uso y situaciones de error.
+Comprobar el comportamiento de la aplicación frente a errores de ingreso, solicitudes duplicadas, problemas de conexión y consultas de registros inexistentes.
 
-Las pruebas serán realizadas de manera independiente
-por Edgar Romero, sobre la versión integrada y autorizada
-por el equipo.
+Las pruebas se realizaron sobre la aplicación desplegada en Vercel y conectada a Supabase, utilizando cuentas y datos ficticios.
 
-## 2. Antecedentes
+## 2. Entorno de pruebas
 
-Omar desarrolló las operaciones CRUD, las validaciones
-y los estados de interfaz de la aplicación.
-
-Felipe desarrolló la autenticación, autorización y
-los controles de seguridad de la base de datos.
-
-Las pruebas automatizadas realizadas durante el desarrollo
-permitieron comprobar el funcionamiento del código
-mediante servicios simulados.
-
-El presente documento prepara las pruebas independientes
-sobre la aplicación desplegada en Vercel y conectada
-a Supabase.
-
-## 3. Condiciones previas
-
-Antes de ejecutar las pruebas se requiere:
-
-- Confirmación del funcionamiento real de la aplicación.
-- Enlace de Vercel autorizado por Felipe.
-- Cuentas ficticias de Analista y Supervisor.
-- Identificación del commit y despliegue evaluados.
-- Disponibilidad de los eventos ficticios de prueba.
-- Navegador con herramientas de desarrollador.
-
-No se utilizarán datos operacionales reales.
-
-## 4. Datos de prueba
-
-Evento 7001:
+- Aplicación: Aqua Trace.
+- Navegador: Brave.
+- Base de datos: Supabase.
+- Rol utilizado: Analista.
+- Evento de prueba: 7001.
 - Pozo: DEMO-01.
 - Anomalía: Sobreflujo de caudal.
-- Respaldo suficiente.
 
-Evento 7002:
-- Pozo: DEMO-02.
-- Anomalía: Dato faltante.
-- Respaldo insuficiente.
+Dirección de la aplicación:
 
-Para las pruebas obligatorias de registro se utilizará
-el evento 7001.
+https://proyecto-pozos-q38m7oc7i-proyecto-pozos.vercel.app/
 
-Datos válidos de referencia:
-
-- Acción: Validar evento.
-- Resultado: Ticket requerido.
-- Comentario: Prueba funcional Avance 8.
-
-Cada prueba utilizará un comentario identificable
-para facilitar la revisión de sus resultados.
-
-## 5. Pruebas obligatorias
+## 3. Pruebas realizadas
 
 ### PF-01. Campo obligatorio vacío
 
-Objetivo:
+Se seleccionó el evento 7001, la acción Validar evento y el resultado Ticket requerido, dejando el comentario vacío.
 
-Verificar que el sistema no permita guardar una gestión
-sin completar los campos obligatorios.
-
-Procedimiento:
-
-1. Iniciar sesión como Analista.
-2. Seleccionar el evento 7001.
-3. Seleccionar una acción y resultado válidos.
-4. Dejar el comentario vacío.
-5. Presionar Guardar gestión.
-6. Revisar el mensaje de validación.
-7. Comprobar que no se creó una gestión.
-8. Repetir el intento mediante una solicitud directa
-   a la API para comprobar la validación del servidor.
-
-Resultado esperado:
-
-El formulario impide el envío y muestra el mensaje:
+Al presionar Guardar gestión, la aplicación mostró el siguiente mensaje:
 
 "Escribe por qué tomaste esta decisión."
 
-La solicitud directa debe responder con código 422.
+Posteriormente se repitió el intento directamente desde la API, obteniendo una respuesta HTTP 422 con el mismo mensaje.
 
-No debe almacenarse ningún registro inválido.
+El formulario conservó los datos seleccionados y el servidor rechazó la solicitud.
 
-Resultado observado: Pendiente.
+**Resultado:** validación correcta.
 
-Evidencia prevista:
-EF_01_campo_obligatorio_vacio.png
+Evidencias:
 
-### PF-02. Doble clic en el botón de envío
+- [Validación del formulario](evidencias/avance8/robustecimiento/EF_01_campo_obligatorio_vacio.png)
+- [Validación del servidor](evidencias/avance8/robustecimiento/EF_01B_validacion_servidor.png)
 
-Objetivo:
+### PF-02. Doble clic en el botón de guardado
 
-Comprobar que dos envíos consecutivos no generen
-registros duplicados.
+Se completó el formulario con datos válidos y se intentó presionar dos veces el botón de guardado.
 
-Procedimiento:
+Durante el procesamiento del primer envío, el botón quedó bloqueado. Una vez registrada la gestión, el formulario se limpió y el segundo intento fue rechazado por falta de datos.
 
-1. Iniciar sesión como Analista.
-2. Revisar el listado de gestiones existentes.
-3. Completar el formulario con datos válidos.
-4. Escribir el comentario:
-   Prueba PF-02 doble envío.
-5. Presionar dos veces consecutivas Guardar gestión.
-6. Revisar el mensaje de confirmación.
-7. Actualizar el listado.
-8. Comprobar la cantidad de registros generados.
-9. Verificar que repetir una solicitud con el mismo
-   folio y los mismos datos no cree otro registro.
+También se realizaron dos solicitudes consecutivas a la API utilizando exactamente los mismos datos y el mismo folio.
 
-Resultado esperado:
+La primera solicitud respondió con código HTTP 201 y la segunda con código HTTP 200, reconociendo la gestión previamente registrada.
 
-Debe existir una sola gestión asociada al intento
-de registro y un único folio.
+Se verificó la aparición del registro en el listado de gestiones.
 
-Resultado observado: Pendiente.
+**Resultado:** control de doble envío correcto.
 
-Evidencia prevista:
-EF_02_control_duplicados.png
+Evidencias:
+
+- [Control de doble envío](evidencias/avance8/robustecimiento/EF_02_control_duplicados.png)
+- [Control de duplicados en el servidor](evidencias/avance8/robustecimiento/EF_02B_control_duplicados_servidor.png)
+- [Verificación del registro](evidencias/avance8/robustecimiento/EF_02C_verificacion_registro_unico.png)
 
 ### PF-03. Comentario de longitud excesiva
 
-Objetivo:
+Se ingresó un comentario de 301 caracteres para superar el límite permitido por la aplicación.
 
-Verificar que el sistema rechace comentarios que
-superen el máximo de 300 caracteres.
-
-Procedimiento:
-
-1. Iniciar sesión como Analista.
-2. Seleccionar el evento 7001.
-3. Completar la acción y el resultado.
-4. Ingresar un comentario de 301 caracteres.
-5. Intentar guardar la gestión.
-6. Revisar el contador y el mensaje de validación.
-7. Comprobar que no se almacenó el registro.
-8. Repetir el intento mediante una solicitud directa
-   a la API.
-
-Resultado esperado:
-
-El formulario muestra el error correspondiente:
+El contador mostró 301/300 caracteres en rojo y, al intentar guardar, apareció el siguiente mensaje:
 
 "Usa un comentario válido de hasta 300 caracteres."
 
-La solicitud directa debe responder con código 422.
+Se repitió el intento directamente desde la API, obteniendo una respuesta HTTP 422.
 
-No debe almacenarse ningún registro inválido.
+La aplicación conservó el comentario ingresado y el servidor rechazó la solicitud.
 
-Resultado observado: Pendiente.
+**Resultado:** validación correcta.
 
-Evidencia prevista:
-EF_03_longitud_excesiva.png
+Evidencias:
 
-### PF-04. Interrupción de la conexión
+- [Validación de longitud en el formulario](evidencias/avance8/robustecimiento/EF_03_longitud_excesiva.png)
+- [Validación de longitud en el servidor](evidencias/avance8/robustecimiento/EF_03B_validacion_longitud_servidor.png)
 
-Objetivo:
+### PF-04. Problemas de conexión
 
-Comprobar el comportamiento de la aplicación cuando
-se pierde la conexión durante el registro.
+Se utilizaron las herramientas de desarrollador del navegador para simular una pérdida de conexión.
 
-Procedimiento:
+Al intentar guardar una gestión sin conexión, la aplicación mostró el siguiente mensaje:
 
-1. Iniciar sesión como Analista.
-2. Completar el formulario con datos válidos.
-3. Escribir el comentario:
-   Prueba PF-04 interrupción de conexión.
-4. Abrir las herramientas del navegador con F12.
-5. Seleccionar la pestaña Network.
-6. Configurar una conexión lenta.
-7. Iniciar el guardado e interrumpir la conexión
-   mientras la solicitud se encuentra pendiente.
-8. Revisar el mensaje mostrado por la aplicación.
-9. Comprobar que los datos del formulario se conservan.
-10. Restablecer la conexión.
-11. Reintentar el guardado sin recargar la página.
-12. Comprobar que no se generaron duplicados.
+"No pudimos confirmar el guardado. Tus datos siguen en el formulario. Intenta nuevamente."
 
-Resultado esperado:
+Se comprobó que la acción, el resultado y el comentario permanecieron en el formulario.
 
-La aplicación informa que no pudo confirmar el guardado,
-conserva los datos y permite volver a intentarlo.
+Después de restablecer la conexión, se pudo recuperar el funcionamiento de la aplicación y consultar las gestiones registradas.
 
-Después del reintento debe existir una sola gestión.
+También se comprobó que la aplicación informa cuando no puede actualizar el listado debido a problemas de conexión.
 
-Si la solicitud termina antes de interrumpir la conexión,
-se deberá repetir la prueba.
+Durante los intentos de interrupción, las solicitudes de guardado finalizaron antes de que la desconexión afectara la actualización del listado. Por este motivo, no se pudo confirmar la interrupción de una solicitud de guardado en curso.
 
-Resultado observado: Pendiente.
+**Resultado:** manejo de pérdida de conexión y recuperación comprobados. Interrupción durante el envío no concluyente.
 
-Evidencias previstas:
+Evidencias:
 
-- EF_04A_error_conexion.png
-- EF_04B_recuperacion_conexion.png
+- [Error de conexión y conservación de datos](evidencias/avance8/robustecimiento/EF_04A_error_conexion.png)
+- [Recuperación de conexión](evidencias/avance8/robustecimiento/EF_04B_recuperacion_conexion.png)
+- [Error de actualización del listado](evidencias/avance8/robustecimiento/EF_04C_error_carga_listado.png)
 
 ### PF-05. Consulta de un registro inexistente
 
-Objetivo:
+Se consultó directamente la API utilizando un folio inexistente.
 
-Verificar que el sistema responda correctamente
-cuando se solicita un registro que no existe.
-
-Procedimiento:
-
-1. Iniciar sesión como Analista.
-2. Abrir una nueva pestaña en el mismo navegador.
-3. Consultar la ruta de la API de gestión utilizando
-   un folio válido que no corresponda a un registro.
-4. Revisar el código de respuesta y el mensaje.
-5. Repetir la consulta utilizando un folio con
-   formato inválido.
-
-Resultado esperado:
-
-Para el folio válido inexistente, la API debe responder
-con código 404 y el mensaje:
+La aplicación respondió con código HTTP 404 y el mensaje:
 
 "No se encontró la gestión."
 
-Para un folio con formato inválido debe responder 422.
+También se realizó una consulta utilizando un folio con formato incorrecto, obteniendo una respuesta HTTP 422 y el mensaje:
 
-La aplicación no debe mostrar información interna
-ni datos de otros usuarios.
+"El folio de la solicitud no es válido."
 
-Resultado observado: Pendiente.
+**Resultado:** comportamiento correcto.
 
-Evidencia prevista:
-EF_05_registro_inexistente.png
+Evidencias:
 
-## 6. Registro de resultados
+- [Consulta de registro inexistente](evidencias/avance8/robustecimiento/EF_05_registro_inexistente.png)
+- [Validación de respuestas del servidor](evidencias/avance8/robustecimiento/EF_05B_validacion_consulta_servidor.png)
+
+## 4. Resumen de resultados
 
 | Intento | Resultado |
 | --- | --- |
-| PF-01. Campo obligatorio vacío | Pendiente de ejecución. |
-| PF-02. Doble clic al enviar | Pendiente de ejecución. |
-| PF-03. Texto de longitud excesiva | Pendiente de ejecución. |
-| PF-04. Interrupción de conexión | Pendiente de ejecución. |
-| PF-05. Registro inexistente | Pendiente de ejecución. |
+| PF-01. Campo obligatorio vacío | El formulario y el servidor rechazaron el comentario vacío. |
+| PF-02. Doble clic al enviar | Se controló el doble envío y el servidor reconoció las solicitudes repetidas con el mismo folio. |
+| PF-03. Texto de longitud excesiva | Se rechazó el comentario de 301 caracteres en el formulario y en el servidor. |
+| PF-04. Interrupción de conexión | Se comprobó la conservación de datos y la recuperación de conexión. La interrupción durante una solicitud en curso no fue concluyente. |
+| PF-05. Registro inexistente | Se obtuvieron las respuestas HTTP 404 y 422, según el tipo de consulta. |
 
-## 7. Tratamiento de incidencias
+## 5. Observaciones
 
-Si una prueba falla, se registrará el problema,
-los pasos realizados y la evidencia correspondiente.
+Las pruebas permitieron comprobar el comportamiento de las validaciones del formulario y del servidor, el control de solicitudes repetidas y el manejo de errores de conexión.
 
-Los problemas funcionales serán comunicados a Omar
-y los problemas relacionados con seguridad a Felipe.
+Durante los intentos de interrupción se generaron algunos registros de prueba con folios diferentes. Estos corresponden a envíos separados y no al reintento de una solicitud con el mismo folio.
 
-Una vez aplicada la corrección, Edgar volverá
-a ejecutar la prueba.
+Las comprobaciones realizadas se respaldan mediante doce capturas de pantalla.
 
-Los resultados definitivos serán incorporados
-en docs/robustecimiento.md.
+La verificación específica de persistencia de los registros inválidos y la identificación del ejecutor independiente deben quedar confirmadas en la revisión final.
 
-## 8. Estado de las pruebas
+## 6. Conclusión
 
-Las pruebas descritas corresponden a la planificación
-del trabajo independiente de Edgar.
+La aplicación respondió correctamente frente a los principales errores de ingreso y solicitudes inválidas evaluadas.
 
-Su ejecución queda pendiente de la confirmación
-del funcionamiento real de Aqua Trace por parte de Felipe.
+Se comprobó que las validaciones también se aplican en el servidor y que la aplicación conserva los datos ante problemas de conexión, permitiendo recuperar su funcionamiento.
 
-No se consideran aprobadas hasta comprobar sus resultados
-en la aplicación integrada.
+Los resultados y las limitaciones observadas quedan respaldados en la documentación del proyecto.
