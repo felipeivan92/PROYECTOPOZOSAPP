@@ -290,7 +290,11 @@ El desarrollo integrado fue verificado en Vercel Preview y Supabase.
 
 La detección automática de anomalías, carga de archivos y emisión de tickets corresponden al alcance restante del MVP y continúan en diseño.
 
-Las pruebas independientes fueron integradas y el enlace al video de seguridad fue incorporado. La revisión final del video y la validación definitiva de producción permanecen pendientes.
+
+Las pruebas independientes fueron integradas y el video
+de seguridad fue revisado visualmente. Permanece pendiente
+la comprobación del acceso público al video y la validación
+definitiva de producción.
 
 ## Quiénes la desarrollan
 
@@ -478,6 +482,7 @@ Documentación:
 - [Evidencias gráficas de seguridad](registros/)
 - [Pull Request de integración #28](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/28)
 
+
 ### Video de demostración del Avance 8
 
 El video presenta las pruebas independientes
@@ -485,9 +490,25 @@ de seguridad y permisos realizadas por Pablo Urrutia.
 
 - [Video demostrativo de pruebas de seguridad](https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=sharing)
 
-La comprobación de su duración, disponibilidad
-y los minutos correspondientes a cada prueba
-se realizará durante el cierre documental.
+**Duración:** 2 minutos y 30 segundos aproximadamente.
+
+| Prueba | Descripción | Intervalo aproximado |
+| --- | --- | --- |
+| PS-01 | Acceso sin autenticación | 00:18 - 00:50 |
+| PS-02 | Consulta de registros ajenos | 00:50 - 01:43 |
+| PS-03 | Operación no autorizada | 01:43 - 02:05 |
+| PS-04 | Revisión de credenciales | 02:05 - 02:30 |
+
+La revisión visual del video permitió identificar
+las cuatro pruebas y sus referencias temporales.
+
+Para PS-04 se mantiene la limitación relacionada
+con la cobertura del historial Git.
+
+Permanece pendiente comprobar el acceso público
+al enlace y el cumplimiento de la duración
+establecida en la pauta.
+
 
 ### Estado de publicación
 
@@ -497,7 +518,7 @@ se realizará durante el cierre documental.
 - Cierre de seguridad: integrado mediante PR #26.
 - Pruebas independientes de seguridad: integradas mediante PR #28.
 - Pruebas independientes funcionales: integradas mediante PR #29.
-- Video de seguridad: incorporado.
+- Video de seguridad: incorporado y revisado visualmente.
 - Protocolo de producción: preparado.
 - Consultas SQL de producción: preparadas.
 - Validación definitiva de producción: pendiente.
