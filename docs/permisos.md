@@ -559,12 +559,14 @@ la aplicación desplegada en Vercel Preview y cuentas ficticias.
 
 Los resultados fueron incorporados mediante el Pull Request #28.
 
-| Prueba | Resultado de la revisión | Minuto del video |
+| Prueba | Resultado de la revisión | Intervalo del video |
 | --- | --- | --- |
-| PS-01. Acceso sin autenticación. | Satisfactorio. HTTP 303 y 401. | Pendiente |
-| PS-02. Consulta de registros ajenos. | Satisfactorio. HTTP 200 para el propietario, 404 para otro Analista y 200 para el Supervisor. | Pendiente |
-| PS-03. Operación no autorizada. | Satisfactorio. HTTP 403 ante una solicitud de creación realizada por el Supervisor. | Pendiente |
-| PS-04. Revisión de credenciales expuestas. | Sin secretos detectados dentro del alcance revisado. Cobertura histórica limitada. | Pendiente |
+| PS-01. Acceso sin autenticación. | Satisfactorio. HTTP 303 y 401. | 00:18 - 00:50 |
+| PS-02. Consulta de registros ajenos. | Satisfactorio. HTTP 200 para el propietario, 404 para otro Analista y 200 para el Supervisor. | 00:50 - 01:43 |
+| PS-03. Operación no autorizada. | Satisfactorio. HTTP 403 ante una solicitud de creación realizada por el Supervisor. | 01:43 - 02:05 |
+| PS-04. Revisión de credenciales expuestas. | Sin secretos detectados dentro del alcance revisado. Cobertura histórica limitada. | 02:05 - 02:30 |
+
+
 
 El informe independiente presenta cuatro pruebas aprobadas
 por su ejecutor, respaldadas mediante dieciocho capturas
@@ -585,8 +587,24 @@ los commits del repositorio.
 - [Pull Request de integración #28](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/28)
 - [Video demostrativo de seguridad](https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=sharing)
 
-La revisión de la duración, disponibilidad y minutos
-del video permanece pendiente de cierre documental.
+
+El video tiene una duración total aproximada de
+2 minutos y 30 segundos.
+
+La revisión visual permitió identificar las cuatro
+pruebas independientes y sus referencias temporales.
+
+Los intervalos indicados son aproximados y fueron
+obtenidos mediante la revisión de fotogramas.
+
+El video respalda los resultados de PS-01, PS-02
+y PS-03. Para PS-04 se conserva la limitación
+relacionada con la cobertura del historial Git.
+
+Permanece pendiente comprobar el acceso público
+al enlace y el cumplimiento de la duración
+establecida en la pauta de evaluación.
+
 
 La validación del despliegue definitivo se realizará
 conforme al [protocolo de producción](validacion_produccion.md).
@@ -627,12 +645,16 @@ sujetos a revisión.
 - [x] Documentación de las limitaciones de PS-04.
 - [x] Incorporación del enlace al video desde el README.
 - [x] Preparación del protocolo de validación de producción.
+- [x] Revisión visual del video de seguridad.
+- [x] Identificación de intervalos de cada prueba.
+- [x] Comprobación de la duración total del video.
+- [x] Actualización de la bitácora de IA de seguridad.
 
 ### Actividades pendientes
 
-- [ ] Completar la bitácora de IA de seguridad.
-- [ ] Verificar la disponibilidad y duración del video.
-- [ ] Incorporar los minutos reales del video de seguridad.
+
+- [ ] Comprobar el acceso público al video.
+- [ ] Confirmar el cumplimiento de la duración exigida por la pauta.
 - [ ] Completar la revisión grupal.
 - [ ] Verificar las variables de entorno de producción.
 - [ ] Revisar el acceso a despliegues anteriores.
