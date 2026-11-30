@@ -6,7 +6,7 @@
 **Avance:** 8  
 **Responsable de seguridad:** Felipe Hernández  
 **Última actualización:** 29 de noviembre de 2026  
-**Estado:** Seguridad implementada, integrada y verificada en Vercel Preview y Supabase. Pendiente de cierre de pruebas independientes y validación del despliegue definitivo.
+****Estado:** Seguridad implementada, integrada y verificada en Vercel Preview y Supabase. Pruebas independientes integradas, con limitaciones documentadas. Pendiente de validación definitiva de producción.
 
 
 ## 1. Alcance
@@ -548,41 +548,49 @@ Estas verificaciones corresponden al entorno Preview.
 La validación del despliegue definitivo de producción
 permanece pendiente.
 
+
 ## 7. Pruebas independientes de rotura
 
 **Responsable:** Pablo Urrutia.
 
-Las pruebas independientes son ejecutadas por
-un integrante distinto del responsable de implementar
-la seguridad.
+Las pruebas independientes fueron realizadas por un integrante
+distinto del responsable de implementar la seguridad, utilizando
+la aplicación desplegada en Vercel Preview y cuentas ficticias.
 
-Al 29 de noviembre de 2026 existe un informe de
-ejecución en la rama avance8/pruebas-seguridad.
+Los resultados fueron incorporados mediante el Pull Request #28.
 
-Los siguientes resultados corresponden a lo reportado
-por el responsable de las pruebas y permanecen sujetos
-a revisión e integración definitiva.
-
-| Prueba | Resultado reportado | Minuto del video |
+| Prueba | Resultado de la revisión | Minuto del video |
 | --- | --- | --- |
-| PS-01. Acceder a una dirección interna sin iniciar sesión. | Redirección al inicio de sesión y HTTP 401 en la API. | Pendiente |
-| PS-02. Solicitar el registro de otro usuario modificando su identificador en la URL. | HTTP 200 para el propietario, HTTP 404 para otro Analista y HTTP 200 para el Supervisor. | Pendiente |
-| PS-03. Ejecutar una acción no permitida mediante una petición directa. | HTTP 403 ante una solicitud de creación realizada por el Supervisor. | Pendiente |
-| PS-04. Revisar el repositorio y su historial en busca de credenciales expuestas. | Sin secretos detectados dentro del alcance revisado. Pendiente de validar la cobertura del historial. | Pendiente |
+| PS-01. Acceso sin autenticación. | Satisfactorio. HTTP 303 y 401. | Pendiente |
+| PS-02. Consulta de registros ajenos. | Satisfactorio. HTTP 200 para el propietario, 404 para otro Analista y 200 para el Supervisor. | Pendiente |
+| PS-03. Operación no autorizada. | Satisfactorio. HTTP 403 ante una solicitud de creación realizada por el Supervisor. | Pendiente |
+| PS-04. Revisión de credenciales expuestas. | Sin secretos detectados dentro del alcance revisado. Cobertura histórica limitada. | Pendiente |
 
-Los resultados definitivos deberán respaldarse
-con las evidencias correspondientes y los minutos
-reales del video de demostración.
+El informe independiente presenta cuatro pruebas aprobadas
+por su ejecutor, respaldadas mediante dieciocho capturas
+de pantalla.
 
-La revisión de archivos visibles y plantillas de
-variables de entorno no constituye por sí sola una
-comprobación exhaustiva de todo el historial Git.
+En la revisión de cierre se consideran satisfactorias
+las pruebas PS-01, PS-02 y PS-03.
 
-No se considerarán cerradas estas pruebas hasta
-revisar sus resultados, evidencias y limitaciones.
+Para PS-04 se mantiene como limitación la cobertura de
+la revisión del historial Git. La revisión realizada
+no constituye una comprobación exhaustiva de todos
+los commits del repositorio.
 
-Los fallos detectados deberán documentarse,
-corregirse o declararse como pendientes.
+### Documentación y evidencias
+
+- [Informe de pruebas independientes](pruebas-seguridad.md)
+- [Evidencias gráficas](../registros/)
+- [Pull Request de integración #28](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/28)
+- [Video demostrativo de seguridad](https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=sharing)
+
+La revisión de la duración, disponibilidad y minutos
+del video permanece pendiente de cierre documental.
+
+La validación del despliegue definitivo se realizará
+conforme al [protocolo de producción](validacion_produccion.md).
+
 
 ## 8. Responsabilidades
 
@@ -596,6 +604,7 @@ corregirse o declararse como pendientes.
 Las modificaciones se realizan en ramas de trabajo
 independientes y se integran mediante Pull Requests
 sujetos a revisión.
+
 
 ## 9. Seguimiento de actividades
 
@@ -614,17 +623,20 @@ sujetos a revisión.
 - [x] Versionamiento de consultas SQL.
 - [x] Documentación de resultados de integración.
 - [x] Habilitación de perfiles para pruebas independientes.
+- [x] Integración de las pruebas independientes de seguridad.
+- [x] Documentación de las limitaciones de PS-04.
+- [x] Incorporación del enlace al video desde el README.
+- [x] Preparación del protocolo de validación de producción.
 
 ### Actividades pendientes
 
 - [ ] Completar la bitácora de IA de seguridad.
-- [ ] Revisar e integrar los resultados de las pruebas independientes.
-- [ ] Validar el alcance de la revisión del historial Git.
+- [ ] Verificar la disponibilidad y duración del video.
 - [ ] Incorporar los minutos reales del video de seguridad.
-- [ ] Incorporar el enlace al video desde el README.
 - [ ] Completar la revisión grupal.
 - [ ] Verificar las variables de entorno de producción.
 - [ ] Revisar el acceso a despliegues anteriores.
 - [ ] Integrar los cambios hacia dev y main.
 - [ ] Validar el despliegue definitivo de producción.
 - [ ] Entregar las credenciales de evaluación por correo electrónico a la profesora.
+
