@@ -1,0 +1,188 @@
+
+-- Aqua Trace - Equipo 7
+-- Avance 8
+-- Prueba 08: Validacion definitiva de produccion
+-- Responsable: Felipe Hernandez
+--
+-- Consultas de solo lectura.
+-- No modifican registros, permisos ni politicas.
+-- Reemplazar los folios de ejemplo antes de ejecutar.
+
+
+-- =================================================
+-- CONSULTA 1
+-- VP-06: Verificacion de ausencia de datos invalidos
+-- =================================================
+
+WITH solicitudes_invalidas AS (
+    SELECT *
+    FROM (
+        VALUES
+            (
+                'Comentario vacio',
+                '00000000-0000-4000-8000-000000000001'::UUID
+            ),
+            (
+                'Comentario de 301 caracteres',
+                '00000000-0000-4000-8000-000000000002'::UUID
+            )
+    ) AS v(prueba, folio)
+)
+
+SELECT
+    s.prueba,
+    s.folio,
+    COUNT(g.folio) AS registros_encontrados,
+
+    CASE
+        WHEN COUNT(g.folio) = 0
+            THEN 'Sin registros invalidos'
+        ELSE 'Revisar'
+    END AS resultado
+
+FROM solicitudes_invalidas s
+
+LEFT JOIN public.gestion g
+    ON g.folio = s.folio
+
+GROUP BY
+    s.prueba,
+    s.folio
+
+ORDER BY
+    s.prueba;
+
+
+-- =================================================
+-- CONSULTA 2
+-- VP-10: Persistencia y auditoria
+-- =================================================
+
+SELECT
+    g.folio,
+    g.id_evento,
+    e.codigo_pozo,
+    g.accion,
+    g.resultado,
+    g.comentario,
+    g.estado,
+    g.motivo_anulacion,
+
+    creador.rol AS rol_creador,
+
+    g.fecha_hora
+        AT TIME ZONE 'America/Santiago'
+        AS fecha_creacion_chile,
+
+    g.fecha_actualizacion
+        AT TIME ZONE 'America/Santiago'
+        AS fecha_actualizacion_chile,
+
+    actualizador.rol AS rol_actualizador,
+
+    g.fecha_actualizacion >= g.fecha_hora
+        AS auditoria_coherente,
+
+    (
+        g.estado = 'Anulada'
+        AND g.motivo_anulacion IS NOT NULL
+        AND creador.rol = 'Analista'
+        AND actualizador.rol = 'Supervisor'
+        AND g.fecha_actualizacion >= g.fecha_hora
+    ) AS estado_y_auditoria_coherentes
+
+FROM public.gestion g
+
+LEFT JOIN public.evento e
+    ON e.id_evento = g.id_evento
+
+LEFT JOIN public.perfil creador
+    ON creador.id_usuario = g.id_usuario
+
+LEFT JOIN public.perfil actualizador
+    ON actualizador.id_usuario = g.actualizado_por
+
+WHERE g.folio =
+    '00000000-0000-4000-8000-000000000003'::UUID;
+
+
+-- =================================================
+-- CONSULTA 3A
+-- Comprobacion complementaria de RLS
+-- =================================================
+
+SELECT
+    n.nspname AS esquema,
+    c.relname AS tabla,
+    c.relrowsecurity AS rls_habilitado
+
+FROM pg_class c
+
+JOIN pg_namespace n
+    ON n.oid = c.relnamespace
+
+WHERE n.nspname = 'public'
+
+AND c.relname IN (
+    'perfil',
+    'evento',
+    'gestion'
+)
+
+AND c.relkind = 'r'
+
+ORDER BY c.relname;
+
+
+-- =================================================
+-- CONSULTA 3B
+-- Politicas de seguridad existentes
+-- =================================================
+
+SELECT
+    tablename AS tabla,
+    policyname AS politica,
+    cmd AS operacion,
+    roles
+
+FROM pg_policies
+
+WHERE schemaname = 'public'
+
+AND tablename IN (
+    'perfil',
+    'evento',
+    'gestion'
+)
+
+ORDER BY
+    tablename,
+    policyname;
+
+
+-- =================================================
+-- CONSULTA 3C
+-- Permisos de eliminacion fisica
+-- =================================================
+
+SELECT
+    r.rol,
+
+    has_table_privilege(
+        r.rol,
+        'public.gestion',
+        'DELETE'
+    ) AS puede_eliminar,
+
+    has_table_privilege(
+        r.rol,
+        'public.gestion',
+        'TRUNCATE'
+    ) AS puede_vaciar_tabla
+
+FROM (
+    VALUES
+        ('anon'),
+        ('authenticated')
+) AS r(rol);
+
