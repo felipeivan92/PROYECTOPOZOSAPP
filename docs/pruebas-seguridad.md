@@ -81,4 +81,4 @@
 - **Evidencias:** `registros/12a_PS04_env_example.png`, `registros/12b_PS04_gitignore.png` (respaldo de entorno y ramas: `registros/00_entorno_commit.png`, `registros/00_entorno_ramas.png`, `registros/01_PR23.png`, `registros/02_PR24.png`).
 - **Veredicto:** **Aprobada**.
 
-- Link de las pruebas realizadas: **https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=drive_link**
+- Link de las pruebas realizadas: **https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=sharing**
