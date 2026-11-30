@@ -551,7 +551,9 @@ permanece pendiente.
 
 ## 7. Pruebas independientes de rotura
 
+
 **Responsable:** Pablo Urrutia.
+
 
 Las pruebas independientes fueron realizadas por un integrante
 distinto del responsable de implementar la seguridad, utilizando
