@@ -182,10 +182,24 @@ autorizada de Aqua Trace.
 La validación definitiva de producción permanece
 pendiente hasta completar la integración del equipo.
 
+
 ### Evaluación de la aplicación
 
 La evaluación utiliza exclusivamente cuentas
 y datos ficticios.
+
+**Dirección de acceso:**
+
+https://proyecto-pozos-app.vercel.app
+
+Las siguientes instrucciones corresponden a la
+versión del Avance 8 y deberán utilizarse una vez
+publicada en el entorno definitivo de producción.
+
+Las credenciales de evaluación se entregan
+directamente a la profesora por correo electrónico.
+
+#### Roles disponibles
 
 | Rol | Operaciones permitidas |
 | --- | --- |
@@ -195,11 +209,105 @@ y datos ficticios.
 Ambos roles pueden consultar el resumen operativo
 agregado.
 
-Las credenciales de evaluación se entregan
-directamente a la profesora por correo electrónico.
+#### Caso 1. Registro de una gestión como Analista
 
-No se incluyen contraseñas, tokens de acceso ni
-claves secretas en el repositorio.
+1. Abrir la dirección publicada en Vercel.
+2. Iniciar sesión con la cuenta de Analista.
+3. Seleccionar el evento 7001 - Sobreflujo de caudal.
+4. Seleccionar Validar evento como acción realizada.
+5. Seleccionar Ticket requerido como resultado.
+6. Ingresar un comentario ficticio, por ejemplo:
+   Se revisó la evidencia del evento de prueba.
+7. Presionar Guardar gestión.
+8. Comprobar el mensaje de confirmación y el folio.
+9. Revisar la gestión en el listado de registros.
+
+Resultado esperado:
+
+La gestión queda almacenada con estado Registrada,
+asociada al usuario autenticado.
+
+#### Caso 2. Validación de un campo obligatorio
+
+1. Mantener iniciada la sesión de Analista.
+2. Seleccionar el evento 7001.
+3. Seleccionar una acción y un resultado válidos.
+4. Dejar vacío el comentario.
+5. Presionar Guardar gestión.
+
+Resultado esperado:
+
+La aplicación informa que debe ingresarse el
+comentario y no almacena una gestión inválida.
+
+#### Caso 3. Evento sin respaldo suficiente
+
+1. Seleccionar el evento 7002 - Dato faltante.
+2. Revisar el estado y la evidencia disponible.
+3. Comprobar la disponibilidad del formulario
+   de registro.
+
+Resultado esperado:
+
+El sistema informa que se requieren antecedentes
+adicionales y no permite registrar una gestión
+para dicho evento.
+
+#### Caso 4. Cierre y anulación como Supervisor
+
+1. Identificar el folio de la gestión creada
+   durante el caso 1.
+2. Cerrar la sesión de Analista.
+3. Iniciar sesión con la cuenta de Supervisor.
+4. Buscar la gestión correspondiente en el listado.
+5. Presionar Cerrar.
+6. Comprobar el estado Cerrada.
+7. Presionar Anular sobre la misma gestión.
+8. Ingresar un motivo ficticio de anulación.
+9. Presionar Confirmar anulación.
+10. Comprobar el estado Anulada.
+
+Resultado esperado:
+
+La gestión conserva su folio y decisión original.
+
+La anulación es lógica y definitiva. El registro
+no se elimina físicamente de la base de datos.
+
+El Supervisor no está autorizado para crear
+nuevas gestiones.
+
+#### Caso 5. Cierre de sesión
+
+1. Presionar Cerrar sesión.
+2. Intentar acceder nuevamente a la dirección
+   principal sin autenticarse.
+
+Resultado esperado:
+
+La aplicación redirige al inicio de sesión
+y no permite acceder al panel interno.
+
+#### Consideraciones de evaluación
+
+- Utilizar únicamente información ficticia.
+- No ingresar datos personales ni operacionales.
+- Conservar los folios generados durante las pruebas.
+- No eliminar físicamente las gestiones.
+- El comentario y el motivo de anulación admiten
+  hasta 300 caracteres.
+- Los registros anulados pueden consultarse,
+  pero no pueden reabrirse.
+
+Las pruebas anteriores permiten recorrer las
+principales funcionalidades de la aplicación.
+
+Las pruebas independientes de robustecimiento
+y seguridad se documentan por separado.
+
+No se incluyen contraseñas, tokens de acceso
+ni claves secretas en el repositorio.
+
 
 ## En qué estado está
 
@@ -271,7 +379,7 @@ Equipo N° 7:
 
 ## Avance 7 · Arquitectura y prueba de concepto
 
-
+- [Diagrama de componentes, camino delgado y casos de prueba](docs/arquitectura.md)
 - [Video de la prueba de concepto del Avance 7](https://drive.google.com/file/d/18-KrztY35g75AMe-iVTkiagLQ9COtO_B/view)
 
 ## Avance 8 · Robustecimiento funcional, seguridad y permisos
@@ -375,4 +483,4 @@ Las credenciales de evaluación serán entregadas
 a la profesora por correo electrónico.
 
 
-- [Diagrama de componentes, camino delgado y casos de prueba](docs/arquitectura.md)
+
