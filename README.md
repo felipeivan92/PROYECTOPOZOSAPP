@@ -174,9 +174,10 @@ Para evaluar el funcionamiento real de la versión actual se utiliza la aplicaci
 - **Rama de producción:** `main`
 - **Entorno de integración:** Vercel Preview.
 
-La publicación definitiva del Avance 8 se realizará mediante la integración de las ramas de trabajo hacia `dev` y posteriormente hacia `main`.
+La publicación definitiva del Avance 8 fue realizada mediante la integración hacia `dev` con el PR #30 y posteriormente hacia `main` con el PR #31.
 
-Una vez publicada, la aplicación deberá permitir el acceso a su página de inicio de sesión sin requerir una cuenta de Vercel.
+La aplicación permite acceder a su página de inicio de sesión sin requerir una cuenta de Vercel.
+
 
 El acceso al panel interno requiere una cuenta autorizada de Aqua Trace.
 
@@ -192,7 +193,8 @@ La evaluación utiliza exclusivamente cuentas y datos ficticios.
 
 https://proyecto-pozos-app.vercel.app
 
-Las siguientes instrucciones corresponden al Avance 8 y deberán utilizarse una vez publicada la versión definitiva.
+Las siguientes instrucciones corresponden a la versión definitiva del Avance 8, disponible en producción.
+
 
 Las credenciales de evaluación se entregan directamente a la profesora por correo electrónico.
 
