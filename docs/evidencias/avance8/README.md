@@ -181,3 +181,53 @@ ni claves secretas.
 
 Los registros ficticios generados durante las pruebas
 deben conservarse como respaldo.
+
+
+## 9. Validación definitiva de producción
+
+Como parte del cierre del Avance 8 se preparó
+un protocolo de validación para comprobar el
+funcionamiento de la aplicación después de
+su publicación definitiva en Vercel Production.
+
+La validación contempla trece comprobaciones
+relacionadas con el despliegue, autenticación,
+permisos, validación de datos, persistencia,
+auditoría y disponibilidad de la documentación.
+
+### Documentos de respaldo
+
+- [Protocolo de validación de producción](../../validacion_produccion.md)
+- [Consultas SQL de validación de producción](../../../db/prueba_08_validacion_produccion.sql)
+
+### Consultas preparadas
+
+| Consulta | Objetivo |
+| --- | --- |
+| 1 | Verificar la ausencia de registros inválidos. |
+| 2 | Comprobar la persistencia y auditoría. |
+| 3A | Verificar la activación de RLS. |
+| 3B | Revisar las políticas de seguridad existentes. |
+| 3C | Verificar las restricciones de eliminación física. |
+
+Las consultas son de solo lectura y no modifican
+los registros ni las políticas de la base de datos.
+
+Los folios de ejemplo deberán reemplazarse por
+los correspondientes a las solicitudes realizadas
+durante la validación definitiva.
+
+### Estado de validación
+
+| Indicador | Resultado |
+| --- | ---: |
+| Comprobaciones planificadas | 13 |
+| Comprobaciones ejecutadas | 0 |
+| Comprobaciones satisfactorias | 0 |
+| Comprobaciones pendientes | 13 |
+
+Las evidencias de producción se incorporarán
+después de publicar y verificar el Avance 8.
+
+Esta validación complementa las pruebas anteriores
+y no reemplaza las pruebas independientes.
