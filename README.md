@@ -379,6 +379,7 @@ La integración de seguridad y documentación se realizó mediante el Pull Reque
 - [Pull Request de cierre de seguridad](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/26)
 - [Ejecución de GitHub Actions posterior a la integración](https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/46330883932)
 
+
 ### Documentación y evidencias
 
 | Documento | Enlace |
@@ -390,6 +391,17 @@ La integración de seguridad y documentación se realizó mediante el Pull Reque
 | Implementación y consultas SQL | [Consultar](db/) |
 | Bitácora de IA de robustecimiento | [Consultar](docs/bitacora-ia/avance8-robustecimiento.md) |
 | Bitácora de IA de seguridad | [Consultar](docs/bitacora-ia/avance8-seguridad.md) |
+| Protocolo de validación de producción | [Consultar](docs/validacion_produccion.md) |
+| Consultas SQL de validación de producción | [Consultar](db/prueba_08_validacion_produccion.sql) |
+
+La validación definitiva de producción contempla
+trece comprobaciones de funcionamiento, seguridad,
+persistencia y disponibilidad de la documentación.
+
+Su ejecución se realizará después de la integración
+definitiva del Avance 8 hacia main.
+
+
 
 ### Distribución de responsabilidades
 
