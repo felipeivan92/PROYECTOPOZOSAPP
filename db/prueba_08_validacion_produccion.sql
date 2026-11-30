@@ -6,7 +6,20 @@
 --
 -- Consultas de solo lectura.
 -- No modifican registros, permisos ni politicas.
--- Reemplazar los folios de ejemplo antes de ejecutar.
+
+-- Fecha de validacion: 30 de noviembre de 2026.
+-- Commit validado: 9f59c5e.
+--
+-- Los folios corresponden a las pruebas reales
+-- de validacion de produccion VP-06 y VP-10.
+--
+-- VP-06: ambas solicitudes rechazadas con HTTP 422
+-- y cero registros invalidos almacenados.
+-- VP-10: gestion anulada y auditoria coherente.
+--
+-- Consultas 3A, 3B y 3C: verificaciones
+-- complementarias no ejecutadas en esta etapa.
+
 
 
 -- =================================================
