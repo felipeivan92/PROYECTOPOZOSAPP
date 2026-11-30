@@ -5,11 +5,14 @@
 **Equipo:** 7
 
 En esta carpeta se reúnen las evidencias de las pruebas
-realizadas durante el desarrollo del Avance 8.
+realizadas durante el desarrollo, integración y
+validación definitiva del Avance 8.
 
-El objetivo es respaldar el funcionamiento de la aplicación,
-los controles de seguridad y las verificaciones realizadas
-durante el proceso de desarrollo e integración.
+El objetivo es respaldar el funcionamiento de la
+aplicación, los controles de seguridad y las
+verificaciones realizadas en Vercel Preview,
+Vercel Production y Supabase.
+
 
 ## 1. Seguridad y autenticación
 
@@ -140,13 +143,20 @@ privado cuando cuentan con una sesión y un perfil autorizado.
 | Apoyo a seguridad e integración | 3 |
 | Pruebas independientes funcionales | 12 |
 | Pruebas independientes de seguridad | 18 |
-| Total | 57 |
+
+| Validación definitiva de producción | 20 |
+| Total | 77 |
 
 Las primeras 27 imágenes corresponden al desarrollo
 y las verificaciones de integración.
 
-Las 30 imágenes restantes corresponden a las pruebas
+Otras 30 imágenes corresponden a las pruebas
 independientes realizadas por Edgar y Pablo.
+
+Las últimas 20 imágenes corresponden a la
+validación definitiva de producción realizada
+el 30 de noviembre de 2026.
+
 
 Las pruebas automatizadas, las comprobaciones SQL,
 las verificaciones reales y las pruebas independientes
@@ -209,9 +219,10 @@ y 30 segundos y fue revisado visualmente.
 Los intervalos de las cuatro pruebas se encuentran
 documentados en el [documento de permisos](../../permisos.md).
 
-Permanece pendiente comprobar el acceso público
-al enlace y el cumplimiento de la duración exigida
+El responsable confirmó el acceso público al enlace
+y el cumplimiento de la duración exigida
 por la pauta de evaluación.
+
 
 
 Las limitaciones identificadas se conservan como
@@ -232,9 +243,11 @@ Las pruebas automatizadas no reemplazan las pruebas
 reales de integración ni las pruebas independientes
 exigidas en el Avance 8.
 
-Las verificaciones reales fueron realizadas en
-Vercel Preview. La validación definitiva del entorno
-de producción deberá efectuarse antes de la entrega.
+Las verificaciones iniciales fueron realizadas en
+Vercel Preview y posteriormente complementadas
+con la validación definitiva de producción
+del 30 de noviembre de 2026.
+
 
 Las evidencias deben corresponder a pruebas efectivamente
 realizadas y no deben contener contraseñas, tokens
@@ -246,49 +259,72 @@ deben conservarse como respaldo.
 
 ## 9. Validación definitiva de producción
 
-Como parte del cierre del Avance 8 se preparó
-un protocolo de validación para comprobar el
-funcionamiento de la aplicación después de
-su publicación definitiva en Vercel Production.
+El 30 de noviembre de 2026 se realizó la
+validación definitiva del Avance 8 sobre
+la aplicación publicada en Vercel Production.
 
-La validación contempla trece comprobaciones
+**Responsable:** Felipe Hernández.
+
+**Commit funcional validado:** 9f59c5e.
+
+**Pull Request de publicación:** 31.
+
+La validación incluyó trece comprobaciones
 relacionadas con el despliegue, autenticación,
 permisos, validación de datos, persistencia,
 auditoría y disponibilidad de la documentación.
 
-### Documentos de respaldo
-
-- [Protocolo de validación de producción](../../validacion_produccion.md)
-- [Consultas SQL de validación de producción](../../../db/prueba_08_validacion_produccion.sql)
-
-### Consultas preparadas
-
-| Consulta | Objetivo |
-| --- | --- |
-| 1 | Verificar la ausencia de registros inválidos. |
-| 2 | Comprobar la persistencia y auditoría. |
-| 3A | Verificar la activación de RLS. |
-| 3B | Revisar las políticas de seguridad existentes. |
-| 3C | Verificar las restricciones de eliminación física. |
-
-Las consultas son de solo lectura y no modifican
-los registros ni las políticas de la base de datos.
-
-Los folios de ejemplo deberán reemplazarse por
-los correspondientes a las solicitudes realizadas
-durante la validación definitiva.
-
-### Estado de validación
+### 9.1. Resultados
 
 | Indicador | Resultado |
 | --- | ---: |
 | Comprobaciones planificadas | 13 |
-| Comprobaciones ejecutadas | 0 |
-| Comprobaciones satisfactorias | 0 |
-| Comprobaciones pendientes | 13 |
+| Comprobaciones ejecutadas | 13 |
+| Comprobaciones satisfactorias | 13 |
+| Resultados desfavorables observados | 0 |
+| Comprobaciones pendientes | 0 |
+| Capturas de respaldo | 20 |
 
-Las evidencias de producción se incorporarán
-después de publicar y verificar el Avance 8.
+### 9.2. Documentos de respaldo
 
-Esta validación complementa las pruebas anteriores
-y no reemplaza las pruebas independientes.
+- [Validación definitiva de producción](../../validacion_produccion.md)
+- [Índice de evidencias de producción](produccion/README.md)
+- [Consultas SQL de producción](../../../db/prueba_08_validacion_produccion.sql)
+- [Pull Request de publicación #31](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/31)
+
+### 9.3. Consultas SQL
+
+| Consulta | Objetivo | Estado |
+| --- | --- | --- |
+| 1 | Verificar ausencia de registros inválidos. | Ejecutada |
+| 2 | Comprobar persistencia y auditoría. | Ejecutada |
+| 3A | Verificar activación de RLS. | Complementaria |
+| 3B | Revisar políticas de seguridad. | Complementaria |
+| 3C | Verificar restricciones de eliminación física. | Complementaria |
+
+Las consultas 1 y 2 contienen los folios reales
+utilizados durante las pruebas VP-06 y VP-10.
+
+Ambas fueron ejecutadas mediante consultas de
+solo lectura en Supabase.
+
+Las consultas 3A, 3B y 3C se conservan para
+futuras verificaciones complementarias y no
+fueron ejecutadas durante esta etapa.
+
+### 9.4. Consideraciones finales
+
+Las 20 capturas de producción complementan las
+57 evidencias recopiladas durante el desarrollo,
+la integración y las pruebas independientes.
+
+Se conservan las limitaciones identificadas
+en PF-04 y PS-04.
+
+La revisión de despliegues históricos corresponde
+a una muestra de los despliegues disponibles.
+
+La validación definitiva no reemplaza las pruebas
+independientes ni constituye una auditoría
+exhaustiva de seguridad.
+
