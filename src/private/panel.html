@@ -1,0 +1,216 @@
+
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel interno | Aqua Trace</title>
+  <link rel="stylesheet" href="/estilo.css">
+  <script type="module" src="/app.js"></script>
+</head>
+
+<script type="module">
+  import { configurarCierreSesion } from '/logout.js';
+
+  const boton = document.querySelector('#cerrar-sesion');
+  const mensaje = document.querySelector('#mensaje-sesion');
+
+  configurarCierreSesion(boton, mensaje);
+
+  boton.disabled = false;
+</script>
+
+<body>
+
+<header>
+  <div class="wrap">
+    <div>
+      Aqua Trace <span>Equipo 7</span>
+    </div>
+
+    <button
+      id="cerrar-sesion"
+      type="button"
+      disabled
+    >
+      Cerrar sesión
+    </button>
+  </div>
+</header>
+
+  <main class="wrap">
+    <p
+  id="mensaje-sesion"
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+></p>
+
+    <h1>Registrar gestión</h1>
+
+    <p class="intro">
+      Revisa el respaldo de una anomalía y registra tu decisión.
+      Usa solo datos ficticios.
+    </p>
+
+    <div class="layout">
+
+      <section aria-labelledby="evento-titulo" class="panel">
+
+        <h2 id="evento-titulo">Evento de monitoreo</h2>
+
+        <label for="evento">Evento de prueba</label>
+
+        <select id="evento">
+          <option value="7001">
+            7001 · Sobreflujo de caudal
+          </option>
+          <option value="7002">
+            7002 · Dato faltante
+          </option>
+        </select>
+
+        <dl aria-live="polite">
+          <dt>Pozo</dt>
+          <dd id="pozo"></dd>
+
+          <dt>Estado de revisión</dt>
+          <dd id="estado"></dd>
+
+          <dt>Evidencia de ejemplo</dt>
+          <dd id="evidencia"></dd>
+        </dl>
+
+      </section>
+
+      <section aria-labelledby="decision-titulo" class="panel">
+
+        <h2 id="decision-titulo">Decisión del analista</h2>
+
+        <form id="gestion" novalidate>
+
+          <fieldset id="campos" disabled>
+
+            <legend class="sr">Datos de la gestión</legend>
+
+            <label for="accion">Acción realizada</label>
+
+            <select id="accion" name="accion" required>
+              <option value="">Selecciona una acción</option>
+              <option>Validar evento</option>
+              <option>Descartar evento</option>
+              <option>Registrar observación</option>
+            </select>
+
+            <label for="resultado">Resultado de la revisión</label>
+
+            <select id="resultado" name="resultado" required>
+              <option value="">Selecciona un resultado</option>
+            </select>
+
+            <label for="comentario">Comentario</label>
+
+            <textarea
+              id="comentario"
+              name="comentario"
+              maxlength="600"
+              rows="3"
+              aria-describedby="comentario-ayuda comentario-error"
+              required
+            ></textarea>
+
+            <p class="ayuda" id="comentario-ayuda">
+              Hasta 300 caracteres.
+              Evita nombres y datos operacionales.
+            </p>
+
+            <p class="ayuda" id="comentario-contador" data-exceso="no">0/300</p>
+
+            <p id="comentario-error" role="alert" hidden></p>
+
+            <button type="submit">Guardar gestión</button>
+
+          </fieldset>
+
+        </form>
+
+        <p
+          id="mensaje"
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+        ></p>
+
+      </section>
+
+    </div>
+
+    <section aria-labelledby="lista-titulo" class="panel lista">
+
+      <div class="barra">
+        <h2 id="lista-titulo">Gestiones registradas</h2>
+
+        <div class="filtros">
+          <label for="filtro-estado">Estado</label>
+          <select id="filtro-estado">
+            <option value="">Todos</option>
+            <option>Registrada</option>
+            <option>Cerrada</option>
+            <option>Anulada</option>
+          </select>
+          <button id="actualizar" type="button">Actualizar</button>
+        </div>
+      </div>
+
+      <p class="ayuda" id="resumen" aria-live="polite"></p>
+
+      <p id="lista-estado" role="status" aria-live="polite" aria-atomic="true"></p>
+      <p id="lista-aviso" role="status" aria-live="polite" aria-atomic="true"></p>
+
+      <div class="tabla-scroll">
+        <table id="tabla" hidden>
+          <caption class="sr">Gestiones registradas</caption>
+          <thead>
+            <tr>
+              <th scope="col">Folio</th>
+              <th scope="col">Fecha</th>
+              <th scope="col">Evento</th>
+              <th scope="col">Acción</th>
+              <th scope="col">Resultado</th>
+              <th scope="col">Comentario</th>
+              <th scope="col">Estado</th>
+              <th scope="col" id="columna-acciones" hidden>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="filas"></tbody>
+        </table>
+      </div>
+
+      <form id="anulacion" hidden novalidate>
+        <h3 id="anulacion-titulo">Anular gestión</h3>
+        <p class="ayuda">
+          La anulación es definitiva: el registro se conserva, pero no se podrá reabrir.
+        </p>
+
+        <label for="motivo">Motivo de la anulación</label>
+        <textarea
+          id="motivo"
+          name="motivo"
+          maxlength="600"
+          rows="3"
+          aria-describedby="motivo-contador motivo-error"
+          required
+        ></textarea>
+        <p class="ayuda" id="motivo-contador" data-exceso="no">0/300</p>
+        <p id="motivo-error" role="alert" hidden></p>
+
+        <button type="submit">Confirmar anulación</button>
+        <button type="button" id="cancelar-anulacion" class="secundario">Cancelar</button>
+      </form>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

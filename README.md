@@ -1,3 +1,4 @@
+
 # Sistema de apoyo al monitoreo y trazabilidad de pozos - Equipo 7
 
 ## Qué es la solución
@@ -5,6 +6,7 @@
 La propuesta consiste en una plataforma de apoyo para la revisión de datos de monitoreo de pozos de Codelco Chuquicamata. Su propósito es facilitar la detección oportuna de anomalías, centralizar la información necesaria para revisar cada evento y mantener la trazabilidad de las acciones y tickets asociados.
 
 La solución busca disminuir la revisión manual de grandes volúmenes de datos y presentar al analista información priorizada para apoyar su trabajo. Los datos originales no se modifican automáticamente y la validación humana se mantiene antes de gestionar o enviar un ticket.
+
 ### Problema observado
 
 El problema se presenta durante la revisión periódica de los datos de monitoreo de pozos y la preparación de antecedentes asociados a la DGA. El ingeniero o analista de monitoreo de Unisource debe revisar registros provenientes de múltiples pozos, identificar anomalías y relacionarlas con su evidencia y gestión correspondiente.
@@ -19,16 +21,16 @@ Para el MVP, los datos serán incorporados mediante archivos exportados desde la
 
 Una anomalía corresponde a una condición detectada mediante reglas definidas y verificables sobre los datos. Entre ellas se consideran registros faltantes, valores duplicados, lecturas en cero, superación de umbrales, inconsistencias entre caudal y totalizador y cambios bruscos en las variables monitoreadas.
 
-El sistema identifica y prioriza estas condiciones para facilitar su revisión, pero la validación final y la decisión sobre su gestión permanecen en el responsable del proceso.
+El sistema busca identificar y priorizar estas condiciones para facilitar su revisión, pero la validación final y la decisión sobre su gestión permanecen en el responsable del proceso.
 
 ### Cómo se evaluará el resultado
 
 Para comprobar si la solución mejora el proceso actual se utilizarán indicadores medibles:
 
-- tiempo requerido para revisar las anomalías de un período;
-- porcentaje de anomalías que mantienen evidencia asociada;
-- porcentaje de tickets vinculados al evento que los originó;
-- tiempo transcurrido entre la detección de una anomalía y su revisión.
+- Tiempo requerido para revisar las anomalías de un período.
+- Porcentaje de anomalías que mantienen evidencia asociada.
+- Porcentaje de tickets vinculados al evento que los originó.
+- Tiempo transcurrido entre la detección de una anomalía y su revisión.
 
 Antes de comparar el MVP con el proceso actual se medirá una línea base del tiempo que requiere hoy la revisión manual.
 
@@ -50,7 +52,6 @@ El ticket queda relacionado con el pozo, la fecha del evento, el tipo de anomal�
 
 El sistema no toma automáticamente la decisión final de generar un ticket. El analista revisa la evidencia y valida previamente si corresponde continuar con la gestión.
 
-
 ## Para quién es
 
 El usuario directo es el ingeniero o analista de monitoreo de Unisource Ingeniería, responsable de revisar los datos de los pozos, analizar las anomalías detectadas y registrar su gestión y trazabilidad.
@@ -59,59 +60,250 @@ El receptor de la información es el profesional responsable del control hídric
 
 El supervisor o jefatura responsable del servicio de monitoreo de Unisource valida las acciones operacionales realizadas sobre los eventos. El acceso y uso de los datos debe mantenerse bajo las autorizaciones definidas por Codelco como responsable de la información monitoreada.
 
+## Arquitectura del Avance 8
 
+El Avance 8 amplía la prueba de concepto del Avance 7, incorporando autenticación, control de acceso por rol, robustecimiento funcional y registro de gestiones con campos de auditoría.
+
+La aplicación utiliza HTML, CSS y JavaScript para la interfaz, Node.js 24 para el backend, Vercel Functions para los servicios de aplicación y PostgreSQL mediante Supabase para la persistencia de datos.
+
+| Componente | Función | Ubicación |
+| --- | --- | --- |
+| Interfaz privada | Panel para registrar y consultar gestiones. Solo se entrega a usuarios autenticados con perfil activo y rol autorizado. | `src/private/panel.html`, `api/panel.mjs` |
+| Autenticación | Inicio, verificación y cierre de sesión con Supabase Auth. Cookies con atributos HttpOnly, Secure y SameSite. | `src/auth.mjs`, `src/sesion.mjs`, `api/auth.mjs` |
+| Autorización | Verificación de identidad, perfil activo y rol en el servidor. | `src/autorizacion.mjs` |
+| API de gestión | Registro, consulta, cierre y anulación de gestiones con validación de datos y permisos. | `api/gestion.mjs`, `src/gestion-rest.mjs` |
+| Base de datos | PostgreSQL con RLS, permisos mínimos por columna, control de transiciones y auditoría. | `db/001_esquema_inicial.sql`, `db/002_seguridad_y_validaciones.sql` |
+| Publicación | Vercel, con rutas internas protegidas mediante el controlador del panel. | `vercel.json` |
+| Pruebas automatizadas | Verificación de autenticación, autorización y robustecimiento. | `src/*.test.mjs` |
+| Integración continua | Ejecución de pruebas mediante GitHub Actions. | `.github/workflows/` |
+
+### Flujo de una solicitud
+
+1. El usuario inicia sesión mediante Supabase Auth y la aplicación establece cookies seguras de sesión.
+2. El servidor comprueba la sesión, el perfil activo y el rol antes de entregar el panel o atender una solicitud a la API.
+3. Las operaciones de datos se realizan utilizando la identidad del usuario autenticado.
+4. PostgreSQL aplica las políticas RLS, los permisos por columna y las restricciones correspondientes.
+5. La base de datos asigna la identidad del creador, el estado inicial, las fechas y los campos de auditoría que correspondan.
+
+El diseño aplica el principio de denegación por defecto. Ocultar botones en el navegador no constituye por sí solo un mecanismo de seguridad.
+
+### Roles y permisos
+
+| Rol | Operaciones permitidas |
+| --- | --- |
+| Analista | Registrar gestiones sobre eventos con respaldo suficiente y consultar sus propias gestiones. |
+| Supervisor | Consultar todas las gestiones, cerrarlas y anularlas. No puede registrar nuevas gestiones. |
+| Administrador | Sin acceso operativo a las gestiones en el alcance actual. |
+| Sin sesión | Sin acceso al panel interno ni a las operaciones protegidas. |
+
+El Analista y el Supervisor pueden consultar el resumen operativo agregado.
+
+Las transiciones permitidas son:
+
+- Registrada a Cerrada.
+- Registrada a Anulada.
+- Cerrada a Anulada.
+
+La anulación requiere justificación, es definitiva y conserva el registro original. No se permite su eliminación física mediante la aplicación.
+
+El detalle de los roles, permisos y políticas se encuentra en [docs/permisos.md](docs/permisos.md).
+
+### Robustecimiento funcional
+
+La aplicación incorpora validaciones en el formulario y el servidor, complementadas por restricciones de integridad en la base de datos.
+
+Se rechazan comentarios vacíos o de más de 300 caracteres, se reconocen solicitudes repetidas con el mismo folio, se conservan los datos del formulario cuando no se confirma el guardado por problemas de conexión y se informa al usuario frente a registros inexistentes.
+
+El detalle de las reglas de validación se encuentra en [docs/robustecimiento.md](docs/robustecimiento.md).
 
 ## Cómo se instala y se ejecuta
 
-La PoC permite registrar una gestión sobre un evento de ejemplo, con acción, resultado y comentario, y obtener un folio vinculado al evento. El backend valida la solicitud y permite guardar únicamente cuando el evento tiene respaldo suficiente.
+### Preparación del entorno
 
-1. Clona este repositorio y abre una terminal en su raíz.
-2. Instala Node.js 24. El proyecto usa sus módulos incorporados.
-3. Ejecuta `npm run dev` y abre <http://127.0.0.1:3000>. La app crea `aqua-local.sqlite` con dos eventos ficticios. Este modo funciona sin credenciales.
-4. Para verificar los casos de backend y persistencia, ejecuta `npm test`.
+1. Clonar el repositorio y abrir una terminal en su raíz.
+2. Instalar Node.js 24.
+3. Crear un proyecto de demostración en Supabase.
+4. Revisar y ejecutar los archivos SQL de implementación en el orden indicado.
+5. Configurar las variables de entorno en Vercel.
+6. Crear las cuentas ficticias de evaluación en Supabase Auth y sus perfiles asociados con los roles correspondientes.
+7. Ejecutar las pruebas automatizadas.
 
-**Caso exitoso.** Selecciona el evento 7001, elige «Validar evento» y «Sin ticket», escribe «Se revisó la lectura de ejemplo» y presiona «Guardar gestión». La pantalla indica el evento y el folio del registro.
+Archivos de implementación:
 
-**Caso de error.** Elige el evento 7002. La pantalla muestra «Pendiente» y «Se requieren antecedentes adicionales para continuar». El guardado queda deshabilitado. Los pasos para repetir el rechazo enviando una petición directa al backend y comprobar el almacenamiento están en [la evidencia de arquitectura](docs/arquitectura.md#evidencia).
+- [Esquema inicial](db/001_esquema_inicial.sql)
+- [Seguridad y validaciones](db/002_seguridad_y_validaciones.sql)
 
-### Publicación de la PoC
+Estos archivos están destinados a configurar un entorno nuevo. No deben ejecutarse nuevamente sobre una base existente sin revisar previamente su configuración.
 
-- **Dirección pública en Vercel:** https://proyecto-pozos-app.vercel.app
-- **Video de 1 a 2 minutos:** https://drive.google.com/file/d/18-KrztY35g75AMe-iVTkiagLQ9COtO_B/view
+### Variables de entorno
 
-Pasos para publicar:
+| Variable | Descripción |
+| --- | --- |
+| `SUPABASE_URL` | Dirección del proyecto Supabase. |
+| `SUPABASE_PUBLISHABLE_KEY` | Clave publicable utilizada por el servidor para conectarse a Supabase. |
 
-1. Crea una base exclusiva para la demo en [Turso](https://docs.turso.tech/) y ejecuta las sentencias de [src/datos.sql](src/datos.sql) en su consola SQL. El script se puede volver a ejecutar y conserva los registros ya creados.
-2. Importa el repositorio en Vercel. Selecciona la raíz del repositorio, el preset `Other`, Node.js 24 y `main` como rama de producción. El archivo `vercel.json` indica dónde están los archivos públicos.
-3. En las variables de entorno de Vercel, para **Production**, configura `TURSO_DATABASE_URL` (URL de la base de demo) y `TURSO_AUTH_TOKEN` (token servidor de esa base con permisos de escritura). `.env.example` enumera las variables. El código del navegador no las usa.
-4. Una vez integrado el PR de `dev` a `main`, abre el dominio de producción en incógnito. Si pide cuenta de Vercel, revisa la protección de ese despliegue. Prueba en producción el éxito y el error, contrasta el folio con la base y agrega este enlace y el del video al README.
+Las variables se configuran en Vercel para los entornos Preview y Production.
 
-Para el video, muestra la URL abierta en incógnito, guarda una gestión del evento 7001 y muestra su folio. Luego intenta guardar con el comentario vacío para mostrar el error debajo del campo. Puedes cerrar mostrando el bloqueo del evento 7002. Graba la pantalla y explica el recorrido con tu voz.
+La aplicación utiliza la sesión del usuario para realizar las operaciones sujetas a las políticas RLS.
+
+El archivo [.env.example](.env.example) contiene los nombres de las variables de referencia.
+
+Las variables `TURSO_DATABASE_URL` y `TURSO_AUTH_TOKEN` corresponden a la arquitectura anterior del Avance 7 y se conservan como referencia histórica.
+
+Las contraseñas, tokens de acceso y claves secretas no deben incorporarse al repositorio.
+
+### Ejecución de pruebas automatizadas
+
+Desde una terminal ubicada en la raíz del repositorio, utilizando Node.js 24, ejecutar:
+
+```bash
+npm test
+```
+
+Las pruebas verifican los mecanismos de autenticación, autorización, validación de datos y operaciones sobre las gestiones mediante servicios simulados y casos de prueba automatizados.
+
+También se ejecutan mediante GitHub Actions.
+
+El comando `npm run dev` corresponde al servidor local de la arquitectura anterior del Avance 7. Este modo no representa actualmente el entorno integrado de autenticación y seguridad del Avance 8.
+
+Para evaluar el funcionamiento real de la versión actual se utiliza la aplicación desplegada en Vercel y conectada a Supabase.
+
+### Publicación de la aplicación
+
+- **Dominio de producción:** https://proyecto-pozos-app.vercel.app
+- **Rama de producción:** `main`
+- **Entorno de integración:** Vercel Preview.
+
+La publicación definitiva del Avance 8 se realizará mediante la integración de las ramas de trabajo hacia `dev` y posteriormente hacia `main`.
+
+Una vez publicada, la aplicación deberá permitir el acceso a su página de inicio de sesión sin requerir una cuenta de Vercel.
+
+El acceso al panel interno requiere una cuenta autorizada de Aqua Trace.
+
+La validación definitiva de producción permanece pendiente hasta completar la integración del equipo.
+
+## Evaluación de la aplicación
+
+La evaluación utiliza exclusivamente cuentas y datos ficticios.
+
+**Dirección de acceso:**
+
+https://proyecto-pozos-app.vercel.app
+
+Las siguientes instrucciones corresponden al Avance 8 y deberán utilizarse una vez publicada la versión definitiva.
+
+Las credenciales de evaluación se entregan directamente a la profesora por correo electrónico.
+
+### Caso 1. Registro de una gestión como Analista
+
+1. Abrir la dirección publicada en Vercel.
+2. Iniciar sesión con la cuenta de Analista.
+3. Seleccionar el evento 7001 - Sobreflujo de caudal.
+4. Seleccionar Validar evento como acción realizada.
+5. Seleccionar Ticket requerido como resultado.
+6. Ingresar un comentario ficticio, por ejemplo: Se revisó la evidencia del evento de prueba.
+7. Presionar Guardar gestión.
+8. Comprobar el mensaje de confirmación y el folio.
+9. Revisar la gestión en el listado de registros.
+
+**Resultado esperado:** la gestión queda almacenada con estado Registrada, asociada al usuario autenticado.
+
+### Caso 2. Validación de un campo obligatorio
+
+1. Mantener iniciada la sesión de Analista.
+2. Seleccionar el evento 7001.
+3. Seleccionar una acción y un resultado válidos.
+4. Dejar vacío el comentario.
+5. Presionar Guardar gestión.
+
+**Resultado esperado:** la aplicación informa que debe ingresarse el comentario y no almacena una gestión inválida.
+
+### Caso 3. Evento sin respaldo suficiente
+
+1. Seleccionar el evento 7002 - Dato faltante.
+2. Revisar el estado y la evidencia disponible.
+3. Comprobar la disponibilidad del formulario de registro.
+
+**Resultado esperado:** el sistema informa que se requieren antecedentes adicionales y no permite registrar una gestión para dicho evento.
+
+### Caso 4. Cierre y anulación como Supervisor
+
+1. Identificar el folio de la gestión creada durante el caso 1.
+2. Cerrar la sesión de Analista.
+3. Iniciar sesión con la cuenta de Supervisor.
+4. Buscar la gestión correspondiente en el listado.
+5. Presionar Cerrar.
+6. Comprobar el estado Cerrada.
+7. Presionar Anular sobre la misma gestión.
+8. Ingresar un motivo ficticio de anulación.
+9. Presionar Confirmar anulación.
+10. Comprobar el estado Anulada.
+
+**Resultado esperado:** la gestión conserva su folio y decisión original.
+
+La anulación es lógica y definitiva. El registro no se elimina físicamente de la base de datos.
+
+El Supervisor no está autorizado para crear nuevas gestiones.
+
+### Caso 5. Cierre de sesión
+
+1. Presionar Cerrar sesión.
+2. Intentar acceder nuevamente a la dirección principal sin autenticarse.
+
+**Resultado esperado:** la aplicación redirige al inicio de sesión y no permite acceder al panel interno.
+
+### Consideraciones de evaluación
+
+- Utilizar únicamente información ficticia.
+- No ingresar datos personales ni operacionales.
+- Conservar los folios generados durante las pruebas.
+- No eliminar físicamente las gestiones.
+- El comentario y el motivo de anulación admiten hasta 300 caracteres.
+- Los registros anulados pueden consultarse, pero no pueden reabrirse.
+
+Estos cinco casos permiten recorrer las principales funcionalidades de la aplicación. Las pruebas independientes de robustecimiento y seguridad se documentan por separado.
 
 ## En qué estado está
 
-El proyecto se encuentra en una etapa inicial de desarrollo. Actualmente se cuenta con:
+El proyecto cuenta con los siguientes avances:
 
-- definición del desafío y propuesta de valor;
-- alcance preliminar;
-- identificación de usuarios y beneficiarios;
-- caso de uso principal;
-- maqueta digital preliminar;
-- roadmap inicial;
-- estructura preliminar de datos;
-- prototipo navegable de fidelidad media del flujo principal;
-- repositorio organizado para continuar el desarrollo.
+- Definición del desafío y propuesta de valor.
+- Identificación de usuarios y beneficiarios.
+- Alcance preliminar y roadmap.
+- Historias de usuario y wireframes.
+- Prototipo navegable del flujo principal.
+- Diseño de prueba de usuarios.
+- Arquitectura de la prueba de concepto.
+- Registro y persistencia de gestiones.
+- Operaciones de consulta, cierre y anulación.
+- Validaciones de datos.
+- Autenticación y gestión de sesiones.
+- Autorización según roles y pertenencia.
+- Políticas RLS y permisos por columna.
+- Resumen operativo y campos de auditoría.
+- Pruebas automatizadas.
+- Verificaciones reales de integración.
 
-La PoC del Avance 7 implementa un registro de gestión con una base de demostración. El alcance restante del MVP continúa en diseño.
+El alcance actual se concentra en el objeto GESTION y sus tablas asociadas, de acuerdo con los requisitos del Avance 8.
+
+El desarrollo integrado fue verificado en Vercel Preview y Supabase.
+
+La detección automática de anomalías, carga de archivos y emisión de tickets corresponden al alcance restante del MVP y continúan en diseño.
+
+
+Las pruebas independientes fueron integradas y el video
+de seguridad fue revisado visualmente. Permanece pendiente
+la comprobación del acceso público al video y la validación
+definitiva de producción.
 
 ## Quiénes la desarrollan
 
 Equipo N° 7:
 
-- Omar Carvajal Sepúlveda
-- Felipe Hernández Álvarez
-- Edgar Romero Sayritupac
-- Pablo Urrutia Albornoz
+- Omar Carvajal Sepúlveda.
+- Felipe Hernández Álvarez.
+- Edgar Romero Sayritupac.
+- Pablo Urrutia Albornoz.
 
 ## Avance 4 · Historias de usuario y wireframes
 
@@ -124,7 +316,7 @@ Equipo N° 7:
 - [Prototipo navegable en Figma](https://www.figma.com/proto/xj8Y7bch5eofbDyEB6uYeH/WF-AquaTrace-AO15112026?node-id=42-288&p=f&t=gDEEILfUkMw6wbEt-0&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=42%3A288&page-id=0%3A1)
 - [Documentación del prototipo](docs/prototipo.md)
 - [Análisis ético del prototipo](docs/etica.md)
-  
+
 ## Documentación complementaria
 
 - [Retroalimentación del Avance 3](docs/unidad1/retroalimentacion_avance3.md)
@@ -139,3 +331,198 @@ Equipo N° 7:
 ## Avance 7 · Arquitectura y prueba de concepto
 
 - [Diagrama de componentes, camino delgado y casos de prueba](docs/arquitectura.md)
+
+- [Video de la prueba de concepto del Avance 7](https://drive.google.com/file/d/18-KrztY35g75AMe-iVTkiagLQ9COtO_B/view)
+
+Esta documentación describe la arquitectura original de la PoC basada en Turso.
+
+## Avance 8 · Robustecimiento funcional, seguridad y permisos
+
+El Avance 8 amplía la acción principal de la prueba de concepto, incorporando controles de validación, operaciones sobre el dato y mecanismos de seguridad según los roles del sistema.
+
+El objeto evaluado corresponde a GESTION y sus tablas asociadas: perfil y evento.
+
+### Parte A. Robustecimiento funcional
+
+- Creación, consulta, actualización de estado y anulación lógica de gestiones.
+- Validación de datos.
+- Control de solicitudes duplicadas.
+- Manejo de errores y estados de la interfaz.
+- Conservación de los datos ingresados ante errores de conexión.
+- Pruebas independientes de robustecimiento.
+
+[Documento de robustecimiento funcional](docs/robustecimiento.md)
+
+### Parte B. Seguridad y permisos
+
+- Autenticación mediante Supabase Auth.
+- Protección de rutas internas.
+- Autorización en el servidor.
+- Verificación de rol y pertenencia.
+- Políticas de seguridad a nivel de fila (RLS).
+- Permisos mínimos por columna.
+- Control de transiciones de estado.
+- Conservación de registros y campos de auditoría.
+- Pruebas independientes de seguridad.
+
+[Documento de permisos y seguridad](docs/permisos.md)
+
+### Resultados técnicos
+
+| Tipo de verificación | Ejecutadas | Aprobadas |
+| --- | ---: | ---: |
+| Pruebas automatizadas integradas | 56 | 56 |
+| Comprobaciones SQL de seguridad | 26 | 26 |
+| Verificaciones reales de integración | 5 | 5 |
+
+Las verificaciones reales fueron realizadas en Vercel Preview y Supabase con cuentas y datos ficticios.
+
+Los resultados corresponden a diferentes niveles de comprobación y no sustituyen las pruebas independientes requeridas por la pauta.
+
+La integración de seguridad y documentación se realizó mediante el Pull Request #26, aprobado e integrado el 29 de noviembre de 2026.
+
+- [Pull Request de cierre de seguridad](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/26)
+- [Ejecución de GitHub Actions posterior a la integración](https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/46330883932)
+
+
+### Documentación y evidencias
+
+| Documento | Enlace |
+| --- | --- |
+| Reglas de validación y robustecimiento | [Consultar](docs/robustecimiento.md) |
+| Matriz de roles y políticas RLS | [Consultar](docs/permisos.md) |
+| Verificación real de integración | [Consultar](docs/verificacion_integracion.md) |
+| Evidencias del Avance 8 | [Consultar](docs/evidencias/avance8/README.md) |
+| Implementación y consultas SQL | [Consultar](db/) |
+| Bitácora de IA de robustecimiento | [Consultar](docs/bitacora-ia/avance8-robustecimiento.md) |
+| Bitácora de IA de seguridad | [Consultar](docs/bitacora-ia/avance8-seguridad.md) |
+| Protocolo de validación de producción | [Consultar](docs/validacion_produccion.md) |
+| Consultas SQL de validación de producción | [Consultar](db/prueba_08_validacion_produccion.sql) |
+
+La validación definitiva de producción contempla
+trece comprobaciones de funcionamiento, seguridad,
+persistencia y disponibilidad de la documentación.
+
+Su ejecución se realizará después de la integración
+definitiva del Avance 8 hacia main.
+
+
+
+### Distribución de responsabilidades
+
+| Integrante | Responsabilidad |
+| --- | --- |
+| Omar Carvajal | Robustecimiento funcional e integración. |
+| Felipe Hernández | Autenticación, seguridad, permisos y verificación real de integración. |
+| Edgar Romero | Pruebas independientes de robustecimiento funcional. |
+| Pablo Urrutia | Pruebas independientes de seguridad y permisos. |
+
+
+### Pruebas independientes
+
+Las pruebas independientes fueron realizadas sobre la
+aplicación desplegada en Vercel Preview y conectada
+a Supabase, utilizando cuentas y datos ficticios.
+
+| Prueba | Resultado |
+| --- | --- |
+| PF-01. Campo obligatorio vacío | Satisfactorio. HTTP 422. |
+| PF-02. Doble envío | Satisfactorio. Control de solicitudes repetidas con el mismo folio. |
+| PF-03. Comentario excesivo | Satisfactorio. HTTP 422. |
+| PF-04. Interrupción de conexión | Verificación parcial. |
+| PF-05. Registro inexistente | Satisfactorio. HTTP 404 y 422. |
+| PS-01. Acceso sin autenticación | Satisfactorio. HTTP 303 y 401. |
+| PS-02. Consulta de registros ajenos | Satisfactorio. HTTP 200, 404 y 200 según el usuario. |
+| PS-03. Operación no autorizada | Satisfactorio. HTTP 403. |
+| PS-04. Revisión de credenciales | Sin secretos detectados dentro del alcance revisado. Cobertura histórica limitada. |
+
+#### Robustecimiento funcional
+
+Responsable: Edgar Romero.
+
+Se obtuvieron cuatro resultados satisfactorios y
+una verificación parcial, respaldados mediante
+doce capturas de pantalla.
+
+En PF-04 se comprobó la conservación de datos
+ante problemas de conexión y la recuperación
+del funcionamiento. La interrupción durante
+una solicitud de guardado en curso no fue concluyente.
+
+La ausencia de registros inválidos se comprobará
+de manera complementaria durante la validación
+definitiva de producción.
+
+Documentación:
+
+- [Informe de pruebas funcionales](docs/pruebas-funcionales.md)
+- [Evidencias de robustecimiento](docs/evidencias/avance8/robustecimiento/README.md)
+- [Bitácora de IA de pruebas funcionales](docs/bitacora-ia/avance8-pruebas-funcionales.md)
+- [Pull Request de integración #29](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/29)
+
+#### Seguridad y permisos
+
+Responsable: Pablo Urrutia.
+
+El informe independiente presenta cuatro pruebas
+aprobadas por su ejecutor, respaldadas mediante
+dieciocho capturas de pantalla.
+
+En la revisión de cierre se consideran satisfactorias
+las pruebas PS-01, PS-02 y PS-03.
+
+Para PS-04 no se identificaron secretos reales
+dentro del alcance revisado. Se mantiene como
+limitación la cobertura de la revisión del
+historial Git.
+
+Documentación:
+
+- [Informe de pruebas independientes de seguridad](docs/pruebas-seguridad.md)
+- [Evidencias gráficas de seguridad](registros/)
+- [Pull Request de integración #28](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/28)
+
+
+### Video de demostración del Avance 8
+
+El video presenta las pruebas independientes
+de seguridad y permisos realizadas por Pablo Urrutia.
+
+- [Video demostrativo de pruebas de seguridad](https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=sharing)
+
+**Duración:** 2 minutos y 30 segundos aproximadamente.
+
+| Prueba | Descripción | Intervalo aproximado |
+| --- | --- | --- |
+| PS-01 | Acceso sin autenticación | 00:18 - 00:50 |
+| PS-02 | Consulta de registros ajenos | 00:50 - 01:43 |
+| PS-03 | Operación no autorizada | 01:43 - 02:05 |
+| PS-04 | Revisión de credenciales | 02:05 - 02:30 |
+
+La revisión visual del video permitió identificar
+las cuatro pruebas y sus referencias temporales.
+
+Para PS-04 se mantiene la limitación relacionada
+con la cobertura del historial Git.
+
+Permanece pendiente comprobar el acceso público
+al enlace y el cumplimiento de la duración
+establecida en la pauta.
+
+
+### Estado de publicación
+
+- Desarrollo funcional: implementado.
+- Seguridad y permisos: implementados.
+- Integración real en Preview: verificada.
+- Cierre de seguridad: integrado mediante PR #26.
+- Pruebas independientes de seguridad: integradas mediante PR #28.
+- Pruebas independientes funcionales: integradas mediante PR #29.
+- Video de seguridad: incorporado y revisado visualmente.
+- Protocolo de producción: preparado.
+- Consultas SQL de producción: preparadas.
+- Validación definitiva de producción: pendiente.
+
+La aplicación utiliza exclusivamente datos ficticios.
+Las credenciales de evaluación serán entregadas
+a la profesora por correo electrónico.
