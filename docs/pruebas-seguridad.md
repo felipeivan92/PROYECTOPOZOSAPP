@@ -80,3 +80,5 @@
 - **Alcance y limitaciones:** La revisión cubrió el árbol actual de la rama `avance8/pruebas-seguridad` (derivada de `avance8/robustecimiento`, commit `0da0016`) y los archivos rastreados visibles en GitHub. Como limitación, la inspección web se acota a los objetos indexados y visibles en las ramas activas del repositorio remoto, sin acceso a variables privadas almacenadas en los paneles de Vercel o Supabase.
 - **Evidencias:** `registros/12a_PS04_env_example.png`, `registros/12b_PS04_gitignore.png` (respaldo de entorno y ramas: `registros/00_entorno_commit.png`, `registros/00_entorno_ramas.png`, `registros/01_PR23.png`, `registros/02_PR24.png`).
 - **Veredicto:** **Aprobada**.
+
+- Link de las pruebas realizadas: **https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=drive_link**
