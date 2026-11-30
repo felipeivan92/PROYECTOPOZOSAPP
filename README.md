@@ -139,3 +139,9 @@ Equipo N° 7:
 ## Avance 7 · Arquitectura y prueba de concepto
 
 - [Diagrama de componentes, camino delgado y casos de prueba](docs/arquitectura.md)
+
+## Avance 8 · Pruebas independientes de seguridad y permisos
+
+- [Informe de pruebas independientes de seguridad y permisos (PS-01 a PS-04)](docs/pruebas-seguridad.md)
+- [Evidencias gráficas de las pruebas](registros/)
+- [Video demostrativo de pruebas independientes de seguridad](https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=sharing)
