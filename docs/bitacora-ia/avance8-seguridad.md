@@ -557,6 +557,33 @@ Documentación relacionada:
 - [PR 29](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/29)
 
 
+### 5.11. Revisión del video de seguridad
+
+Se adjuntó el archivo pruebas-seguridad.mp4 a la IA
+para apoyar la revisión visual de las pruebas.
+
+Mediante el análisis de fotogramas se identificaron
+los siguientes intervalos aproximados:
+
+| Prueba | Intervalo |
+| --- | --- |
+| PS-01 | 00:18 - 00:50 |
+| PS-02 | 00:50 - 01:43 |
+| PS-03 | 01:43 - 02:05 |
+| PS-04 | 02:05 - 02:30 |
+
+La duración total del archivo es de aproximadamente
+2 minutos y 30 segundos.
+
+Se incorporaron las referencias temporales al README
+y al documento de permisos.
+
+La revisión visual mantiene la limitación de PS-04
+respecto de la cobertura del historial Git.
+
+La IA no verificó el audio ni la disponibilidad
+pública del enlace de Google Drive.
+
 ## 6. Limitaciones actuales
 
 - Las pruebas automatizadas utilizan servicios
@@ -587,8 +614,10 @@ Documentación relacionada:
 - La prueba PS-04 no constituye una revisión
   exhaustiva de todo el historial Git.
 
-- Permanece pendiente la comprobación de la
-  duración, disponibilidad y minutos del video.
+
+- Permanece pendiente comprobar el acceso público
+  al video y el cumplimiento de la duración exigida
+  por la pauta de evaluación.
 
 - No se dispone del texto literal completo
   de todos los encargos originales a la IA.
@@ -638,7 +667,12 @@ Documentación relacionada:
 - [x] Documentar las limitaciones identificadas.
 - [x] Incorporar los enlaces al README.
 - [x] Preparar el protocolo de validación de producción.
-- [ ] Verificar el video demostrativo.
+- [x] Revisar visualmente el video demostrativo.
+- [x] Identificar los intervalos de cada prueba.
+- [x] Comprobar la duración total del archivo.
+- [ ] Comprobar el acceso público al video.
+- [ ] Confirmar el cumplimiento de la duración exigida
+  por la pauta de evaluación.
 - [ ] Completar la revisión grupal.
 - [ ] Integrar los cambios hacia dev y main.
 - [ ] Validar el despliegue definitivo en Vercel.
