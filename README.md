@@ -144,4 +144,4 @@ Equipo N° 7:
 
 - [Informe de pruebas independientes de seguridad y permisos (PS-01 a PS-04)](docs/pruebas-seguridad.md)
 - [Evidencias gráficas de las pruebas](registros/)
-- [Video demostrativo de pruebas independientes de seguridad](https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=sharing)
+- [Video demostrativo de pruebas independientes de seguridad]([https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=sharing](https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=sharing))
