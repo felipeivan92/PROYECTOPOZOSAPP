@@ -6,7 +6,7 @@
 **Avance:** 8  
 **Responsable de seguridad:** Felipe Hernández  
 **Última actualización:** 29 de noviembre de 2026  
-****Estado:** Seguridad implementada, integrada y verificada en Vercel Preview y Supabase. Pruebas independientes integradas, con limitaciones documentadas. Pendiente de validación definitiva de producción.
+**Estado:** Seguridad implementada, integrada y verificada en Vercel Preview y Supabase. Pruebas independientes integradas, con limitaciones documentadas. Pendiente de validación definitiva de producción.
 
 
 ## 1. Alcance
