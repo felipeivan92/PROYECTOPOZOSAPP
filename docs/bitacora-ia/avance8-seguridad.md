@@ -3,15 +3,16 @@
 
 ## Seguridad y autenticación de Aqua Trace
 
-**Responsable de seguridad:** Felipe Hernández
-**Equipo:** 7
+**Responsable de seguridad:** Felipe Hernández  
+**Equipo:** 7  
 **Ramas de trabajo:**
 - avance8/seguridad
 - avance8/robustecimiento
 - avance8/apoyo-seguridad
+- avance8/cierre-seguridad
 
-**Última actualización:** 28 de noviembre de 2026.
-**Estado:** Desarrollo integrado. Verificación real pendiente.
+**Última actualización:** 29 de noviembre de 2026.  
+**Estado:** Desarrollo de seguridad integrado y verificado en Supabase y Vercel Preview. Cierre documental completado.
 
 ## 1. Objetivo
 
@@ -76,6 +77,178 @@ acceso a Supabase y Vercel.
 Revisar los archivos existentes, comprobar cada commit
 en GitHub, ejecutar las pruebas automatizadas y respaldar
 los resultados mediante evidencias.
+
+### 2.3. Encargo de implementación de seguridad en Supabase
+
+Este registro corresponde a una síntesis retrospectiva
+del trabajo realizado con apoyo de IA durante la
+implementación de seguridad.
+
+No constituye una transcripción literal del prompt
+original, cuyo texto completo no se encuentra
+respaldado en esta bitácora.
+
+#### Campo 1. Objetivo
+
+Implementar las políticas de acceso y los mecanismos
+de seguridad sobre GESTION y sus tablas asociadas,
+de acuerdo con los roles y permisos definidos
+para Aqua Trace.
+
+#### Campo 2. Instrucción entregada
+
+**Contexto:**
+
+Aqua Trace permite registrar decisiones relacionadas
+con eventos de monitoreo de pozos.
+
+Durante el Avance 8 se requiere incorporar
+autenticación, autorización y políticas RLS que
+protejan la acción principal de la prueba de concepto.
+
+La especificación funcional de referencia corresponde
+a la matriz de roles y permisos del proyecto:
+
+| Rol | Crear | Consultar | Actualizar | Dar de baja |
+| --- | --- | --- | --- | --- |
+| Analista | Solo propios | Solo propios | Ninguno | Ninguno |
+| Supervisor | Ninguno | Todos | Todos | Todos |
+| Administrador | Ninguno | Ninguno | Ninguno | Ninguno |
+| Usuario no autenticado | Ninguno | Ninguno | Ninguno | Ninguno |
+
+La consulta de gestiones se refiere a su información
+individual. El resumen operativo agregado puede ser
+consultado por los roles operativos autorizados.
+
+[Matriz de permisos y justificaciones](../permisos.md)
+
+**Intención:**
+
+Implementar la seguridad en Supabase y en el servidor
+de forma que cada usuario pueda realizar únicamente
+las operaciones autorizadas para su rol.
+
+Generar las consultas SQL necesarias para establecer
+las políticas, restricciones y comprobaciones de acceso.
+
+**Restricciones:**
+
+- Mantener el alcance sobre GESTION, perfil y evento.
+- Aplicar denegación por defecto.
+- Verificar identidad, rol y pertenencia del registro.
+- No utilizar el ocultamiento de botones como único
+  mecanismo de autorización.
+- No exponer contraseñas ni claves secretas.
+- Conservar los datos originales de las gestiones.
+- No permitir la eliminación física de registros.
+- Mantener el trabajo separado mediante ramas.
+- Utilizar exclusivamente datos y cuentas ficticias.
+- No declarar aprobadas pruebas sin haberlas ejecutado.
+
+**Verificación:**
+
+Revisar el código SQL antes de aplicarlo, comprobar
+la existencia de las políticas RLS y sus permisos,
+realizar pruebas con los roles Analista, Supervisor
+y anon, y respaldar los resultados obtenidos.
+
+Comprobar posteriormente el funcionamiento
+integrado de la aplicación en Vercel y Supabase.
+
+#### Campo 3. Respuesta obtenida
+
+Con apoyo de IA se elaboró la implementación
+de seguridad en dos archivos SQL versionados:
+
+- [001_esquema_inicial.sql](../../db/001_esquema_inicial.sql)
+- [002_seguridad_y_validaciones.sql](../../db/002_seguridad_y_validaciones.sql)
+
+La solución incorpora:
+
+- Restricciones de integridad en PostgreSQL.
+- Asignación automática de la identidad del usuario.
+- Validación del formato UUID v4 para el folio.
+- Cinco políticas de seguridad a nivel de fila.
+- Permisos mínimos por columna.
+- Control de transiciones de estado.
+- Asignación automática de campos de auditoría.
+- Resumen operativo restringido.
+- Revocación de permisos para usuarios no autorizados.
+
+También se elaboraron consultas para comprobar
+el comportamiento de las políticas implementadas.
+
+#### Campo 4. Elementos aceptados y corregidos
+
+**Elementos aceptados:**
+
+- Aplicar controles de acceso directamente en Supabase.
+- Mantener la autorización en el servidor.
+- Limitar la creación de gestiones al Analista.
+- Permitir al Supervisor consultar, cerrar y anular
+  gestiones.
+- Conservar la decisión original después de una anulación.
+- Utilizar un resumen agregado sin identidades,
+  comentarios ni folios individuales.
+- Realizar las comprobaciones SQL mediante registros
+  temporales y transacciones con ROLLBACK.
+
+**Ajustes y decisiones durante la implementación:**
+
+El esquema inicial ya contemplaba la asignación
+automática del estado y la fecha de creación.
+
+La asignación automática de id_usuario mediante
+auth.uid() se incorporó posteriormente en el archivo
+002_seguridad_y_validaciones.sql.
+
+Este ajuste permite que la identidad del creador sea
+determinada por la base de datos, en lugar de aceptar
+libremente un identificador enviado por el usuario.
+
+También se restringieron los campos que pueden
+insertarse y actualizarse, evitando modificaciones
+directas a la identidad del creador y a la decisión
+original.
+
+Las comprobaciones de pertenencia se realizaron
+inicialmente mediante una modificación temporal
+del rol del segundo perfil, revertida con ROLLBACK.
+
+Posteriormente se habilitó una segunda cuenta real
+de Analista para las pruebas independientes.
+
+Estas decisiones corresponden al trabajo registrado
+en el repositorio y en las evidencias disponibles.
+No se atribuyen errores específicos a la respuesta
+original de IA cuando no existe respaldo de ellos.
+
+#### Campo 5. Método de verificación
+
+El responsable ejecutó directamente en Supabase
+las comprobaciones de seguridad.
+
+| Grupo | Ejecutadas | Aprobadas |
+| --- | --- | --- |
+| Analista | 6 | 6 |
+| Supervisor | 10 | 10 |
+| Pertenencia y resumen | 5 | 5 |
+| Acceso anónimo | 5 | 5 |
+| Total | 26 | 26 |
+
+Se verificó posteriormente la integridad de la
+base de datos, comprobando la conservación de los
+perfiles originales, eventos y políticas RLS.
+
+Los resultados se respaldaron mediante consultas
+SQL y capturas incorporadas al repositorio.
+
+- [Consultas SQL versionadas](../../db/)
+- [Evidencias de seguridad](../evidencias/avance8/README.md)
+
+La ejecución fue realizada por el responsable
+del desarrollo y no reemplaza las pruebas
+independientes exigidas por la pauta.
 
 ## 3. Respuesta obtenida
 
@@ -250,54 +423,209 @@ https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/46170121687
 | [A8_04](../evidencias/avance8/A8_04_resultados_integrados_seguridad.png) | Resultados de las quince pruebas iniciales. |
 | [AS_01](../evidencias/avance8/AS_01_pruebas_acceso_autorizado.png) | Resultados de las 56 pruebas automatizadas, incluyendo el acceso permitido de ambos roles. |
 
-Las comprobaciones SQL realizadas anteriormente por Felipe
-se incorporarán con sus respectivas evidencias una vez
-que estén disponibles en el repositorio.
+
+Las comprobaciones SQL realizadas por Felipe
+se encuentran respaldadas mediante las consultas
+versionadas y sus respectivas evidencias.
+
+### 5.6. Comprobaciones de seguridad en Supabase
+
+| Grupo | Ejecutadas | Aprobadas | Fallidas |
+| --- | --- | --- | --- |
+| RLS del Analista | 6 | 6 | 0 |
+| RLS del Supervisor | 10 | 10 | 0 |
+| Pertenencia y resumen operativo | 5 | 5 | 0 |
+| Acceso anónimo | 5 | 5 | 0 |
+| Total | 26 | 26 | 0 |
+
+Las consultas originales fueron incorporadas
+al repositorio sin volver a ejecutarlas sobre
+la base de datos compartida.
+
+Estas consultas se mantienen como respaldo
+histórico y requieren revisar sus condiciones
+antes de una nueva ejecución.
+
+### 5.7. Verificación real de integración
+
+El 28 de noviembre de 2026 se realizaron
+las comprobaciones de integración en Vercel
+Preview y Supabase.
+
+| ID | Verificación | Resultado |
+| --- | --- | --- |
+| VI-01 | Resumen operativo | Aprobado |
+| VI-02 | Acceso sin autenticación | Aprobado |
+| VI-03 | Sesión real de Analista | Aprobado |
+| VI-04 | Sesión real de Supervisor | Aprobado |
+| VI-05 | Cierre de sesión y persistencia | Aprobado |
+
+Se comprobó el registro de una gestión real
+con datos ficticios, su cierre, su anulación
+lógica y la conservación de sus datos originales.
+
+El responsable verificó los campos de auditoría
+directamente en Supabase.
+
+Las evidencias de acceso sin autenticación
+fueron actualizadas el 29 de noviembre.
+
+[Documento de verificación de integración](../verificacion_integracion.md)
+
+### 5.8. Integración del apoyo a seguridad
+
+La rama avance8/apoyo-seguridad fue incorporada
+mediante el Pull Request número 24.
+
+- [Pull Request 24](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/24)
+- [Ejecución posterior de GitHub Actions](https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/46211391672)
+
+| Ejecutadas | Aprobadas | Fallidas |
+| --- | --- | --- |
+| 56 | 56 | 0 |
+
+### 5.9. Cierre documental
+
+El 29 de noviembre de 2026 se creó la rama
+avance8/cierre-seguridad para respaldar los
+resultados obtenidos durante el desarrollo.
+
+Con apoyo de IA se realizaron las siguientes
+actividades:
+
+| Actividad | Verificación |
+| --- | --- |
+| Incorporación de evidencias | 27 imágenes respaldadas. |
+| Versionamiento de consultas SQL | Siete consultas de verificación disponibles. |
+| Actualización del documento de integración | Cinco verificaciones documentadas. |
+| Actualización del índice de evidencias | Enlaces a capturas y consultas SQL. |
+| Actualización del documento de permisos | Resultados y actividades pendientes actualizados. |
+| Actualización de la bitácora | Registro de implementación y verificación. |
+
+Durante la preparación de las evidencias se
+detectó una extensión duplicada en el archivo
+A8_17_registro_gestion_real.png.
+
+El nombre fue corregido antes de realizar
+el commit correspondiente.
+
+También se detectó que una de las consultas
+SQL entregadas para su respaldo correspondía
+a una copia de las pruebas del Supervisor.
+
+Se solicitó nuevamente la consulta correcta
+y se evitó incorporar archivos duplicados.
+
+El responsable realizó los commits y la IA
+apoyó la comprobación posterior de los archivos
+incorporados a GitHub.
+
+Las modificaciones documentales no implicaron
+cambios sobre los datos existentes en Supabase.
 
 ## 6. Limitaciones actuales
 
-- Las pruebas automatizadas no comprueban el funcionamiento
-  completo de Supabase real.
-- Las sesiones reales de Analista y Supervisor deben
-  verificarse en Vercel.
-- La persistencia y los campos de auditoría deben
-  comprobarse en la base de datos.
-- GitHub Actions ha presentado una advertencia relacionada
-  con las versiones de checkout y setup-node utilizadas.
-- Las pruebas independientes de Edgar y Pablo siguen
-  pendientes de ejecución.
-- Falta incorporar el registro específico del encargo
-  original de implementación RLS realizado por Felipe.
+- Las pruebas automatizadas utilizan servicios
+  simulados y no representan por sí solas una
+  validación completa del entorno real.
 
-## 7. Actividades pendientes
+- Las comprobaciones SQL respaldadas dependen
+  de las condiciones y cuentas del entorno
+  utilizado durante su ejecución original.
+
+- Las verificaciones reales se realizaron en
+  Vercel Preview y no en el despliegue definitivo
+  de producción.
+
+- Los campos de auditoría permiten identificar
+  al creador y al último usuario que modificó
+  la gestión. No constituyen un historial
+  completo de cambios.
+
+- GitHub Actions presentó una advertencia
+  relacionada con las versiones utilizadas
+  de checkout y setup-node.
+
+- Los resultados independientes de Edgar y
+  Pablo deben ser revisados e integrados
+  mediante sus respectivas ramas.
+
+- El alcance de la revisión independiente
+  del historial Git y sus credenciales debe
+  ser confirmado antes de cerrar PS-04.
+
+- No se dispone del texto literal completo
+  de todos los encargos originales a la IA.
+  Los registros retrospectivos se identifican
+  como síntesis y no como transcripciones.
+
+## 7. Seguimiento de actividades
 
 ### Felipe Hernández
 
-- Verificar resumen_gestiones en Supabase.
-- Comprobar el acceso sin autenticación.
-- Verificar las sesiones reales de ambos roles.
-- Comprobar el cierre de sesión y la persistencia.
-- Incorporar las consultas SQL originales y sus capturas.
-- Completar el registro del encargo original de IA para RLS.
-- Confirmar que la aplicación puede entregarse al equipo.
+- [x] Implementar autenticación y autorización.
+- [x] Implementar políticas RLS.
+- [x] Ejecutar comprobaciones SQL.
+- [x] Verificar resumen_gestiones en Supabase.
+- [x] Comprobar el acceso sin autenticación.
+- [x] Verificar las sesiones reales de ambos roles.
+- [x] Comprobar el cierre de sesión y la persistencia.
+- [x] Incorporar las consultas SQL y sus capturas.
+- [x] Habilitar perfiles ficticios de evaluación.
+- [x] Confirmar la liberación del entorno Preview.
+- [x] Actualizar los documentos de seguridad.
+- [x] Incorporar el registro retrospectivo de RLS.
+- [ ] Integrar la rama de cierre documental.
+- [ ] Verificar la configuración de producción.
+- [ ] Revisar el acceso a despliegues anteriores.
+- [ ] Participar en la revisión final de seguridad.
 
 ### Edgar Romero
 
-- Ejecutar y documentar las pruebas independientes
+- Completar y documentar las pruebas independientes
   de robustecimiento funcional.
+- Integrar sus resultados mediante Pull Request.
 
 ### Pablo Urrutia
 
-- Ejecutar y documentar las pruebas independientes
+- Completar y documentar las pruebas independientes
   de seguridad.
+- Respaldar el alcance de la revisión del historial.
+- Incorporar las evidencias y el video de demostración.
+- Integrar sus resultados mediante Pull Request.
 
 ### Equipo
 
-- Revisar los resultados.
+- Revisar los resultados independientes.
 - Corregir o documentar los fallos encontrados.
-- Preparar las evidencias finales y el video.
-- Integrar los cambios mediante Pull Requests.
+- Incorporar los enlaces definitivos en el README.
+- Integrar los cambios hacia dev y main.
+- Validar el despliegue definitivo en Vercel.
+- Entregar las credenciales ficticias de evaluación
+  a la profesora por correo electrónico.
 
-Las pruebas automatizadas realizadas durante el desarrollo
-no reemplazan las verificaciones reales ni las pruebas
-independientes exigidas por la pauta.
+## 8. Conclusión
+
+El apoyo de IA permitió organizar el desarrollo,
+elaborar propuestas de código y consultas SQL,
+identificar comprobaciones necesarias y preparar
+la documentación del avance.
+
+El responsable de seguridad revisó las propuestas,
+ejecutó las comprobaciones reales y respaldó
+los resultados obtenidos.
+
+| Tipo de verificación | Resultado |
+| --- | --- |
+| Pruebas automatizadas integradas | 56 de 56 aprobadas |
+| Comprobaciones SQL | 26 de 26 aprobadas |
+| Verificaciones reales de integración | 5 de 5 aprobadas |
+| Evidencias gráficas | 27 respaldadas |
+
+Estos resultados corresponden a diferentes
+niveles de comprobación y no deben sumarse
+como si fueran una única ejecución.
+
+Las pruebas realizadas durante el desarrollo
+no reemplazan las evaluaciones independientes
+exigidas por la pauta del Avance 8.
