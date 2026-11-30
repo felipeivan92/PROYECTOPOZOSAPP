@@ -164,12 +164,10 @@ Equipo N° 7:
 
 ## Avance 7 · Arquitectura y prueba de concepto
 
-- [Diagrama de componentes, camino delgado y casos de prueba](docs/arquitectura.md) (describe la PoC original con Turso)
+- [Diagrama de componentes, camino delgado y casos de prueba](docs/arquitectura.md)
 
-## Avance 8 · Seguridad y robustecimiento
+## Avance 8 · Pruebas independientes de seguridad y permisos
 
-- [Permisos, roles y políticas RLS](docs/permisos.md)
-- [Robustecimiento funcional](docs/robustecimiento.md)
-- [Pruebas funcionales](docs/pruebas-funcionales.md)
-- [Verificación real de integración](docs/verificacion_integracion.md)
-- [Índice de evidencias](docs/evidencias/avance8/README.md)
+- [Informe de pruebas independientes de seguridad y permisos (PS-01 a PS-04)](docs/pruebas-seguridad.md)
+- [Evidencias gráficas de las pruebas](registros/)
+- [Video demostrativo de pruebas independientes de seguridad](https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=sharing)
