@@ -5,8 +5,8 @@
 **Equipo:** 7  
 **Avance:** 8  
 **Responsable de seguridad:** Felipe Hernández  
-**Última actualización:** 29 de noviembre de 2026  
-**Estado:** Seguridad implementada, integrada y verificada en Vercel Preview y Supabase. Pruebas independientes integradas, con limitaciones documentadas. Pendiente de validación definitiva de producción.
+**Última actualización:** 30 de noviembre de 2026  
+**Estado:** Seguridad implementada, integrada y validada en producción. Pruebas independientes incorporadas, con limitaciones documentadas. Validación de producción completada con 13 comprobaciones satisfactorias.
 
 
 ## 1. Alcance
@@ -368,7 +368,8 @@ La implementación completa se encuentra en:
 Los bloques SQL anteriores documentan la implementación versionada. No deben ejecutarse nuevamente sobre una base de datos previamente configurada sin revisar su estado.
 
 
-- Realizar la revisión grupal antes de integrar los cambios hacia dev y main.
+- La integración funcional hacia dev y main fue completada mediante los Pull Requests 30 y 31.
+
 
 ## 5. Gestión de credenciales
 
@@ -379,7 +380,8 @@ Los bloques SQL anteriores documentan la implementación versionada. No deben ej
 - La administración de las cuentas de prueba corresponde a Felipe Hernández.
 - Los datos y las cuentas de evaluación son ficticios.
 - Las credenciales de evaluación se entregarán a la profesora por correo electrónico.
-- La revisión independiente de credenciales expuestas permanece sujeta a la validación de su alcance y evidencias.
+- La revisión independiente de credenciales no identificó secretos reales dentro del alcance revisado. Se mantiene la limitación de cobertura del historial Git.
+
 
 ### 5.1. Perfiles de evaluación
 
@@ -544,9 +546,51 @@ Documentos y respaldos:
 - [Verificación del resumen operativo](../db/prueba_06_resumen_operativo.sql)
 - [Verificación de persistencia y auditoría](../db/prueba_07_persistencia_auditoria.sql)
 
-Estas verificaciones corresponden al entorno Preview.
-La validación del despliegue definitivo de producción
-permanece pendiente.
+
+Estas verificaciones corresponden al entorno Preview
+y se conservan como respaldo de la integración inicial.
+
+### 6.5. Validación definitiva de producción
+
+El 30 de noviembre de 2026 se verificó la versión
+publicada mediante el Pull Request #31.
+
+**Commit funcional validado:** 9f59c5e.
+
+| Comprobación | Resultado |
+| --- | --- |
+| Acceso público al inicio de sesión | Satisfactorio |
+| Protección del panel y de la API | Satisfactorio |
+| Sesión real de Analista | Satisfactorio |
+| Sesión real de Supervisor | Satisfactorio |
+| Validación de datos inválidos | Satisfactorio |
+| Cierre y anulación de gestiones | Satisfactorio |
+| Persistencia y auditoría | Satisfactorio |
+| Cierre de sesión | Satisfactorio |
+| Protección de despliegues históricos | Satisfactorio |
+
+El protocolo completo contempla 13 comprobaciones,
+todas con resultados satisfactorios dentro del
+alcance definido.
+
+Se habilitó Standard Protection en Vercel para
+restringir el acceso a los despliegues históricos
+y Preview, manteniendo accesible el dominio
+definitivo de producción.
+
+Documentación y evidencias:
+
+- [Validación definitiva de producción](validacion_produccion.md)
+- [Evidencias de producción](evidencias/avance8/produccion/README.md)
+- [Consultas SQL de producción](../db/prueba_08_validacion_produccion.sql)
+- [PR 31 - Publicación definitiva](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/31)
+
+Se mantienen las limitaciones documentadas
+en las pruebas independientes PF-04 y PS-04.
+
+Los resultados no constituyen una auditoría
+exhaustiva de seguridad.
+
 
 
 ## 7. Pruebas independientes de rotura
@@ -603,13 +647,18 @@ El video respalda los resultados de PS-01, PS-02
 y PS-03. Para PS-04 se conserva la limitación
 relacionada con la cobertura del historial Git.
 
-Permanece pendiente comprobar el acceso público
-al enlace y el cumplimiento de la duración
-establecida en la pauta de evaluación.
 
+El responsable confirmó el acceso público al video
+y el cumplimiento de la duración establecida
+en la pauta de evaluación.
 
-La validación del despliegue definitivo se realizará
-conforme al [protocolo de producción](validacion_produccion.md).
+La validación definitiva de producción fue realizada
+el 30 de noviembre de 2026, obteniendo resultados
+satisfactorios en las 13 comprobaciones planificadas.
+
+Los resultados se encuentran documentados en el
+[informe de validación de producción](validacion_produccion.md).
+
 
 
 ## 8. Responsabilidades
@@ -652,15 +701,21 @@ sujetos a revisión.
 - [x] Comprobación de la duración total del video.
 - [x] Actualización de la bitácora de IA de seguridad.
 
+
+- [x] Comprobación del acceso público al video.
+- [x] Confirmación de la duración exigida por la pauta.
+- [x] Integración funcional hacia dev mediante PR 30.
+- [x] Publicación hacia main mediante PR 31.
+- [x] Verificación de la conexión funcional con Supabase.
+- [x] Revisión de acceso a despliegues anteriores.
+- [x] Habilitación de Standard Protection en Vercel.
+- [x] Validación definitiva de producción.
+- [x] Incorporación de 20 evidencias de producción.
+- [x] Respaldo de consultas SQL de producción.
+
 ### Actividades pendientes
 
-
-- [ ] Comprobar el acceso público al video.
-- [ ] Confirmar el cumplimiento de la duración exigida por la pauta.
-- [ ] Completar la revisión grupal.
-- [ ] Verificar las variables de entorno de producción.
-- [ ] Revisar el acceso a despliegues anteriores.
-- [ ] Integrar los cambios hacia dev y main.
-- [ ] Validar el despliegue definitivo de producción.
-- [ ] Entregar las credenciales de evaluación por correo electrónico a la profesora.
-
+- [ ] Completar la revisión grupal definitiva.
+- [ ] Integrar el cierre documental hacia dev y main.
+- [ ] Entregar las credenciales de evaluación por
+  correo electrónico a la profesora.

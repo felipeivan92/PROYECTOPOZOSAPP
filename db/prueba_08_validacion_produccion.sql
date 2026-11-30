@@ -6,7 +6,20 @@
 --
 -- Consultas de solo lectura.
 -- No modifican registros, permisos ni politicas.
--- Reemplazar los folios de ejemplo antes de ejecutar.
+
+-- Fecha de validacion: 30 de noviembre de 2026.
+-- Commit validado: 9f59c5e.
+--
+-- Los folios corresponden a las pruebas reales
+-- de validacion de produccion VP-06 y VP-10.
+--
+-- VP-06: ambas solicitudes rechazadas con HTTP 422
+-- y cero registros invalidos almacenados.
+-- VP-10: gestion anulada y auditoria coherente.
+--
+-- Consultas 3A, 3B y 3C: verificaciones
+-- complementarias no ejecutadas en esta etapa.
+
 
 
 -- =================================================
@@ -20,11 +33,11 @@ WITH solicitudes_invalidas AS (
         VALUES
             (
                 'Comentario vacio',
-                '00000000-0000-4000-8000-000000000001'::UUID
+               '811e080a-846b-47c7-807d-45b003a895fa'::UUID
             ),
             (
                 'Comentario de 301 caracteres',
-                '00000000-0000-4000-8000-000000000002'::UUID
+                '5f5f8252-f4e9-46b8-92db-73b83cd12c16'::UUID
             )
     ) AS v(prueba, folio)
 )
@@ -102,8 +115,10 @@ LEFT JOIN public.perfil creador
 LEFT JOIN public.perfil actualizador
     ON actualizador.id_usuario = g.actualizado_por
 
+
 WHERE g.folio =
-    '00000000-0000-4000-8000-000000000003'::UUID;
+    '9ee1033c-eed4-4e26-86c2-72efc0017217'::UUID;
+
 
 
 -- =================================================
