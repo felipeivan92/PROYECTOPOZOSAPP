@@ -143,7 +143,6 @@ privado cuando cuentan con una sesión y un perfil autorizado.
 | Apoyo a seguridad e integración | 3 |
 | Pruebas independientes funcionales | 12 |
 | Pruebas independientes de seguridad | 18 |
-
 | Validación definitiva de producción | 20 |
 | Total | 77 |
 
