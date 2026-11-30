@@ -180,7 +180,9 @@ Una vez publicada, la aplicación deberá permitir el acceso a su página de ini
 
 El acceso al panel interno requiere una cuenta autorizada de Aqua Trace.
 
-La validación definitiva de producción permanece pendiente hasta completar la integración del equipo.
+La validación definitiva de producción fue realizada el
+30 de noviembre de 2026, con 13 comprobaciones
+satisfactorias sobre el commit 9f59c5e.
 
 ## Evaluación de la aplicación
 
@@ -292,9 +294,11 @@ La detección automática de anomalías, carga de archivos y emisión de tickets
 
 
 Las pruebas independientes fueron integradas y el video
-de seguridad fue revisado visualmente. Permanece pendiente
-la comprobación del acceso público al video y la validación
-definitiva de producción.
+de seguridad fue revisado visualmente. Se confirmó su
+disponibilidad y el cumplimiento de la duración exigida.
+
+La validación definitiva de producción fue completada
+con resultados satisfactorios dentro del alcance definido.
 
 ## Quiénes la desarrollan
 
@@ -374,6 +378,8 @@ El objeto evaluado corresponde a GESTION y sus tablas asociadas: perfil y evento
 | Pruebas automatizadas integradas | 56 | 56 |
 | Comprobaciones SQL de seguridad | 26 | 26 |
 | Verificaciones reales de integración | 5 | 5 |
+| Validación definitiva de producción | 13 | 13 |
+
 
 Las verificaciones reales fueron realizadas en Vercel Preview y Supabase con cuentas y datos ficticios.
 
@@ -398,14 +404,21 @@ La integración de seguridad y documentación se realizó mediante el Pull Reque
 | Bitácora de IA de seguridad | [Consultar](docs/bitacora-ia/avance8-seguridad.md) |
 | Protocolo de validación de producción | [Consultar](docs/validacion_produccion.md) |
 | Consultas SQL de validación de producción | [Consultar](db/prueba_08_validacion_produccion.sql) |
+| Evidencias de producción | [Consultar](docs/evidencias/avance8/produccion/README.md) |
 
-La validación definitiva de producción contempla
-trece comprobaciones de funcionamiento, seguridad,
-persistencia y disponibilidad de la documentación.
 
-Su ejecución se realizará después de la integración
-definitiva del Avance 8 hacia main.
+La validación definitiva de producción se realizó
+el 30 de noviembre de 2026, después de integrar
+el Avance 8 hacia main mediante el PR #31.
 
+Se obtuvieron resultados satisfactorios en las
+13 comprobaciones planificadas, respaldadas
+mediante 20 capturas de pantalla.
+
+El Avance 8 cuenta con un total de 77 evidencias
+gráficas documentadas, distribuidas entre el
+desarrollo, la integración, las pruebas independientes
+y la validación definitiva de producción.
 
 
 ### Distribución de responsabilidades
@@ -449,9 +462,11 @@ ante problemas de conexión y la recuperación
 del funcionamiento. La interrupción durante
 una solicitud de guardado en curso no fue concluyente.
 
-La ausencia de registros inválidos se comprobará
-de manera complementaria durante la validación
-definitiva de producción.
+
+La ausencia de registros inválidos fue comprobada
+durante VP-06, mediante dos solicitudes rechazadas
+con HTTP 422 y una consulta SQL que confirmó
+que ninguno de los folios fue almacenado.
 
 Documentación:
 
@@ -505,9 +520,10 @@ las cuatro pruebas y sus referencias temporales.
 Para PS-04 se mantiene la limitación relacionada
 con la cobertura del historial Git.
 
-Permanece pendiente comprobar el acceso público
-al enlace y el cumplimiento de la duración
-establecida en la pauta.
+
+El responsable confirmó el acceso público al enlace
+y el cumplimiento de la duración establecida
+en la pauta de evaluación.
 
 
 ### Estado de publicación
@@ -518,10 +534,30 @@ establecida en la pauta.
 - Cierre de seguridad: integrado mediante PR #26.
 - Pruebas independientes de seguridad: integradas mediante PR #28.
 - Pruebas independientes funcionales: integradas mediante PR #29.
-- Video de seguridad: incorporado y revisado visualmente.
-- Protocolo de producción: preparado.
-- Consultas SQL de producción: preparadas.
-- Validación definitiva de producción: pendiente.
+- Consolidación documental: integrada mediante PR #27.
+- Integración hacia dev: completada mediante PR #30.
+- Publicación hacia main: completada mediante PR #31.
+- Video de seguridad: revisado, accesible y conforme a la pauta.
+- Consultas SQL de producción VP-06 y VP-10: ejecutadas y respaldadas.
+- Validación definitiva de producción: 13 comprobaciones satisfactorias.
+- Protección de despliegues históricos: Standard Protection habilitado.
+- Evidencias gráficas de producción: 20.
+- Evidencias gráficas totales del Avance 8: 77.
+
+**Aplicación disponible en producción:**
+
+https://proyecto-pozos-app.vercel.app
+
+**Fecha de validación:** 30 de noviembre de 2026.
+
+**Commit funcional validado:** 9f59c5e.
+
+- [Resultados de validación de producción](docs/validacion_produccion.md)
+- [Evidencias de producción](docs/evidencias/avance8/produccion/README.md)
+
+Se mantienen las limitaciones documentadas en
+PF-04 y PS-04. Los resultados obtenidos no
+constituyen una auditoría exhaustiva de seguridad.
 
 La aplicación utiliza exclusivamente datos ficticios.
 Las credenciales de evaluación serán entregadas
