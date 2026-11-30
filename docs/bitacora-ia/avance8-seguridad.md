@@ -523,6 +523,67 @@ incorporados a GitHub.
 Las modificaciones documentales no implicaron
 cambios sobre los datos existentes en Supabase.
 
+### 5.10. Consolidación de las pruebas independientes
+
+El 29 de noviembre de 2026 se incorporaron los
+resultados de las pruebas independientes realizadas
+por Edgar Romero y Pablo Urrutia.
+
+Con apoyo de IA se revisó la coherencia entre los
+informes de pruebas, el README principal, el documento
+de permisos y el índice de evidencias.
+
+Durante esta revisión se conservaron las limitaciones
+identificadas:
+
+- PF-04: verificación parcial de la interrupción
+  de conexión durante el guardado.
+- PS-04: cobertura limitada de la revisión
+  del historial Git.
+
+Se evitó presentar estas comprobaciones como
+resultados completamente satisfactorios.
+
+El responsable realizó las modificaciones y los
+commits correspondientes. La IA apoyó la revisión
+posterior de los archivos incorporados a GitHub.
+
+Documentación relacionada:
+
+- [Pruebas funcionales](../pruebas-funcionales.md)
+- [Pruebas de seguridad](../pruebas-seguridad.md)
+- [Índice de evidencias](../evidencias/avance8/README.md)
+- [PR 28](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/28)
+- [PR 29](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/29)
+
+
+### 5.11. Revisión del video de seguridad
+
+Se adjuntó el archivo pruebas-seguridad.mp4 a la IA
+para apoyar la revisión visual de las pruebas.
+
+Mediante el análisis de fotogramas se identificaron
+los siguientes intervalos aproximados:
+
+| Prueba | Intervalo |
+| --- | --- |
+| PS-01 | 00:18 - 00:50 |
+| PS-02 | 00:50 - 01:43 |
+| PS-03 | 01:43 - 02:05 |
+| PS-04 | 02:05 - 02:30 |
+
+La duración total del archivo es de aproximadamente
+2 minutos y 30 segundos.
+
+Se incorporaron las referencias temporales al README
+y al documento de permisos.
+
+La revisión visual mantiene la limitación de PS-04
+respecto de la cobertura del historial Git.
+
+La IA no verificó el audio ni la disponibilidad
+pública del enlace de Google Drive.
+
 ## 6. Limitaciones actuales
 
 - Las pruebas automatizadas utilizan servicios
@@ -546,18 +607,24 @@ cambios sobre los datos existentes en Supabase.
   relacionada con las versiones utilizadas
   de checkout y setup-node.
 
-- Los resultados independientes de Edgar y
-  Pablo deben ser revisados e integrados
-  mediante sus respectivas ramas.
+- La prueba independiente PF-04 presenta una
+  verificación parcial de la interrupción
+  de conexión durante el guardado.
 
-- El alcance de la revisión independiente
-  del historial Git y sus credenciales debe
-  ser confirmado antes de cerrar PS-04.
+- La prueba PS-04 no constituye una revisión
+  exhaustiva de todo el historial Git.
+
+
+- Permanece pendiente comprobar el acceso público
+  al video y el cumplimiento de la duración exigida
+  por la pauta de evaluación.
 
 - No se dispone del texto literal completo
   de todos los encargos originales a la IA.
   Los registros retrospectivos se identifican
   como síntesis y no como transcripciones.
+
+
 
 ## 7. Seguimiento de actividades
 
@@ -575,34 +642,43 @@ cambios sobre los datos existentes en Supabase.
 - [x] Confirmar la liberación del entorno Preview.
 - [x] Actualizar los documentos de seguridad.
 - [x] Incorporar el registro retrospectivo de RLS.
-- [ ] Integrar la rama de cierre documental.
+- [x] Integrar la rama de cierre de seguridad mediante PR 26.
+- [x] Consolidar los resultados independientes.
 - [ ] Verificar la configuración de producción.
 - [ ] Revisar el acceso a despliegues anteriores.
 - [ ] Participar en la revisión final de seguridad.
 
 ### Edgar Romero
 
-- Completar y documentar las pruebas independientes
-  de robustecimiento funcional.
-- Integrar sus resultados mediante Pull Request.
+- [x] Ejecutar y documentar las pruebas funcionales.
+- [x] Incorporar las evidencias correspondientes.
+- [x] Integrar los resultados mediante PR 29.
 
 ### Pablo Urrutia
 
-- Completar y documentar las pruebas independientes
-  de seguridad.
-- Respaldar el alcance de la revisión del historial.
-- Incorporar las evidencias y el video de demostración.
-- Integrar sus resultados mediante Pull Request.
+- [x] Ejecutar y documentar las pruebas de seguridad.
+- [x] Incorporar las evidencias correspondientes.
+- [x] Incorporar el enlace al video demostrativo.
+- [x] Integrar los resultados mediante PR 28.
 
 ### Equipo
 
-- Revisar los resultados independientes.
-- Corregir o documentar los fallos encontrados.
-- Incorporar los enlaces definitivos en el README.
-- Integrar los cambios hacia dev y main.
-- Validar el despliegue definitivo en Vercel.
-- Entregar las credenciales ficticias de evaluación
+- [x] Consolidar los resultados independientes.
+- [x] Documentar las limitaciones identificadas.
+- [x] Incorporar los enlaces al README.
+- [x] Preparar el protocolo de validación de producción.
+- [x] Revisar visualmente el video demostrativo.
+- [x] Identificar los intervalos de cada prueba.
+- [x] Comprobar la duración total del archivo.
+- [ ] Comprobar el acceso público al video.
+- [ ] Confirmar el cumplimiento de la duración exigida
+  por la pauta de evaluación.
+- [ ] Completar la revisión grupal.
+- [ ] Integrar los cambios hacia dev y main.
+- [ ] Validar el despliegue definitivo en Vercel.
+- [ ] Entregar las credenciales ficticias de evaluación
   a la profesora por correo electrónico.
+
 
 ## 8. Conclusión
 

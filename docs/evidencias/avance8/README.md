@@ -129,33 +129,94 @@ privado cuando cuentan con una sesión y un perfil autorizado.
 
 [Ejecución de GitHub Actions posterior al PR 24](https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/46211391672)
 
+
 ## 5. Resumen de respaldos
 
 | Grupo | Imágenes |
-| --- | --- |
+| --- | ---: |
 | Seguridad y autenticación | 4 |
 | Seguridad y políticas RLS | 9 |
 | Verificación real de integración | 11 |
 | Apoyo a seguridad e integración | 3 |
-| Total | 27 |
+| Pruebas independientes funcionales | 12 |
+| Pruebas independientes de seguridad | 18 |
+| Total | 57 |
 
-Las pruebas automatizadas, las comprobaciones SQL
-y las verificaciones reales corresponden a diferentes
-niveles de evaluación y se presentan por separado.
+Las primeras 27 imágenes corresponden al desarrollo
+y las verificaciones de integración.
+
+Las 30 imágenes restantes corresponden a las pruebas
+independientes realizadas por Edgar y Pablo.
+
+Las pruebas automatizadas, las comprobaciones SQL,
+las verificaciones reales y las pruebas independientes
+corresponden a diferentes niveles de evaluación.
 
 ## 6. Pruebas independientes del equipo
 
-Las evidencias correspondientes a las pruebas
-independientes de robustecimiento funcional y seguridad
-se documentan por separado.
+Las pruebas independientes fueron realizadas utilizando
+la aplicación desplegada en Vercel Preview y conectada
+a Supabase, con cuentas y datos ficticios.
 
-| Responsable | Actividad |
-| --- | --- |
-| Edgar Romero | Pruebas independientes funcionales. |
-| Pablo Urrutia | Pruebas independientes de seguridad. |
+### 6.1. Robustecimiento funcional
 
-Sus resultados se incorporarán mediante las ramas
-y los Pull Requests correspondientes.
+**Responsable:** Edgar Romero.
+
+| Indicador | Resultado |
+| --- | ---: |
+| Pruebas ejecutadas | 5 |
+| Resultados satisfactorios | 4 |
+| Verificaciones parciales | 1 |
+| Capturas de respaldo | 12 |
+
+La prueba PF-04 presenta una verificación parcial.
+La interrupción durante una solicitud de guardado
+en curso no fue concluyente.
+
+Documentación:
+
+- [Informe de pruebas funcionales](../../pruebas-funcionales.md)
+- [Evidencias de robustecimiento](robustecimiento/README.md)
+- [Bitácora de IA](../../bitacora-ia/avance8-pruebas-funcionales.md)
+- [Pull Request #29](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/29)
+
+### 6.2. Seguridad y permisos
+
+**Responsable:** Pablo Urrutia.
+
+| Indicador | Resultado |
+| --- | ---: |
+| Pruebas ejecutadas | 4 |
+| Resultados satisfactorios | 3 |
+| Resultados con limitaciones de alcance | 1 |
+| Capturas de respaldo | 18 |
+
+En PS-04 no se identificaron secretos reales
+dentro del alcance revisado. Se mantiene como
+limitación la cobertura del historial Git.
+
+Documentación:
+
+- [Informe de pruebas de seguridad](../../pruebas-seguridad.md)
+- [Evidencias gráficas](../../../registros/)
+- [Pull Request #28](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/28)
+- [Video de pruebas de seguridad](https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=sharing)
+
+
+El video tiene una duración aproximada de 2 minutos
+y 30 segundos y fue revisado visualmente.
+
+Los intervalos de las cuatro pruebas se encuentran
+documentados en el [documento de permisos](../../permisos.md).
+
+Permanece pendiente comprobar el acceso público
+al enlace y el cumplimiento de la duración exigida
+por la pauta de evaluación.
+
+
+Las limitaciones identificadas se conservan como
+parte de los resultados de evaluación del Avance 8.
+
 
 ## 7. Documentos relacionados
 
@@ -181,3 +242,53 @@ ni claves secretas.
 
 Los registros ficticios generados durante las pruebas
 deben conservarse como respaldo.
+
+
+## 9. Validación definitiva de producción
+
+Como parte del cierre del Avance 8 se preparó
+un protocolo de validación para comprobar el
+funcionamiento de la aplicación después de
+su publicación definitiva en Vercel Production.
+
+La validación contempla trece comprobaciones
+relacionadas con el despliegue, autenticación,
+permisos, validación de datos, persistencia,
+auditoría y disponibilidad de la documentación.
+
+### Documentos de respaldo
+
+- [Protocolo de validación de producción](../../validacion_produccion.md)
+- [Consultas SQL de validación de producción](../../../db/prueba_08_validacion_produccion.sql)
+
+### Consultas preparadas
+
+| Consulta | Objetivo |
+| --- | --- |
+| 1 | Verificar la ausencia de registros inválidos. |
+| 2 | Comprobar la persistencia y auditoría. |
+| 3A | Verificar la activación de RLS. |
+| 3B | Revisar las políticas de seguridad existentes. |
+| 3C | Verificar las restricciones de eliminación física. |
+
+Las consultas son de solo lectura y no modifican
+los registros ni las políticas de la base de datos.
+
+Los folios de ejemplo deberán reemplazarse por
+los correspondientes a las solicitudes realizadas
+durante la validación definitiva.
+
+### Estado de validación
+
+| Indicador | Resultado |
+| --- | ---: |
+| Comprobaciones planificadas | 13 |
+| Comprobaciones ejecutadas | 0 |
+| Comprobaciones satisfactorias | 0 |
+| Comprobaciones pendientes | 13 |
+
+Las evidencias de producción se incorporarán
+después de publicar y verificar el Avance 8.
+
+Esta validación complementa las pruebas anteriores
+y no reemplaza las pruebas independientes.
