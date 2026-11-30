@@ -129,33 +129,85 @@ privado cuando cuentan con una sesión y un perfil autorizado.
 
 [Ejecución de GitHub Actions posterior al PR 24](https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/46211391672)
 
+
 ## 5. Resumen de respaldos
 
 | Grupo | Imágenes |
-| --- | --- |
+| --- | ---: |
 | Seguridad y autenticación | 4 |
 | Seguridad y políticas RLS | 9 |
 | Verificación real de integración | 11 |
 | Apoyo a seguridad e integración | 3 |
-| Total | 27 |
+| Pruebas independientes funcionales | 12 |
+| Pruebas independientes de seguridad | 18 |
+| Total | 57 |
 
-Las pruebas automatizadas, las comprobaciones SQL
-y las verificaciones reales corresponden a diferentes
-niveles de evaluación y se presentan por separado.
+Las primeras 27 imágenes corresponden al desarrollo
+y las verificaciones de integración.
+
+Las 30 imágenes restantes corresponden a las pruebas
+independientes realizadas por Edgar y Pablo.
+
+Las pruebas automatizadas, las comprobaciones SQL,
+las verificaciones reales y las pruebas independientes
+corresponden a diferentes niveles de evaluación.
 
 ## 6. Pruebas independientes del equipo
 
-Las evidencias correspondientes a las pruebas
-independientes de robustecimiento funcional y seguridad
-se documentan por separado.
+Las pruebas independientes fueron realizadas utilizando
+la aplicación desplegada en Vercel Preview y conectada
+a Supabase, con cuentas y datos ficticios.
 
-| Responsable | Actividad |
-| --- | --- |
-| Edgar Romero | Pruebas independientes funcionales. |
-| Pablo Urrutia | Pruebas independientes de seguridad. |
+### 6.1. Robustecimiento funcional
 
-Sus resultados se incorporarán mediante las ramas
-y los Pull Requests correspondientes.
+**Responsable:** Edgar Romero.
+
+| Indicador | Resultado |
+| --- | ---: |
+| Pruebas ejecutadas | 5 |
+| Resultados satisfactorios | 4 |
+| Verificaciones parciales | 1 |
+| Capturas de respaldo | 12 |
+
+La prueba PF-04 presenta una verificación parcial.
+La interrupción durante una solicitud de guardado
+en curso no fue concluyente.
+
+Documentación:
+
+- [Informe de pruebas funcionales](../../pruebas-funcionales.md)
+- [Evidencias de robustecimiento](robustecimiento/README.md)
+- [Bitácora de IA](../../bitacora-ia/avance8-pruebas-funcionales.md)
+- [Pull Request #29](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/29)
+
+### 6.2. Seguridad y permisos
+
+**Responsable:** Pablo Urrutia.
+
+| Indicador | Resultado |
+| --- | ---: |
+| Pruebas ejecutadas | 4 |
+| Resultados satisfactorios | 3 |
+| Resultados con limitaciones de alcance | 1 |
+| Capturas de respaldo | 18 |
+
+En PS-04 no se identificaron secretos reales
+dentro del alcance revisado. Se mantiene como
+limitación la cobertura del historial Git.
+
+Documentación:
+
+- [Informe de pruebas de seguridad](../../pruebas-seguridad.md)
+- [Evidencias gráficas](../../../registros/)
+- [Pull Request #28](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/28)
+- [Video de pruebas de seguridad](https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=sharing)
+
+La revisión de la duración, disponibilidad y minutos
+del video permanece pendiente.
+
+Las limitaciones identificadas se conservan como
+parte de los resultados de evaluación del Avance 8.
+
 
 ## 7. Documentos relacionados
 
