@@ -290,7 +290,7 @@ El desarrollo integrado fue verificado en Vercel Preview y Supabase.
 
 La detección automática de anomalías, carga de archivos y emisión de tickets corresponden al alcance restante del MVP y continúan en diseño.
 
-La integración de las pruebas independientes, el video de seguridad y la publicación definitiva permanecen pendientes.
+Las pruebas independientes fueron integradas y el enlace al video de seguridad fue incorporado. La revisión final del video y la validación definitiva de producción permanecen pendientes.
 
 ## Quiénes la desarrollan
 
@@ -327,6 +327,7 @@ Equipo N° 7:
 ## Avance 7 · Arquitectura y prueba de concepto
 
 - [Diagrama de componentes, camino delgado y casos de prueba](docs/arquitectura.md)
+
 - [Video de la prueba de concepto del Avance 7](https://drive.google.com/file/d/18-KrztY35g75AMe-iVTkiagLQ9COtO_B/view)
 
 Esta documentación describe la arquitectura original de la PoC basada en Turso.
@@ -412,31 +413,81 @@ definitiva del Avance 8 hacia main.
 | Edgar Romero | Pruebas independientes de robustecimiento funcional. |
 | Pablo Urrutia | Pruebas independientes de seguridad y permisos. |
 
+
 ### Pruebas independientes
 
-Resultados preliminares sujetos a revisión e integración:
+Las pruebas independientes fueron realizadas sobre la
+aplicación desplegada en Vercel Preview y conectada
+a Supabase, utilizando cuentas y datos ficticios.
 
-| Prueba | Resultado preliminar |
+| Prueba | Resultado |
 | --- | --- |
-| PF-01. Campo obligatorio vacío | Validación favorable. |
-| PF-02. Doble envío | Control favorable. |
-| PF-03. Comentario excesivo | Validación favorable. |
+| PF-01. Campo obligatorio vacío | Satisfactorio. HTTP 422. |
+| PF-02. Doble envío | Satisfactorio. Control de solicitudes repetidas con el mismo folio. |
+| PF-03. Comentario excesivo | Satisfactorio. HTTP 422. |
 | PF-04. Interrupción de conexión | Verificación parcial. |
-| PF-05. Registro inexistente | Comportamiento favorable. |
-| PS-01. Acceso sin autenticación | Resultado favorable. |
-| PS-02. Consulta de registros ajenos | Resultado favorable. |
-| PS-03. Operación no autorizada | Resultado favorable. |
-| PS-04. Revisión de credenciales | Revisión del alcance histórico pendiente. |
+| PF-05. Registro inexistente | Satisfactorio. HTTP 404 y 422. |
+| PS-01. Acceso sin autenticación | Satisfactorio. HTTP 303 y 401. |
+| PS-02. Consulta de registros ajenos | Satisfactorio. HTTP 200, 404 y 200 según el usuario. |
+| PS-03. Operación no autorizada | Satisfactorio. HTTP 403. |
+| PS-04. Revisión de credenciales | Sin secretos detectados dentro del alcance revisado. Cobertura histórica limitada. |
 
-En PF-04 se comprobó la conservación de datos ante problemas de conexión y la recuperación del funcionamiento. La interrupción durante una solicitud de guardado en curso no fue concluyente.
+#### Robustecimiento funcional
 
-En PS-04 no se identificaron secretos reales en el alcance revisado, pero permanece pendiente respaldar una revisión más amplia del historial Git.
+Responsable: Edgar Romero.
 
-Los informes y evidencias independientes se incorporarán una vez completada su revisión. No se consideran todavía resultados definitivos.
+Se obtuvieron cuatro resultados satisfactorios y
+una verificación parcial, respaldados mediante
+doce capturas de pantalla.
+
+En PF-04 se comprobó la conservación de datos
+ante problemas de conexión y la recuperación
+del funcionamiento. La interrupción durante
+una solicitud de guardado en curso no fue concluyente.
+
+La ausencia de registros inválidos se comprobará
+de manera complementaria durante la validación
+definitiva de producción.
+
+Documentación:
+
+- [Informe de pruebas funcionales](docs/pruebas-funcionales.md)
+- [Evidencias de robustecimiento](docs/evidencias/avance8/robustecimiento/README.md)
+- [Bitácora de IA de pruebas funcionales](docs/bitacora-ia/avance8-pruebas-funcionales.md)
+- [Pull Request de integración #29](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/29)
+
+#### Seguridad y permisos
+
+Responsable: Pablo Urrutia.
+
+El informe independiente presenta cuatro pruebas
+aprobadas por su ejecutor, respaldadas mediante
+dieciocho capturas de pantalla.
+
+En la revisión de cierre se consideran satisfactorias
+las pruebas PS-01, PS-02 y PS-03.
+
+Para PS-04 no se identificaron secretos reales
+dentro del alcance revisado. Se mantiene como
+limitación la cobertura de la revisión del
+historial Git.
+
+Documentación:
+
+- [Informe de pruebas independientes de seguridad](docs/pruebas-seguridad.md)
+- [Evidencias gráficas de seguridad](registros/)
+- [Pull Request de integración #28](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/28)
 
 ### Video de demostración del Avance 8
 
-Pendiente de incorporación del video narrado de seguridad y permisos, con una duración de dos a tres minutos.
+El video presenta las pruebas independientes
+de seguridad y permisos realizadas por Pablo Urrutia.
+
+- [Video demostrativo de pruebas de seguridad](https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=sharing)
+
+La comprobación de su duración, disponibilidad
+y los minutos correspondientes a cada prueba
+se realizará durante el cierre documental.
 
 ### Estado de publicación
 
@@ -444,7 +495,13 @@ Pendiente de incorporación del video narrado de seguridad y permisos, con una d
 - Seguridad y permisos: implementados.
 - Integración real en Preview: verificada.
 - Cierre de seguridad: integrado mediante PR #26.
-- Pruebas independientes: en revisión.
-- Entrega definitiva en producción: pendiente.
+- Pruebas independientes de seguridad: integradas mediante PR #28.
+- Pruebas independientes funcionales: integradas mediante PR #29.
+- Video de seguridad: incorporado.
+- Protocolo de producción: preparado.
+- Consultas SQL de producción: preparadas.
+- Validación definitiva de producción: pendiente.
 
-La aplicación utiliza exclusivamente datos ficticios. Las credenciales de evaluación serán entregadas a la profesora por correo electrónico.
+La aplicación utiliza exclusivamente datos ficticios.
+Las credenciales de evaluación serán entregadas
+a la profesora por correo electrónico.
