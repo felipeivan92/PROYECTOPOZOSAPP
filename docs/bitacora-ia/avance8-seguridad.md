@@ -10,9 +10,11 @@
 - avance8/robustecimiento
 - avance8/apoyo-seguridad
 - avance8/cierre-seguridad
+- avance8/cierre-produccion
 
-**Última actualización:** 29 de noviembre de 2026.  
-**Estado:** Desarrollo de seguridad integrado y verificado en Supabase y Vercel Preview. Cierre documental completado.
+**Última actualización:** 30 de noviembre de 2026.  
+**Estado:** Seguridad integrada y validada en producción. Resultados y evidencias consolidados, con limitaciones documentadas.
+
 
 ## 1. Objetivo
 
@@ -584,6 +586,94 @@ respecto de la cobertura del historial Git.
 La IA no verificó el audio ni la disponibilidad
 pública del enlace de Google Drive.
 
+### 5.12. Validación definitiva de producción
+
+**Fecha:** 30 de noviembre de 2026.
+
+**Tipo de registro:** síntesis retrospectiva
+de la interacción con IA.
+
+**Rama de cierre:** avance8/cierre-produccion.
+
+**Commit funcional validado:** 9f59c5e.
+
+#### Solicitud realizada a la IA
+
+Apoyar la validación definitiva de Aqua Trace,
+organizando las comprobaciones necesarias
+después de publicar el Avance 8 en producción.
+
+#### Apoyo proporcionado
+
+La IA colaboró en las siguientes actividades:
+
+- Preparación del protocolo de validación.
+- Organización de las 13 comprobaciones.
+- Definición de las evidencias requeridas.
+- Preparación de consultas SQL de solo lectura.
+- Interpretación de respuestas HTTP.
+- Revisión de los resultados de persistencia.
+- Orientación sobre Standard Protection en Vercel.
+- Revisión de los archivos incorporados a GitHub.
+- Actualización de la documentación de cierre.
+
+#### Actividades realizadas por el responsable
+
+El responsable ejecutó manualmente las pruebas
+en Vercel y Supabase, utilizando cuentas
+y registros ficticios.
+
+También realizó la configuración de protección
+de despliegues, la captura de evidencias y
+los commits correspondientes.
+
+#### Resultados obtenidos
+
+| Indicador | Resultado |
+| --- | ---: |
+| Comprobaciones ejecutadas | 13 |
+| Resultados satisfactorios | 13 |
+| Resultados desfavorables observados | 0 |
+| Evidencias de producción | 20 |
+| Consultas SQL ejecutadas en esta etapa | 2 |
+
+Las solicitudes inválidas fueron rechazadas
+mediante HTTP 422 y no generaron registros
+en la base de datos.
+
+La gestión válida fue creada, cerrada y
+posteriormente anulada, conservando su
+información original y campos de auditoría.
+
+Las consultas complementarias 3A, 3B y 3C
+quedaron disponibles para futuras verificaciones.
+
+#### Revisión y control humano
+
+La IA no ejecutó directamente las pruebas en
+producción ni realizó modificaciones sobre
+Supabase o la configuración de Vercel.
+
+El responsable conservó el control sobre las
+operaciones, la ejecución de pruebas y la
+publicación de los cambios.
+
+La revisión de IA se apoyó en las capturas,
+los resultados compartidos por el responsable
+y la consulta de los archivos de GitHub.
+
+No se inspeccionó de forma independiente
+la totalidad del contenido de las capturas.
+
+#### Documentación relacionada
+
+- [Validación definitiva de producción](../validacion_produccion.md)
+- [Evidencias de producción](../evidencias/avance8/produccion/README.md)
+- [Consultas SQL de producción](../../db/prueba_08_validacion_produccion.sql)
+- [PR 30 - Integración hacia dev](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/30)
+- [PR 31 - Publicación hacia main](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/31)
+
+
 ## 6. Limitaciones actuales
 
 - Las pruebas automatizadas utilizan servicios
@@ -594,9 +684,16 @@ pública del enlace de Google Drive.
   de las condiciones y cuentas del entorno
   utilizado durante su ejecución original.
 
-- Las verificaciones reales se realizaron en
-  Vercel Preview y no en el despliegue definitivo
-  de producción.
+- Las verificaciones iniciales en Vercel Preview
+  fueron complementadas con 13 comprobaciones
+  de producción. Estas verificaciones se limitan
+  al alcance del protocolo ejecutado.
+
+- La revisión de despliegues históricos se realizó
+  sobre una muestra y no sobre la totalidad de
+  los despliegues existentes.
+
+
 
 - Los campos de auditoría permiten identificar
   al creador y al último usuario que modificó
@@ -615,9 +712,11 @@ pública del enlace de Google Drive.
   exhaustiva de todo el historial Git.
 
 
-- Permanece pendiente comprobar el acceso público
-  al video y el cumplimiento de la duración exigida
-  por la pauta de evaluación.
+- El responsable confirmó el acceso público al
+  video y el cumplimiento de la duración exigida.
+  La IA no verificó de manera independiente
+  el acceso público ni el audio del archivo.
+
 
 - No se dispone del texto literal completo
   de todos los encargos originales a la IA.
@@ -644,9 +743,15 @@ pública del enlace de Google Drive.
 - [x] Incorporar el registro retrospectivo de RLS.
 - [x] Integrar la rama de cierre de seguridad mediante PR 26.
 - [x] Consolidar los resultados independientes.
-- [ ] Verificar la configuración de producción.
-- [ ] Revisar el acceso a despliegues anteriores.
-- [ ] Participar en la revisión final de seguridad.
+- [x] Verificar la conexión funcional en producción.
+- [x] Revisar el acceso a despliegues anteriores.
+- [x] Habilitar Standard Protection en Vercel.
+- [x] Ejecutar las 13 comprobaciones de producción.
+- [x] Incorporar las 20 evidencias de producción.
+- [x] Respaldar las consultas SQL ejecutadas.
+- [x] Consolidar los resultados de producción.
+- [ ] Participar en la revisión grupal definitiva.
+
 
 ### Edgar Romero
 
@@ -670,14 +775,16 @@ pública del enlace de Google Drive.
 - [x] Revisar visualmente el video demostrativo.
 - [x] Identificar los intervalos de cada prueba.
 - [x] Comprobar la duración total del archivo.
-- [ ] Comprobar el acceso público al video.
-- [ ] Confirmar el cumplimiento de la duración exigida
-  por la pauta de evaluación.
-- [ ] Completar la revisión grupal.
-- [ ] Integrar los cambios hacia dev y main.
-- [ ] Validar el despliegue definitivo en Vercel.
+- [x] Comprobar el acceso público al video.
+- [x] Confirmar el cumplimiento de la duración exigida.
+- [x] Integrar la versión funcional hacia dev y main.
+- [x] Validar el despliegue definitivo en Vercel.
+- [x] Incorporar las evidencias de producción.
+- [ ] Completar la revisión grupal definitiva.
+- [ ] Integrar el cierre documental hacia dev y main.
 - [ ] Entregar las credenciales ficticias de evaluación
   a la profesora por correo electrónico.
+
 
 
 ## 8. Conclusión
@@ -694,14 +801,31 @@ los resultados obtenidos.
 | Tipo de verificación | Resultado |
 | --- | --- |
 | Pruebas automatizadas integradas | 56 de 56 aprobadas |
-| Comprobaciones SQL | 26 de 26 aprobadas |
-| Verificaciones reales de integración | 5 de 5 aprobadas |
-| Evidencias gráficas | 27 respaldadas |
+| Comprobaciones SQL de seguridad | 26 de 26 aprobadas |
+| Verificaciones reales en Preview | 5 de 5 aprobadas |
+| Pruebas independientes funcionales | 4 satisfactorias y 1 parcial |
+| Pruebas independientes de seguridad | 3 satisfactorias y 1 con alcance limitado |
+| Validación definitiva de producción | 13 de 13 satisfactorias |
+| Evidencias de desarrollo e integración | 27 |
+| Evidencias de pruebas independientes | 30 |
+| Evidencias de producción | 20 |
+| Total de evidencias gráficas | 77 |
 
 Estos resultados corresponden a diferentes
 niveles de comprobación y no deben sumarse
 como si fueran una única ejecución.
 
-Las pruebas realizadas durante el desarrollo
-no reemplazan las evaluaciones independientes
-exigidas por la pauta del Avance 8.
+La validación definitiva de producción fue
+realizada el 30 de noviembre de 2026.
+
+El responsable ejecutó las pruebas, revisó
+los resultados y realizó los commits.
+
+La IA apoyó la planificación, revisión de
+resultados, preparación de consultas SQL y
+consolidación de la documentación.
+
+Se mantienen las limitaciones de PF-04 y PS-04.
+
+Las pruebas realizadas no constituyen una
+auditoría exhaustiva de seguridad.
