@@ -202,8 +202,17 @@ Documentación:
 - [Pull Request #28](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/28)
 - [Video de pruebas de seguridad](https://drive.google.com/file/d/14VuUBOnGW3WZ0Ipx7tYBuTwTI_cqT4zc/view?usp=sharing)
 
-La revisión de la duración, disponibilidad y minutos
-del video permanece pendiente.
+
+El video tiene una duración aproximada de 2 minutos
+y 30 segundos y fue revisado visualmente.
+
+Los intervalos de las cuatro pruebas se encuentran
+documentados en el [documento de permisos](../../permisos.md).
+
+Permanece pendiente comprobar el acceso público
+al enlace y el cumplimiento de la duración exigida
+por la pauta de evaluación.
+
 
 Las limitaciones identificadas se conservan como
 parte de los resultados de evaluación del Avance 8.
