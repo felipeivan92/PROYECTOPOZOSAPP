@@ -708,7 +708,8 @@ de mejoras corresponden al equipo completo.
 | Consultas SQL de preparación | [Consultar](db/prueba_09_preparacion_mvp.sql) |
 | Historias de usuario | [Consultar](docs/historias.md) |
 | Análisis ético | [Consultar](docs/etica.md) |
-| Seguridad y permisos | [Consultar](docs/permisos.md) || Bitácora de IA del Avance 9 | [Consultar](docs/bitacora-ia/avance9-coordinacion.md) |
+| Seguridad y permisos | [Consultar](docs/permisos.md) |
+| Bitácora de IA del Avance 9 | [Consultar](docs/bitacora-ia/avance9-coordinacion.md) |
 
 ### Estado del Avance 9
 
