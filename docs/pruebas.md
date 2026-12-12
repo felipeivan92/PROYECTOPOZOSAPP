@@ -114,6 +114,58 @@ Cada criterio contempla tres casos:
 | P09-14 · Camino de error | Intentar consultar una gestión ajena mediante una cuenta Analista sin autorización. | Se rechaza el acceso al registro sin revelar su contenido. | Pendiente |
 | P09-15 · Caso límite | Intentar modificar una gestión previamente anulada. | La operación es rechazada y el registro conserva su información y estado Anulada. | Pendiente |
 
+### 5.6. Prueba de humo de punta a punta
+
+| Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
+| --- | --- | --- | --- |
+| P09-16 · Flujo principal completo | Desde un teléfono, ingresar a la versión desplegada con una cuenta Analista recién creada y sin gestiones previas. Identificar un evento priorizado, revisar su evidencia, registrar una decisión, consultar la gestión y cerrar sesión. | El usuario completa el recorrido, visualiza el folio y la gestión registrada, y vuelve al inicio de sesión sin errores bloqueantes. | Pendiente |
+
+Si la prueba de humo falla, se deberá corregir
+el problema y volver a desplegar antes de
+continuar con las pruebas restantes.
+
+### 5.7. Riesgos éticos del Avance 5
+
+Los siguientes casos derivan de la matriz de riesgos
+documentada en docs/etica.md.
+
+| Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
+| --- | --- | --- | --- |
+| P09-17 · Límite o regla incorrecta | Comparar los valores y límites ficticios del evento con los antecedentes de prueba definidos por el equipo. | Los valores, límites y criterios mostrados coinciden con los antecedentes de referencia del escenario ficticio. | Pendiente |
+| P09-18 · Evidencia insuficiente | Seleccionar un evento con antecedentes insuficientes. | Se muestra el estado Pendiente y se impide registrar una gestión sin respaldo suficiente. | Pendiente |
+| P09-19 · Sesgo de priorización | Consultar eventos de diferentes prioridades. | Todos los eventos permanecen disponibles para revisión, incluidos los de menor prioridad. | Pendiente |
+| P09-20 · Acceso no autorizado | Intentar ingresar al panel y consultar gestiones sin una sesión autorizada. | El acceso se rechaza sin exponer información protegida. | Pendiente |
+| P09-21 · Exclusión del personal de terreno | Simular una observación de terreno que no aparece en los datos digitales y revisar el procedimiento complementario. | Se identifica cómo comunicar la observación al Analista sin depender exclusivamente de la plataforma. | Pendiente |
+
+P09-17 verifica la coherencia de los datos ficticios,
+no la validez de umbrales operacionales reales.
+
+P09-21 corresponde a una verificación del proceso
+complementario. Su validación organizacional deberá
+contrastarse posteriormente con el stakeholder.
+
+### 5.8. Pruebas de rotura del Avance 8
+
+Se recuperan las pruebas independientes PS-01,
+PS-02, PS-03 y PS-04 documentadas en
+docs/permisos.md.
+
+| Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
+| --- | --- | --- | --- |
+| P09-22 · PS-01 | Intentar acceder al panel y a la API sin autenticación. | El panel redirige al inicio de sesión y la API responde HTTP 401. | Pendiente |
+| P09-23 · PS-02 | Consultar una gestión propia y luego intentar acceder desde otra cuenta Analista. Comprobar también el acceso como Supervisor. | El propietario y el Supervisor autorizado pueden consultar el registro. El otro Analista recibe una respuesta HTTP 404. | Pendiente |
+| P09-24 · PS-03 | Intentar registrar una gestión utilizando una cuenta Supervisor mediante la API. | La operación es rechazada con HTTP 403 y no se almacena una gestión no autorizada. | Pendiente |
+| P09-25 · PS-04 | Revisar el código, la configuración y el historial Git dentro del alcance definido para identificar posibles secretos expuestos. | No se identifican credenciales secretas reales en el alcance inspeccionado. Se documenta la cobertura efectiva de la revisión. | Pendiente |
+
+Los resultados anteriores del Avance 8 constituyen
+antecedentes y no se contabilizan como nuevas
+ejecuciones del Avance 9.
+
+La revisión de credenciales deberá indicar
+expresamente sus limitaciones y no constituye
+una auditoría exhaustiva de seguridad.
+
+
 ## 6. Definición de terminado
 
 Antes de realizar las sesiones con usuarios
@@ -138,6 +190,31 @@ del plan será registrada mediante un Issue
 en GitHub, utilizando la ficha de hallazgo
 establecida en el curso.
 
+### Formato de Issue para reportar fallas
+
+Cada falla deberá reproducirse antes de registrarse.
+
+La ficha contendrá los siguientes seis campos:
+
+1. Título: descripción de qué falla, en una línea.
+2. Dónde: pantalla, equipo o teléfono utilizado.
+3. Pasos: secuencia numerada para reproducir la falla.
+4. Resultado: comportamiento esperado y obtenido.
+5. Evidencia: captura de pantalla o video corto.
+6. Estado: abierto, en corrección o cerrado y verificado.
+
+Como información complementaria se identificará
+el caso de prueba, la versión evaluada y el
+responsable de verificar la corrección.
+
+Después de cada corrección se volverá a ejecutar
+el plan de pruebas para comprobar que las
+funcionalidades existentes continúan operativas.
+
+Las ejecuciones anteriores deberán conservarse
+como respaldo de la regresión.
+
+
 | Issue | Caso asociado | Falla observada | Estado |
 | --- | --- | --- | --- |
 | Pendiente | Pendiente | Sin ejecución registrada | Pendiente |
@@ -157,11 +234,11 @@ antes de decidir las acciones correspondientes.
 | --- | ---: |
 | Historias de usuario consideradas | 4 |
 | Criterios de aceptación propuestos | 5 |
-| Casos de prueba planificados | 15 |
+| Casos de prueba planificados | 25 |
 | Casos ejecutados | 0 |
 | Casos satisfactorios | 0 |
 | Casos fallidos | 0 |
-| Casos pendientes | 15 |
+| Casos pendientes | 25 |
 
 Los resultados se actualizarán después de ejecutar
 las pruebas sobre la versión desplegada.
