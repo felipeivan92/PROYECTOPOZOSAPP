@@ -1,0 +1,443 @@
+
+# Validación del MVP · Aqua Trace
+
+**Proyecto:** Aqua Trace  
+**Equipo:** 7  
+**Avance:** 9  
+**Fecha de preparación:** 12 de diciembre de 2026  
+**Estado:** Validación pendiente de ejecución.
+
+## 1. Objetivo
+
+Validar preliminarmente el MVP de Aqua Trace
+mediante sesiones con usuarios del perfil objetivo
+y una reunión con un stakeholder relacionado
+con el proceso de monitoreo.
+
+Se busca comprobar si el flujo principal permite
+revisar una anomalía, interpretar sus antecedentes,
+registrar una decisión y consultar su trazabilidad
+sin depender de instrucciones del equipo desarrollador.
+
+## 2. Alcance de la validación
+
+Se evaluarán las siguientes historias de usuario:
+
+- HU-01: Revisar y validar una anomalía.
+- HU-02: Visualizar anomalías priorizadas.
+- HU-03: Registrar el resultado de la revisión.
+- HU-04: Verificar el cierre y la trazabilidad.
+
+La validación se realizará sobre una versión
+funcional desplegada en Vercel y conectada
+a Supabase.
+
+Se utilizarán exclusivamente datos ficticios
+y cuentas autorizadas.
+
+No se evaluará la conexión directa con DGA
+o LI-COR, la detección automática de nuevas
+anomalías ni la emisión de tickets externos.
+
+## 3. Versión evaluada
+
+| Parámetro | Registro |
+| --- | --- |
+| Aplicación | Aqua Trace |
+| URL de evaluación | Pendiente de confirmar |
+| Commit evaluado | Pendiente |
+| Fecha de despliegue | Pendiente |
+| Plan de pruebas | docs/pruebas.md |
+| Resultado del plan de pruebas | Pendiente |
+| Definición de terminado | Pendiente |
+| Versión posterior a las mejoras | Pendiente |
+
+Todas las sesiones deberán realizarse sobre
+la misma versión del MVP.
+
+No se introducirán modificaciones durante
+las sesiones ni entre participantes.
+
+## 4. Participantes y preparación
+
+Se considera una muestra mínima de cinco
+usuarios externos al equipo, pertenecientes
+al perfil de analista o ingeniero de monitoreo
+de datos operacionales, o funciones equivalentes.
+
+También se realizará una reunión con una
+persona que supervise, decida o se vea afectada
+por el proceso evaluado.
+
+Los participantes se identificarán mediante códigos.
+
+| Código | Perfil previsto | Fecha | Duración | Estado |
+| --- | --- | --- | --- | --- |
+| U01 | Usuario | Pendiente | Pendiente | Pendiente |
+| U02 | Usuario | Pendiente | Pendiente | Pendiente |
+| U03 | Usuario | Pendiente | Pendiente | Pendiente |
+| U04 | Usuario | Pendiente | Pendiente | Pendiente |
+| U05 | Usuario | Pendiente | Pendiente | Pendiente |
+| S01 | Stakeholder | Pendiente | Pendiente | Pendiente |
+
+Antes de cada sesión se deberá comprobar:
+
+- Consentimiento informado firmado.
+- Cuenta de evaluación recién creada.
+- Datos ficticios disponibles.
+- Versión desplegada identificada.
+- Facilitador y registrador asignados.
+- Medio de grabación preparado.
+- Resguardo institucional de la evidencia.
+
+## 5. Tareas de validación
+
+Se conserva el diseño de prueba desarrollado
+durante el Avance 6, adaptado al MVP funcional.
+
+| Tarea | Historia | Instrucción al participante | Tiempo objetivo |
+| --- | --- | --- | --- |
+| T01 | HU-02 | Identifica qué evento requiere atención primero y revisa sus antecedentes. | 2 minutos |
+| T02 | HU-01 | Revisa la información disponible y actúa de acuerdo con lo que encuentres. | 3 minutos |
+| T03 | HU-03 y HU-04 | Registra la decisión tomada y comprueba posteriormente qué ocurrió con esa gestión. | 4 minutos |
+
+El facilitador no indicará qué botones utilizar,
+qué decisión tomar ni cuál es el recorrido correcto.
+
+Si la persona necesita ayuda, se registrará
+el momento y la intervención realizada.
+
+Los resultados de cada tarea se clasificarán como:
+
+- Completada sin ayuda.
+- Completada con ayuda.
+- No completada.
+
+Se conservará el tiempo real empleado,
+aunque supere el tiempo objetivo.
+
+## 6. Resultados de las sesiones
+
+### 6.1. Eficacia y eficiencia
+
+| Participante | Tarea | Tiempo real | Resultado | Ayudas o desvíos |
+| --- | --- | --- | --- | --- |
+| U01 | T01 | Pendiente | Pendiente | Pendiente |
+| U01 | T02 | Pendiente | Pendiente | Pendiente |
+| U01 | T03 | Pendiente | Pendiente | Pendiente |
+| U02 | T01 | Pendiente | Pendiente | Pendiente |
+| U02 | T02 | Pendiente | Pendiente | Pendiente |
+| U02 | T03 | Pendiente | Pendiente | Pendiente |
+| U03 | T01 | Pendiente | Pendiente | Pendiente |
+| U03 | T02 | Pendiente | Pendiente | Pendiente |
+| U03 | T03 | Pendiente | Pendiente | Pendiente |
+| U04 | T01 | Pendiente | Pendiente | Pendiente |
+| U04 | T02 | Pendiente | Pendiente | Pendiente |
+| U04 | T03 | Pendiente | Pendiente | Pendiente |
+| U05 | T01 | Pendiente | Pendiente | Pendiente |
+| U05 | T02 | Pendiente | Pendiente | Pendiente |
+| U05 | T03 | Pendiente | Pendiente | Pendiente |
+
+### 6.2. Registro de observaciones
+
+Se mantendrá separado lo que cada participante
+hizo de lo que declaró durante la sesión.
+
+| Código | Tarea | Conducta observada | Declaración | Minuto de grabación |
+| --- | --- | --- | --- | --- |
+| Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
+
+Las interpretaciones del equipo se elaborarán
+posteriormente durante el análisis de hallazgos.
+
+### 6.3. Satisfacción
+
+Se aplicará el cuestionario SUS definido
+en el diseño de prueba del Avance 6.
+
+| Participante | Puntaje SUS |
+| --- | ---: |
+| U01 | Pendiente |
+| U02 | Pendiente |
+| U03 | Pendiente |
+| U04 | Pendiente |
+| U05 | Pendiente |
+| Promedio | Pendiente |
+
+Se mantiene como criterio de referencia
+un promedio igual o superior a 70 puntos SUS.
+
+### 6.4. Evaluación de las tareas
+
+Se considerará validada una tarea cuando
+al menos cuatro de cinco participantes
+logren completarla sin ayuda y dentro
+del tiempo objetivo definido previamente.
+
+| Tarea | Participantes que cumplen | Resultado |
+| --- | --- | --- |
+| T01 | Pendiente | Pendiente |
+| T02 | Pendiente | Pendiente |
+| T03 | Pendiente | Pendiente |
+
+Los resultados se expresarán mediante cantidades
+de participantes y no mediante porcentajes
+generalizados a una población mayor.
+
+## 7. Reunión con el stakeholder
+
+### 7.1. Identificación
+
+| Parámetro | Registro |
+| --- | --- |
+| Código | S01 |
+| Perfil y relación con el proceso | Pendiente |
+| Fecha | Pendiente |
+| Duración | Pendiente |
+| Facilitador | Pendiente |
+| Registrador | Pendiente |
+| Estado | Pendiente |
+
+### 7.2. Desarrollo de la reunión
+
+La reunión comenzará recordando las historias
+de usuario y los criterios de aceptación.
+
+Se demostrará Aqua Trace en funcionamiento,
+recorriendo la revisión de una anomalía,
+el registro de la decisión y su trazabilidad.
+
+Se buscará conocer las condiciones necesarias
+para una eventual adopción de la solución.
+
+### 7.3. Preguntas orientadoras
+
+1. ¿En qué parte del proceso actual podría
+   utilizarse esta solución?
+
+2. ¿Qué antecedentes necesita para confiar
+   en una gestión registrada?
+
+3. ¿Qué condiciones deberían cumplirse
+   antes de utilizarla en una operación real?
+
+4. ¿Qué personas deberían tener acceso
+   y qué responsabilidades deberían asumir?
+
+5. ¿Qué ocurre cuando el personal de terreno
+   detecta una situación que no aparece
+   en los registros digitales?
+
+6. ¿Qué restricciones o cambios considera
+   necesarios para adoptar la solución?
+
+### 7.4. Registro de solicitudes
+
+Cada solicitud se clasificará como:
+
+- Información nueva.
+- Preferencia.
+- Solicitud de deshacer una decisión previa.
+
+| Código | Solicitud | Clasificación | Decisión del equipo | Justificación |
+| --- | --- | --- | --- | --- |
+| Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
+
+Las solicitudes que no sean aceptadas deberán
+conservar su justificación, considerando
+la evidencia, el costo y el alcance afectado.
+
+### 7.5. Condiciones de adopción
+
+Pendiente de completar después de la reunión.
+
+## 8. Hallazgos e insights
+
+Las observaciones se analizarán dentro
+de las 24 horas posteriores a las sesiones.
+
+Se agruparán los problemas similares
+observados en participantes distintos.
+
+Se considerará un patrón cuando el mismo
+problema se observe en tres o más participantes.
+
+Los problemas aislados se conservarán como
+observaciones y no se presentarán como patrones.
+
+Las fallas técnicas críticas se registrarán
+por separado, aunque sean detectadas una sola vez.
+
+### 8.1. Registro de hallazgos
+
+Cada hallazgo deberá contener:
+
+1. Qué falla.
+2. A cuántos participantes les ocurre.
+3. Cuánto estorba.
+4. Dónde está la evidencia.
+
+La severidad se clasificará como:
+
+- Bloquea.
+- Entorpece.
+- Estético.
+
+| ID | Qué falla | Participantes afectados | Severidad | Evidencia y minuto |
+| --- | --- | --- | --- | --- |
+| Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
+
+### 8.2. Insights
+
+Los insights explicarán por qué ocurre
+el problema observado y se redactarán
+como afirmaciones sustentadas en evidencia.
+
+| ID | Hallazgo asociado | Insight | Fundamento |
+| --- | --- | --- | --- |
+| Pendiente | Pendiente | Pendiente | Pendiente |
+
+No se formularán conclusiones sin contar
+con los registros efectivos de las sesiones.
+
+## 9. Priorización de mejoras
+
+El equipo clasificará las mejoras utilizando
+la metodología MoSCoW.
+
+| Categoría | Criterio |
+| --- | --- |
+| MUST | Imprescindible para sostener el flujo principal. |
+| SHOULD | Importante, planificada para una siguiente intervención. |
+| COULD | Deseable, de menor prioridad. |
+| WON'T | No se implementará en esta versión. |
+
+La priorización considerará:
+
+- Impacto: severidad y cantidad de personas afectadas.
+- Esfuerzo: sesiones de trabajo necesarias.
+- Evidencia disponible.
+- Alcance del MVP.
+- Decisión acordada por el equipo.
+
+El esfuerzo será estimado por el equipo completo.
+
+### 9.1. Tablero de mejoras
+
+**Enlace a GitHub Projects:** Pendiente.
+
+El tablero tendrá cuatro columnas correspondientes
+a MUST, SHOULD, COULD y WON'T.
+
+Cada tarjeta deberá estar vinculada
+al hallazgo que la originó.
+
+### 9.2. Decisiones de priorización
+
+| Mejora | Hallazgo | Impacto | Esfuerzo | MoSCoW | Justificación |
+| --- | --- | --- | --- | --- | --- |
+| Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
+
+## 10. Implementación y verificación
+
+En esta iteración se implementarán únicamente
+las mejoras acordadas como MUST.
+
+Cada modificación deberá conservar
+su relación con el hallazgo original,
+el commit y el Pull Request correspondiente.
+
+| Mejora | Hallazgo | Commit o PR | Prueba repetida | Resultado |
+| --- | --- | --- | --- | --- |
+| Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
+
+Después de las correcciones se ejecutará
+nuevamente el plan de pruebas para verificar
+que no existan regresiones.
+
+## 11. Retroalimentación a los participantes
+
+Se informará a quienes participaron sobre
+las modificaciones realizadas a partir
+de sus observaciones.
+
+También se explicarán las mejoras que no
+fueron incorporadas y sus motivos.
+
+| Participante | Fecha | Medio | Cambios comunicados | Estado |
+| --- | --- | --- | --- | --- |
+| U01 | Pendiente | Pendiente | Pendiente | Pendiente |
+| U02 | Pendiente | Pendiente | Pendiente | Pendiente |
+| U03 | Pendiente | Pendiente | Pendiente | Pendiente |
+| U04 | Pendiente | Pendiente | Pendiente | Pendiente |
+| U05 | Pendiente | Pendiente | Pendiente | Pendiente |
+| S01 | Pendiente | Pendiente | Pendiente | Pendiente |
+
+## 12. Resguardo de evidencias
+
+Las grabaciones y consentimientos informados
+se conservarán exclusivamente en la carpeta
+institucional de Google Drive con acceso restringido.
+
+Los consentimientos deberán estar firmados
+antes de las sesiones, utilizando la plantilla
+oficial entregada por la asignatura.
+
+La evidencia identificable deberá eliminarse
+a más tardar el 31 de enero de 2027.
+
+No se publicarán en GitHub:
+
+- Nombres de participantes.
+- RUT o documentos de identidad.
+- Firmas.
+- Correos personales.
+- Contraseñas o credenciales.
+- Grabaciones de las sesiones.
+- Consentimientos firmados.
+
+Las referencias a grabaciones utilizarán
+el código del participante y el minuto
+correspondiente, con acceso restringido
+a la evidencia original.
+
+## 13. Limitaciones conocidas
+
+Se mantienen las limitaciones técnicas
+documentadas durante el Avance 8.
+
+Las nuevas limitaciones se incorporarán
+después de las pruebas y la priorización.
+
+## 14. Resultados consolidados
+
+| Indicador | Resultado |
+| --- | --- |
+| Sesiones con usuarios | 0 de 5 confirmadas |
+| Reuniones con stakeholder | 0 de 1 confirmadas |
+| Hallazgos | Pendiente de análisis |
+| Insights | Pendiente de análisis |
+| Mejoras MUST | Pendiente de priorización |
+| Mejoras MUST implementadas | Pendiente |
+| Pruebas posteriores | Pendiente |
+| Retroalimentación entregada | Pendiente |
+
+## 15. Conclusiones
+
+Pendientes de elaborar después de finalizar
+las sesiones, analizar sus resultados,
+priorizar las mejoras e implementar
+las correcciones imprescindibles.
+
+## 16. Referencias
+
+- Apunte 7.1: Pruebas y calidad del MVP.
+- Apunte 7.2: Validación con usuarios y stakeholders.
+- Pauta oficial del Avance 9.
+- Consentimiento informado oficial.
+- [Historias de usuario](historias.md).
+- [Diseño de prueba de usuarios](prueba-usuarios.md).
+- [Pauta de validación](pauta-validacion.md).
+- [Plan de pruebas del MVP](pruebas.md).
+- [Seguridad y permisos](permisos.md).
+- [Análisis ético](etica.md).
