@@ -19,10 +19,10 @@ La IA se utiliza como herramienta de apoyo para
 revisar antecedentes, proponer procedimientos,
 elaborar consultas SQL y preparar documentación.
 
-Las decisiones, configuraciones y ejecuciones
-sobre los sistemas corresponden al responsable
-humano y al equipo de trabajo.
-
+Las decisiones y autorizaciones corresponden al
+responsable humano y al equipo. La IA puede
+ejecutar operaciones mediante conexiones autorizadas,
+bajo supervisión y control del responsable.
 ## 2. Criterio de registro
 
 Cada uso se documenta considerando:
@@ -300,6 +300,106 @@ Se mantienen pendientes los resultados de
 las pruebas definitivas, sesiones, hallazgos
 e implementación de mejoras.
 
+### Uso 13 · Preparación de cuenta Smoke
+
+- **Objetivo:** disponer de una cuenta independiente
+  para ejecutar la prueba de humo P09-16.
+- **Instrucción:** preparar una cuenta adicional
+  sin utilizar las reservadas para participantes.
+- **Propuesta de IA:** crear una cuenta con perfil
+  Analista y verificar su estado inicial.
+- **Decisión humana:** habilitar la cuenta Smoke
+  exclusivamente para las pruebas técnicas.
+- **Verificación y resultado:** se comprobaron
+  diez cuentas activas y confirmadas antes
+  de iniciar las pruebas independientes.
+
+### Uso 14 · Conexión de plataformas y respaldo
+
+- **Objetivo:** verificar el entorno técnico antes
+  de aplicar la migración del MVP.
+- **Instrucción:** conectar GitHub, Supabase y Vercel,
+  comprobar el entorno y generar un respaldo.
+- **Propuesta de IA:** utilizar pg_dump para generar
+  un respaldo lógico y pg_restore --list para
+  verificar la legibilidad de su catálogo.
+- **Decisión humana:** autorizar las conexiones,
+  proteger las credenciales y generar el respaldo.
+- **Verificación y resultado:** respaldo generado
+  correctamente, con un tamaño de 410.464 bytes.
+
+No se ejecutó una restauración completa de prueba.
+
+Durante el procedimiento se identificó un riesgo
+de exposición de credenciales. El responsable
+confirmó que la contraseña fue protegida antes
+de autorizar la migración.
+
+### Uso 15 · Aplicación controlada de migración SQL 003
+
+- **Objetivo:** habilitar los antecedentes y eventos
+  ficticios requeridos por el MVP.
+- **Instrucción:** aplicar la migración original
+  después de verificar el respaldo y comunicar
+  la intervención al equipo.
+- **Propuesta de IA:** comparar el estado anterior
+  y posterior de la base de datos.
+- **Decisión humana:** autorizar expresamente
+  la ejecución de la migración.
+- **Ejecución:** la IA aplicó la migración mediante
+  la conexión autorizada a Supabase.
+- **Verificación y resultado:** migración registrada
+  con identificador 20261213024024.
+
+Se verificaron cinco eventos, ocho columnas nuevas,
+dos restricciones validadas y la conservación de
+las 19 gestiones, diez perfiles, identificadores
+de usuarios, políticas RLS y privilegios revisados.
+
+### Uso 16 · Validación preliminar del MVP
+
+- **Objetivo:** comprobar visualmente el funcionamiento
+  del MVP posterior a la migración.
+- **Instrucción:** revisar las capturas obtenidas
+  utilizando los perfiles Analista y Supervisor.
+- **Propuesta de IA:** verificar eventos priorizados,
+  filtros, respaldo insuficiente, restricciones
+  por rol y trazabilidad.
+- **Decisión humana:** ejecutar las comprobaciones
+  sin modificar las gestiones históricas.
+- **Verificación y resultado:** se incorporaron
+  nueve nuevas capturas, alcanzando un total
+  de 19 evidencias gráficas de preparación.
+
+Se observó que el panel de detalle conserva
+el evento previamente seleccionado cuando cambia
+el filtro de prioridad.
+
+Esta observación queda pendiente de evaluación
+durante las pruebas y sesiones con usuarios.
+
+### Uso 17 · Consolidación documental y coordinación
+
+- **Objetivo:** mantener la trazabilidad del entorno
+  y coordinar las actividades pendientes.
+- **Instrucción:** verificar commits, rutas, nombres
+  de archivos y actualizar la documentación.
+- **Propuesta de IA:** corregir evidencias faltantes,
+  normalizar nombres, actualizar el índice,
+  consolidar las consultas SQL y preparar
+  el informe de validación y la pauta del stakeholder.
+- **Decisión humana:** incorporar los cambios
+  documentales mediante commits en dev.
+- **Verificación y resultado:** se comprobaron
+  los archivos y commits correspondientes en GitHub.
+
+Se confirmó que los cambios documentales no
+modificaron el código funcional integrado.
+
+Las pruebas independientes se mantienen bajo
+responsabilidad de Edgar y la validación con
+usuarios bajo responsabilidad de Pablo.
+
 ## 4. Control humano del trabajo
 
 La IA propuso documentos, consultas SQL,
@@ -317,12 +417,23 @@ actividades:
 - Comprobaciones sobre la aplicación.
 - Obtención y publicación de evidencias.
 
-La IA verificó archivos mediante consultas
-al repositorio y revisó las capturas
+La IA verificó archivos y commits mediante la
+conexión autorizada a GitHub y revisó las capturas
 compartidas durante la conversación.
 
-No ejecutó directamente las operaciones
-administrativas de Supabase ni los commits.
+Mediante las conexiones autorizadas a Supabase
+y Vercel, también realizó consultas de solo lectura,
+aplicó la migración SQL 003 previa autorización
+expresa del responsable y generó un enlace
+temporal de acceso al despliegue protegido.
+
+El responsable humano conservó el control de las
+decisiones, autorizaciones y cambios del entorno.
+
+Los commits de documentación y evidencias fueron
+realizados por el responsable humano y verificados
+posteriormente mediante la IA.
+
 
 ## 5. Resguardos y limitaciones
 
@@ -350,20 +461,26 @@ administrativas de Supabase ni los commits.
 
 | Indicador | Resultado |
 | --- | --- |
-| Usos de IA documentados | 12 |
-| Cuentas de evaluación y pruebas nuevas | 6 |
-| Cuentas totales activas | 9 |
+| Usos de IA documentados | 17 |
+| Cuentas de evaluación y pruebas nuevas | 7 |
+| Cuentas totales activas verificadas | 10 |
 | Controles SQL posteriores a reactivación | 12/12 |
-| Evidencias gráficas de preparación | 7 |
+| Evidencias gráficas de preparación | 19 |
+| Respaldo previo a migración | Generado y verificado |
+| Migración SQL 003 | Aplicada |
+| Eventos ficticios disponibles | 5 |
+| Gestiones conservadas durante la migración | 19/19 |
+| Pruebas automatizadas | 66/66 aprobadas |
 | Casos de prueba planificados | 25 |
-| Pruebas definitivas ejecutadas | Pendiente |
+| Pruebas independientes | En ejecución |
 | Sesiones con usuarios | Pendiente |
 | Reunión con stakeholder | Pendiente |
 | Priorización MoSCoW | Pendiente |
 
+
 ## 7. Actividades pendientes
 
-- [ ] Completar y verificar el flujo principal.
+- [x] Completar el flujo principal y verificarlo preliminarmente.
 - [ ] Ejecutar el plan de pruebas.
 - [ ] Realizar las sesiones con usuarios.
 - [ ] Realizar la reunión con stakeholder.
