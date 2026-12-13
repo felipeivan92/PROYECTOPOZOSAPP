@@ -1,22 +1,16 @@
-
 # Plan de pruebas del MVP · Aqua Trace
 
 **Proyecto:** Aqua Trace  
 **Equipo:** 7  
 **Avance:** 9  
 **Fecha de preparación:** 12 de diciembre de 2026  
-**Estado:** Plan preparado, pendiente de ejecución.
+**Estado:** Primera ejecución documentada (12–13 de diciembre de 2026); limitaciones y decisiones de cierre pendientes.
 
 ## 1. Objetivo
 
-Verificar que el MVP de Aqua Trace permita completar
-el flujo principal definido en las historias de usuario
-del Avance 4, antes de iniciar las sesiones de validación
-con usuarios y stakeholders.
+Verificar que el MVP de Aqua Trace permita completar el flujo principal definido en las historias de usuario del Avance 4, antes de iniciar las sesiones de validación con usuarios y stakeholders.
 
-El plan considera el trabajo desarrollado durante
-la prueba de concepto del Avance 7 y el robustecimiento
-funcional y de seguridad del Avance 8.
+El plan considera el trabajo desarrollado durante la prueba de concepto del Avance 7 y el robustecimiento funcional y de seguridad del Avance 8.
 
 ## 2. Alcance del MVP
 
@@ -43,14 +37,18 @@ Quedan fuera del alcance de esta versión:
 | Parámetro | Valor |
 | --- | --- |
 | Aplicación | Aqua Trace |
-| Dirección | https://proyecto-pozos-app.vercel.app |
+| Dirección habitual | https://proyecto-pozos-app.vercel.app |
+| Despliegue evaluado | https://proyecto-pozos-dvb58dxeo-proyecto-pozos.vercel.app (Preview autorizado) |
 | Rama de trabajo | avance9/validacion-mvp |
+| Rama de pruebas | avance9/pruebas-mvp |
 | Rama de integración | dev |
 | Rama de producción | main |
 | Commit de referencia del Avance 8 | cb4e7e0 |
-| Commit del MVP evaluado | Pendiente |
-| Base de datos | Supabase |
-| Fecha de ejecución | Pendiente |
+| Commit del MVP evaluado | e5c119f6943c616f1c04de4b1e92cada33792e2e |
+| Integración inicial en dev | d754c2e, PR #36 |
+| Base de datos | Supabase, migración 003 aplicada |
+| Fecha de ejecución | 12–13 de diciembre de 2026 (Chile) |
+| Ejecutor | Edgar Romero; apoyo de IA en contraste técnico y documentación |
 
 ## 4. Criterios de aceptación
 
@@ -62,133 +60,108 @@ Quedan fuera del alcance de esta versión:
 | CA-04 | HU-03 | Registrar una acción, resultado y comentario válidos, asociados al evento y al usuario autorizado. |
 | CA-05 | HU-04 | Consultar la gestión, su respaldo asociado y su estado actualizado. |
 
-Estos criterios operacionalizan las historias
-de usuario del flujo principal y deberán ser
-revisados por el equipo.
+Estos criterios operacionalizan las historias de usuario del flujo principal y deberán ser revisados por el equipo.
 
 ## 5. Plan de pruebas
 
-Cada criterio contempla tres casos:
-
-- Flujo completo.
-- Camino alternativo o de error.
-- Caso límite.
+Cada criterio contempla tres casos: flujo completo, camino alternativo o de error y caso límite. Los estados de esta tabla corresponden a la primera ejecución. El [informe de resultados](evidencias/AVANCE%209/PRUEBAS%20MVP/resultados-ejecucion.md) documenta evidencia, resultado observado y límites por caso.
 
 ### CA-01 · Visualización de anomalías priorizadas
 
 | Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
 | --- | --- | --- | --- |
-| P09-01 · Flujo completo | Iniciar sesión como Analista y consultar eventos con distintas prioridades. | Se identifican los eventos y su prioridad, permitiendo reconocer cuál requiere atención primero. | Pendiente |
-| P09-02 · Camino alternativo | Consultar eventos cuando no existen anomalías de prioridad alta. | Se visualizan los eventos disponibles sin atribuirles una prioridad incorrecta. | Pendiente |
-| P09-03 · Caso límite | Consultar un conjunto de prueba que contiene un único evento. | El evento conserva su prioridad y puede seleccionarse correctamente. | Pendiente |
+| P09-01 · Flujo completo | Iniciar sesión como Analista y consultar eventos con distintas prioridades. | Se identifican los eventos y su prioridad, permitiendo reconocer cuál requiere atención primero. | Satisfactorio |
+| P09-02 · Camino alternativo | Consultar eventos cuando no existen anomalías de prioridad alta. | Se visualizan los eventos disponibles sin atribuirles una prioridad incorrecta. | Parcial: filtro y test automatizado; fuente original contiene altas |
+| P09-03 · Caso límite | Consultar un conjunto de prueba que contiene un único evento. | El evento conserva su prioridad y puede seleccionarse correctamente. | Parcial: filtro y test automatizado; fuente original contiene cinco eventos |
 
 ### CA-02 · Revisión de antecedentes
 
 | Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
 | --- | --- | --- | --- |
-| P09-04 · Flujo completo | Seleccionar un evento ficticio con respaldo suficiente. | Se muestran código de obra, fecha, valor medido, límite o criterio, tipo de anomalía y comparación de evidencia DGA y LI-COR. | Pendiente |
-| P09-05 · Camino de error | Seleccionar un evento con información incompleta. | Se identifica qué antecedente falta, sin mostrar datos inexistentes como válidos. | Pendiente |
-| P09-06 · Caso límite | Consultar un evento ficticio cuyo valor coincide con el límite establecido. | Se muestran el valor y el límite sin alterar el criterio de evaluación definido. | Pendiente |
+| P09-04 · Flujo completo | Seleccionar un evento ficticio con respaldo suficiente. | Se muestran código de obra, fecha, valor medido, límite o criterio, tipo de anomalía y comparación de evidencia DGA y LI-COR. | Satisfactorio |
+| P09-05 · Camino de error | Seleccionar un evento con información incompleta. | Se identifica qué antecedente falta, sin mostrar datos inexistentes como válidos. | Satisfactorio |
+| P09-06 · Caso límite | Consultar un evento ficticio cuyo valor coincide con el límite establecido. | Se muestran el valor y el límite sin alterar el criterio de evaluación definido. | Satisfactorio |
 
 ### CA-03 · Evento sin respaldo suficiente
 
 | Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
 | --- | --- | --- | --- |
-| P09-07 · Flujo completo | Seleccionar el evento 7002, sin respaldo suficiente. | El evento permanece pendiente y la aplicación informa que se requieren antecedentes adicionales. | Pendiente |
-| P09-08 · Camino de error | Intentar registrar una gestión para el evento 7002 mediante una solicitud autenticada a la API. | El servidor rechaza la operación y no almacena una gestión inválida. | Pendiente |
-| P09-09 · Caso límite | Seleccionar un evento ficticio que dispone de respaldo parcial, pero carece de un antecedente indispensable. | Se mantiene bloqueado el registro de la gestión mientras el respaldo sea insuficiente. | Pendiente |
+| P09-07 · Flujo completo | Seleccionar el evento 7002, sin respaldo suficiente. | El evento permanece pendiente y la aplicación informa que se requieren antecedentes adicionales. | Satisfactorio |
+| P09-08 · Camino de error | Intentar registrar una gestión para el evento 7002 mediante una solicitud autenticada a la API. | El servidor rechaza la operación y no almacena una gestión inválida. | Satisfactorio; HTTP 409/404, SQL por prefijo visible del folio |
+| P09-09 · Caso límite | Seleccionar un evento ficticio que dispone de respaldo parcial, pero carece de un antecedente indispensable. | Se mantiene bloqueado el registro de la gestión mientras el respaldo sea insuficiente. | Satisfactorio |
 
 ### CA-04 · Registro de una gestión
 
 | Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
 | --- | --- | --- | --- |
-| P09-10 · Flujo completo | Seleccionar el evento 7001 como Analista y registrar una acción, resultado y comentario válidos. | La aplicación confirma el registro, genera un folio y almacena la gestión con estado Registrada. | Pendiente |
-| P09-11 · Camino de error | Intentar registrar una gestión con comentario vacío. | La operación es rechazada y no se crea un registro inválido. | Pendiente |
-| P09-12 · Caso límite | Registrar una gestión con un comentario válido de exactamente 300 caracteres. | La gestión es aceptada sin truncar el comentario. | Pendiente |
+| P09-10 · Flujo completo | Seleccionar el evento 7001 como Analista y registrar una acción, resultado y comentario válidos. | La aplicación confirma el registro, genera un folio y almacena la gestión con estado Registrada. | Satisfactorio; gestión Smoke, listado y SQL; sin captura independiente del aviso |
+| P09-11 · Camino de error | Intentar registrar una gestión con comentario vacío. | La operación es rechazada y no se crea un registro inválido. | Satisfactorio |
+| P09-12 · Caso límite | Registrar una gestión con un comentario válido de exactamente 300 caracteres. | La gestión es aceptada sin truncar el comentario. | Satisfactorio |
 
 ### CA-05 · Consulta y trazabilidad
 
 | Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
 | --- | --- | --- | --- |
-| P09-13 · Flujo completo | Consultar una gestión registrada y efectuar su cierre mediante el rol Supervisor. | Se conserva el folio, evento, decisión y respaldo asociado, mostrando el estado actualizado. | Pendiente |
-| P09-14 · Camino de error | Intentar consultar una gestión ajena mediante una cuenta Analista sin autorización. | Se rechaza el acceso al registro sin revelar su contenido. | Pendiente |
-| P09-15 · Caso límite | Intentar modificar una gestión previamente anulada. | La operación es rechazada y el registro conserva su información y estado Anulada. | Pendiente |
+| P09-13 · Flujo completo | Consultar una gestión registrada y efectuar su cierre mediante el rol Supervisor. | Se conserva el folio, evento, decisión y respaldo asociado, mostrando el estado actualizado. | Satisfactorio |
+| P09-14 · Camino de error | Intentar consultar una gestión ajena mediante una cuenta Analista sin autorización. | Se rechaza el acceso al registro sin revelar su contenido. | Satisfactorio |
+| P09-15 · Caso límite | Intentar modificar una gestión previamente anulada. | La operación es rechazada y el registro conserva su información y estado Anulada. | Satisfactorio |
 
 ### 5.6. Prueba de humo de punta a punta
 
 | Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
 | --- | --- | --- | --- |
-| P09-16 · Flujo principal completo | Desde un teléfono, ingresar a la versión desplegada con una cuenta Analista recién creada y sin gestiones previas. Identificar un evento priorizado, revisar su evidencia, registrar una decisión, consultar la gestión y cerrar sesión. | El usuario completa el recorrido, visualiza el folio y la gestión registrada, y vuelve al inicio de sesión sin errores bloqueantes. | Pendiente |
+| P09-16 · Flujo principal completo | Desde un teléfono, ingresar a la versión desplegada con una cuenta Analista recién creada y sin gestiones previas. Identificar un evento priorizado, revisar su evidencia, registrar una decisión, consultar la gestión y cerrar sesión. | El usuario completa el recorrido, visualiza el folio y la gestión registrada, y vuelve al inicio de sesión sin errores bloqueantes. | Satisfactorio |
 
-Si la prueba de humo falla, se deberá corregir
-el problema y volver a desplegar antes de
-continuar con las pruebas restantes.
+Si la prueba de humo falla, se deberá corregir el problema y volver a desplegar antes de continuar con las pruebas restantes.
 
 ### 5.7. Riesgos éticos del Avance 5
 
-Los siguientes casos derivan de la matriz de riesgos
-documentada en docs/etica.md.
+Los siguientes casos derivan de la matriz de riesgos documentada en docs/etica.md.
 
 | Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
 | --- | --- | --- | --- |
-| P09-17 · Límite o regla incorrecta | Comparar los valores y límites ficticios del evento con los antecedentes de prueba definidos por el equipo. | Los valores, límites y criterios mostrados coinciden con los antecedentes de referencia del escenario ficticio. | Pendiente |
-| P09-18 · Evidencia insuficiente | Seleccionar un evento con antecedentes insuficientes. | Se muestra el estado Pendiente y se impide registrar una gestión sin respaldo suficiente. | Pendiente |
-| P09-19 · Sesgo de priorización | Consultar eventos de diferentes prioridades. | Todos los eventos permanecen disponibles para revisión, incluidos los de menor prioridad. | Pendiente |
-| P09-20 · Acceso no autorizado | Intentar ingresar al panel y consultar gestiones sin una sesión autorizada. | El acceso se rechaza sin exponer información protegida. | Pendiente |
-| P09-21 · Exclusión del personal de terreno | Simular una observación de terreno que no aparece en los datos digitales y revisar el procedimiento complementario. | Se identifica cómo comunicar la observación al Analista sin depender exclusivamente de la plataforma. | Pendiente |
+| P09-17 · Límite o regla incorrecta | Comparar los valores y límites ficticios del evento con los antecedentes de prueba definidos por el equipo. | Los valores, límites y criterios mostrados coinciden con los antecedentes de referencia del escenario ficticio. | Satisfactorio |
+| P09-18 · Evidencia insuficiente | Seleccionar un evento con antecedentes insuficientes. | Se muestra el estado Pendiente y se impide registrar una gestión sin respaldo suficiente. | Satisfactorio |
+| P09-19 · Sesgo de priorización | Consultar eventos de diferentes prioridades. | Todos los eventos permanecen disponibles para revisión, incluidos los de menor prioridad. | Satisfactorio |
+| P09-20 · Acceso no autorizado | Intentar ingresar al panel y consultar gestiones sin una sesión autorizada. | El acceso se rechaza sin exponer información protegida. | Satisfactorio |
+| P09-21 · Exclusión del personal de terreno | Simular una observación de terreno que no aparece en los datos digitales y revisar el procedimiento complementario. | Se identifica cómo comunicar la observación al Analista sin depender exclusivamente de la plataforma. | Satisfactorio en simulación |
 
-P09-17 verifica la coherencia de los datos ficticios,
-no la validez de umbrales operacionales reales.
-
-P09-21 corresponde a una verificación del proceso
-complementario. Su validación organizacional deberá
-contrastarse posteriormente con el stakeholder.
+P09-17 verifica la coherencia de los datos ficticios, no la validez de umbrales operacionales reales. P09-21 corresponde a una verificación del proceso complementario. Su validación organizacional deberá contrastarse posteriormente con el stakeholder.
 
 ### 5.8. Pruebas de rotura del Avance 8
 
-Se recuperan las pruebas independientes PS-01,
-PS-02, PS-03 y PS-04 documentadas en
-docs/permisos.md.
+Se recuperan las pruebas independientes PS-01, PS-02, PS-03 y PS-04 documentadas en docs/permisos.md.
 
 | Elemento evaluado | Situación inicial y acción | Resultado esperado observable | Estado |
 | --- | --- | --- | --- |
-| P09-22 · PS-01 | Intentar acceder al panel y a la API sin autenticación. | El panel redirige al inicio de sesión y la API responde HTTP 401. | Pendiente |
-| P09-23 · PS-02 | Consultar una gestión propia y luego intentar acceder desde otra cuenta Analista. Comprobar también el acceso como Supervisor. | El propietario y el Supervisor autorizado pueden consultar el registro. El otro Analista recibe una respuesta HTTP 404. | Pendiente |
-| P09-24 · PS-03 | Intentar registrar una gestión utilizando una cuenta Supervisor mediante la API. | La operación es rechazada con HTTP 403 y no se almacena una gestión no autorizada. | Pendiente |
-| P09-25 · PS-04 | Revisar el código, la configuración y el historial Git dentro del alcance definido para identificar posibles secretos expuestos. | No se identifican credenciales secretas reales en el alcance inspeccionado. Se documenta la cobertura efectiva de la revisión. | Pendiente |
+| P09-22 · PS-01 | Intentar acceder al panel y a la API sin autenticación. | El panel redirige al inicio de sesión y la API responde HTTP 401. | Satisfactorio |
+| P09-23 · PS-02 | Consultar una gestión propia y luego intentar acceder desde otra cuenta Analista. Comprobar también el acceso como Supervisor. | El propietario y el Supervisor autorizado pueden consultar el registro. El otro Analista recibe una respuesta HTTP 404. | Satisfactorio |
+| P09-24 · PS-03 | Intentar registrar una gestión utilizando una cuenta Supervisor mediante la API. | La operación es rechazada con HTTP 403 y no se almacena una gestión no autorizada. | Satisfactorio |
+| P09-25 · PS-04 | Revisar el código, la configuración y el historial Git dentro del alcance definido para identificar posibles secretos expuestos. | No se identifican credenciales secretas reales en el alcance inspeccionado. Se documenta la cobertura efectiva de la revisión. | Revisión acotada satisfactoria, pendiente de aceptación |
 
-Los resultados anteriores del Avance 8 constituyen
-antecedentes y no se contabilizan como nuevas
-ejecuciones del Avance 9.
+Los resultados anteriores del Avance 8 constituyen antecedentes y no se contabilizan como nuevas ejecuciones del Avance 9.
 
-La revisión de credenciales deberá indicar
-expresamente sus limitaciones y no constituye
-una auditoría exhaustiva de seguridad.
-
+La revisión de credenciales deberá indicar expresamente sus limitaciones y no constituye una auditoría exhaustiva de seguridad.
 
 ## 6. Definición de terminado
 
-Antes de realizar las sesiones con usuarios
-se deberán comprobar las siguientes condiciones:
+Antes de realizar las sesiones con usuarios se deberán comprobar las siguientes condiciones. Estado de la primera ejecución (no equivale a aprobación definitiva del equipo):
 
-- [ ] Historias del flujo principal operativas.
-- [ ] Criterios de aceptación satisfechos.
-- [ ] Plan de pruebas ejecutado.
-- [ ] Estados de carga gestionados.
-- [ ] Estados de error gestionados.
-- [ ] Permisos verificados.
-- [ ] Despliegue operativo.
-- [ ] Ausencia de fallas que bloqueen el flujo principal.
-- [ ] Cuentas nuevas preparadas para los participantes.
-- [ ] Datos ficticios disponibles.
-- [ ] Versión de evaluación identificada.
+- [x] Historias del flujo principal operativas.
+- [ ] Criterios de aceptación satisfechos en su totalidad: P09-02/P09-03 parciales.
+- [ ] Plan de pruebas ejecutado y cerrado sin reservas: 25 casos abordados, tres pendientes de cierre pleno.
+- [ ] Estados de carga gestionados: no se aisló una comprobación completa del estado de carga transitorio.
+- [x] Estados de error gestionados en los rechazos comprobados.
+- [x] Permisos verificados en las sesiones ensayadas.
+- [x] Despliegue de evaluación operativo.
+- [x] Ausencia de fallas que bloqueen el flujo principal en la ronda ejecutada.
+- [ ] Cuentas nuevas preparadas para todos los participantes: confirmar situación actual con Felipe/Pablo.
+- [x] Datos ficticios disponibles.
+- [x] Versión de evaluación identificada.
 
 ## 7. Registro de fallas
 
-Cada falla detectada durante la ejecución
-del plan será registrada mediante un Issue
-en GitHub, utilizando la ficha de hallazgo
-establecida en el curso.
+Cada falla detectada durante la ejecución del plan será registrada mediante un Issue en GitHub, utilizando la ficha de hallazgo establecida en el curso.
 
 ### Formato de Issue para reportar fallas
 
@@ -203,30 +176,16 @@ La ficha contendrá los siguientes seis campos:
 5. Evidencia: captura de pantalla o video corto.
 6. Estado: abierto, en corrección o cerrado y verificado.
 
-Como información complementaria se identificará
-el caso de prueba, la versión evaluada y el
-responsable de verificar la corrección.
+Como información complementaria se identificará el caso de prueba, la versión evaluada y el responsable de verificar la corrección.
 
-Después de cada corrección se volverá a ejecutar
-el plan de pruebas para comprobar que las
-funcionalidades existentes continúan operativas.
-
-Las ejecuciones anteriores deberán conservarse
-como respaldo de la regresión.
-
+Después de cada corrección se volverá a ejecutar el plan de pruebas para comprobar que las funcionalidades existentes continúan operativas. Las ejecuciones anteriores deberán conservarse como respaldo de la regresión.
 
 | Issue | Caso asociado | Falla observada | Estado |
 | --- | --- | --- | --- |
-| Pendiente | Pendiente | Sin ejecución registrada | Pendiente |
+| Pendiente de registro (H01) | P09-12, 13, 15, 16 | Comentario largo desplaza columnas y acciones; cierre/anulación completados con desplazamiento y zoom. | Observado, clasificación pendiente |
+| Sin Issue confirmado (H02) | Acceso inicial al MVP | Error inicial de carga, recuperado tras actualización y habilitación; causa no acreditada. | No persistente en la ronda |
 
-Las fallas se clasificarán como:
-
-- Corrección inmediata.
-- Pendiente.
-- Limitación conocida.
-
-La clasificación será revisada por el equipo
-antes de decidir las acciones correspondientes.
+Las fallas se clasificarán como corrección inmediata, pendiente o limitación conocida. La clasificación será revisada por el equipo antes de decidir las acciones correspondientes. Véase la ficha H01 del [informe](evidencias/AVANCE%209/PRUEBAS%20MVP/resultados-ejecucion.md#4-hallazgos-y-limitaciones).
 
 ## 8. Resultados de ejecución
 
@@ -235,13 +194,17 @@ antes de decidir las acciones correspondientes.
 | Historias de usuario consideradas | 4 |
 | Criterios de aceptación propuestos | 5 |
 | Casos de prueba planificados | 25 |
-| Casos ejecutados | 0 |
-| Casos satisfactorios | 0 |
-| Casos fallidos | 0 |
-| Casos pendientes | 25 |
+| Casos abordados con evidencia total o parcial | 25 |
+| Casos satisfactorios dentro del alcance ejecutado (incluye una simulación) | 22 |
+| Casos parciales | 2 |
+| Revisión técnica pendiente de aceptación | 1 |
+| Fallas funcionales confirmadas en los casos ejecutados | 0 |
+| Casos sin abordar | 0 |
+| Pruebas automatizadas complementarias | 66/66 |
 
-Los resultados se actualizarán después de ejecutar
-las pruebas sobre la versión desplegada.
+No se declara 25/25 aprobados. P09-02 y P09-03 requieren aceptación de la cobertura alternativa o ejecución con fuentes aisladas; P09-25 requiere aceptación explícita del alcance. La validación organizacional de P09-21 y la decisión sobre H01 están pendientes. Regresión no realizada en esta primera ronda; repetir después de modificaciones MUST y documentar el resultado.
+
+Evidencias: [índice](evidencias/AVANCE%209/PRUEBAS%20MVP/README.md), [resultados detallados](evidencias/AVANCE%209/PRUEBAS%20MVP/resultados-ejecucion.md), [workflow #50](https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/49053372606).
 
 ## 9. Documentación relacionada
 
@@ -255,15 +218,6 @@ las pruebas sobre la versión desplegada.
 
 ## 10. Consideraciones
 
-Las pruebas técnicas del Avance 8 se conservan
-como antecedentes del desarrollo.
+Las pruebas técnicas del Avance 8 se conservan como antecedentes del desarrollo.
 
-El presente plan deberá ejecutarse antes
-de las sesiones con usuarios del Avance 9.
-
-No se modificarán las funcionalidades entre
-una sesión de usuario y otra.
-
-Las grabaciones, consentimientos e información
-identificable de los participantes no serán
-incorporados al repositorio.
+El presente plan deberá ejecutarse antes de las sesiones con usuarios del Avance 9. No se modificarán las funcionalidades entre una sesión de usuario y otra. Las grabaciones, consentimientos e información identificable de los participantes no serán incorporados al repositorio.
