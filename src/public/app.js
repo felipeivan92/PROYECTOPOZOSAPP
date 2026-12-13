@@ -250,6 +250,7 @@ function filaDe(gestion) {
   const folio = celda(corto(gestion.folio));
   folio.title = gestion.folio;
   const estado = document.createElement('td');
+  estado.className = 'col-estado';
   const insignia = document.createElement('span');
   insignia.className = 'estado';
   insignia.dataset.estado = gestion.estado;
@@ -262,6 +263,8 @@ function filaDe(gestion) {
   }
   tr.append(folio, fecha, celda(String(gestion.id_evento)), celda(gestion.accion),
     celda(gestion.resultado), celda(gestion.comentario), estado);
+  // Etiquetas para la vista de tarjetas en pantallas angostas.
+  tr.children[5].className = 'col-comentario';
 
   const acciones = document.createElement('td');
   acciones.hidden = rol !== 'Supervisor';
@@ -284,6 +287,10 @@ function filaDe(gestion) {
   enlace.disabled = !ejemplos[String(gestion.id_evento)];
   evidencias.append(enlace);
   tr.append(evidencias);
+  const etiquetas = ['Folio', 'Fecha', 'Evento', 'Acción', 'Resultado', 'Comentario',
+    'Estado', 'Acciones', 'Evidencia del evento'];
+  etiquetas.forEach((etiqueta, i) => { tr.children[i].dataset.label = etiqueta; });
+  acciones.className = 'col-acciones';
   return tr;
 }
 
