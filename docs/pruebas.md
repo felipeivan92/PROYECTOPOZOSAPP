@@ -137,7 +137,8 @@ Se recuperan las pruebas independientes PS-01, PS-02, PS-03 y PS-04 documentadas
 | P09-22 · PS-01 | Intentar acceder al panel y a la API sin autenticación. | El panel redirige al inicio de sesión y la API responde HTTP 401. | Satisfactorio |
 | P09-23 · PS-02 | Consultar una gestión propia y luego intentar acceder desde otra cuenta Analista. Comprobar también el acceso como Supervisor. | El propietario y el Supervisor autorizado pueden consultar el registro. El otro Analista recibe una respuesta HTTP 404. | Satisfactorio |
 | P09-24 · PS-03 | Intentar registrar una gestión utilizando una cuenta Supervisor mediante la API. | La operación es rechazada con HTTP 403 y no se almacena una gestión no autorizada. | Satisfactorio |
-| P09-25 · PS-04 | Revisar el código, la configuración y el historial Git dentro del alcance definido para identificar posibles secretos expuestos. | No se identifican credenciales secretas reales en el alcance inspeccionado. Se documenta la cobertura efectiva de la revisión. | Revisión acotada satisfactoria, pendiente de aceptación |
+| P09-25 · PS-04 | Revisar el código, la configuración y el historial Git dentro del alcance definido para identificar posibles secretos expuestos. | No se identifican credenciales secretas reales en el alcance inspeccionado. Se documenta la cobertura efectiva de la revisión. | Revisión acotada satisfactoria, aceptada por el responsable de integración. Véase sección 12. |
+
 
 Los resultados anteriores del Avance 8 constituyen antecedentes y no se contabilizan como nuevas ejecuciones del Avance 9.
 
@@ -257,3 +258,51 @@ Se mantienen las siguientes limitaciones:
 
 La decisión deberá comunicarse al equipo
 y conservarse como antecedente de la evaluación.
+
+## 12. Aceptación de la revisión de seguridad P09-25
+
+**Fecha:** 13 de diciembre de 2026.
+**Responsable de integración:** Felipe Hernández.
+
+Se acepta el resultado satisfactorio de P09-25
+exclusivamente dentro del alcance inspeccionado
+en la revisión técnica realizada por Edgar,
+con apoyo de inteligencia artificial.
+
+| Control | Resultado |
+| --- | --- |
+| Archivos inspeccionados | 30 |
+| Commits inspeccionados | 8 |
+| Credenciales reales detectadas en el alcance | 0 |
+| Resultado técnico | Satisfactorio dentro del alcance |
+| Aceptación del responsable | Autorizada |
+
+### Limitaciones
+
+La revisión no constituye una auditoría
+exhaustiva de seguridad.
+
+No comprende todas las ramas, archivos
+binarios, imágenes, objetos eliminados,
+variables privadas de los proveedores
+ni la totalidad del historial de GitHub.
+
+Se mantiene pendiente la comprobación
+complementaria de posibles credenciales
+expuestas en evidencias de otras ramas.
+
+En caso de confirmarse una exposición,
+se deberán rotar las credenciales afectadas
+y documentar las medidas adoptadas.
+
+### Decisión
+
+Se acepta el alcance de P09-25 sin declarar
+la ausencia absoluta de vulnerabilidades
+o credenciales expuestas.
+
+Se conservan los resultados históricos
+de la primera ejecución del plan de pruebas.
+
+Evidencia:
+[Informe de revisión técnica](evidencias/AVANCE%209/PRUEBAS%20MVP/P09_revision_tecnica_previa.md).
