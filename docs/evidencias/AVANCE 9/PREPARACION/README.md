@@ -44,7 +44,6 @@ asociada al entorno gratuito utilizado.
 | A9-08 | Creación de cuenta Smoke | Cuenta exclusiva para la prueba de humo. | [Captura](A9_08_creacion_cuenta_smoke.png) |
 | A9-09 | Asignación de perfil Smoke | Perfil Analista activo y sin gestiones previas. | [Captura](A9_09_asignacion_perfil_smoke.png) |
 | A9-10 | Verificación final de cuentas | Diez cuentas activas y confirmadas, con 19 gestiones históricas conservadas en cantidad. | [Captura](A9_10_verificacion_final_cuentas.png) |
-
 | A9-11 | MVP Analista | Visualización de los cinco eventos priorizados. | [Captura](A9_11_MVP_Analista_Eventos_Priorizados.png) |
 | A9-12 | Respaldo insuficiente | Bloqueo visual del registro de gestiones del evento 7002. | [Captura](A9_12_MVP_Analista_Bloqueo_Respaldo_Insuficiente.png) |
 | A9-13 | Filtro prioridad Alta | Dos eventos visibles: 7001 y 7002. | [Captura](A9_13_MVP_Filtro_Prioridad_Alta.png) |
@@ -204,3 +203,98 @@ Las comprobaciones visuales no sustituyen las pruebas
 independientes de la API, los permisos efectivos ni
 las sesiones de validación con usuarios.
 
+
+## 11. Respaldo previo a la migración SQL 003
+
+El 12 de diciembre de 2026 se generó un respaldo
+lógico de la base de datos de Supabase antes de
+aplicar la migración correspondiente al Avance 9.
+
+| Parámetro | Resultado |
+| --- | --- |
+| Proyecto | aqua-trace-avance8 |
+| Motor | PostgreSQL 17.12 |
+| Herramienta | pg_dump |
+| Formato | Custom (.backup) |
+| Archivo | AquaTrace_PreMigracion_A9_2026-12-12_233530.backup |
+| Tamaño | 410.464 bytes |
+| Generación | Exitosa |
+| Verificación con pg_restore --list | Satisfactoria |
+| Almacenamiento | Local y privado |
+| Restauración de prueba | No realizada |
+
+El respaldo no se incorpora al repositorio debido
+a que puede contener información sensible.
+
+La verificación confirma la legibilidad del catálogo
+del archivo, pero no garantiza una restauración
+completa. El respaldo lógico tampoco incluye los
+archivos físicos almacenados mediante Storage.
+
+## 12. Aplicación de la migración SQL 003
+
+La migración fue aplicada con autorización del
+responsable de integración, previa comunicación
+al equipo y generación del respaldo.
+
+| Parámetro | Resultado |
+| --- | --- |
+| Archivo | db/003_eventos_mvp.sql |
+| Migración registrada | 003_eventos_mvp |
+| Identificador Supabase | 20261213024024 |
+| Fecha local | 12 de diciembre de 2026 |
+| Estado | Aplicada correctamente |
+
+Se utilizó el archivo original desarrollado por
+Omar, correspondiente al commit e5c119f,
+sin modificar su contenido.
+
+### Verificación posterior
+
+| Control | Antes | Después | Resultado |
+| --- | ---: | ---: | --- |
+| Eventos | 2 | 5 | Satisfactorio |
+| Columnas nuevas | 0 | 8 | Satisfactorio |
+| Gestiones históricas | 19 | 19 | Conservadas |
+| Perfiles | 10 | 10 | Conservados |
+| Usuarios | 10 | 10 | Conservados |
+| Tablas con RLS | 3 | 3 | Conservadas |
+| Políticas RLS | 5 | 5 | Conservadas |
+| Nuevas restricciones | 0 | 2 | Validadas |
+
+Se compararon huellas digitales antes y después
+de la migración, confirmando la conservación de:
+
+- Contenido de las gestiones históricas.
+- Contenido de los perfiles existentes.
+- Identificadores de los usuarios.
+- Campos originales de los eventos 7001 y 7002.
+- Definiciones de las políticas RLS.
+- Privilegios de acceso de las tablas verificadas.
+
+## 13. Entorno de evaluación del MVP
+
+| Parámetro | Identificación |
+| --- | --- |
+| Repositorio | PROYECTOPOZOSAPP |
+| Rama de integración | dev |
+| Rama del Preview evaluado | avance9/flujo-principal |
+| Commit del Preview | e5c119f |
+| Plataforma | Vercel |
+| Despliegue | dpl_4KD7VvfEodMpu3dvRtGJ9EwE5Lhi |
+| Base de datos | aqua-trace-avance8 |
+| Migración requerida | 003_eventos_mvp |
+
+Se generó un Shareable Link temporal para permitir
+el acceso de los evaluadores al despliegue protegido.
+
+El enlace compartible se administra de forma privada
+y no se incorpora al repositorio.
+
+La autenticación propia de Aqua Trace se mantiene
+habilitada.
+
+La preparación técnica y las comprobaciones visuales
+se completaron satisfactoriamente. Queda pendiente
+la ejecución independiente del plan de pruebas y la
+validación con usuarios y stakeholder.
