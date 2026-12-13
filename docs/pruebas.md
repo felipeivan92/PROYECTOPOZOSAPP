@@ -333,9 +333,10 @@ de los 25 escenarios originales.
 
 ### Actividades pendientes
 
-- Confirmar la posible exposición de credenciales
-  en evidencias eliminadas de otras ramas.
-- Aplicar medidas de seguridad si corresponde.
+- Verificar la revocación de sesiones anteriores
+  y evaluar el tratamiento del historial Git,
+  después de la rotación confirmada de credenciales.
+
 - Confirmar las condiciones de inicio de las
   sesiones con participantes externos.
 - Contrastar P09-21 con el stakeholder.
@@ -349,4 +350,41 @@ La primera ronda de pruebas queda documentada
 y aceptada dentro de su alcance, sin constituir
 una aprobación definitiva del MVP ni una
 autorización de publicación en producción.
-https://github.com/felipeivan92/PROYECTOPOZOSAPP/edit/dev/docs/pruebas.md?utm_source=chatgpt.com
+
+ 
+## 14. Comprobación complementaria de seguridad
+
+**Fecha:** 13 de diciembre de 2026.
+**Responsable de integración:** Felipe Hernández.
+
+Se confirmó que una evidencia gráfica publicada
+en la rama de validación con usuarios contenía
+contraseñas de cuentas de evaluación.
+
+### Medidas correctivas
+
+- Eliminación de la imagen de la rama de trabajo.
+- Cambio de las contraseñas expuestas, confirmado
+  por el responsable de integración.
+- Prohibición de publicar credenciales en las
+  futuras evidencias del proyecto.
+
+### Resultado
+
+La rotación de las contraseñas afectadas fue
+confirmada por el responsable de integración.
+
+Se mantiene como riesgo residual la permanencia
+del archivo en el historial de GitHub.
+
+Queda pendiente verificar la revocación de las
+sesiones anteriores y evaluar el tratamiento
+seguro del historial.
+
+La aceptación acotada de P09-25 se mantiene,
+incorporando esta incidencia como resultado
+de la comprobación complementaria.
+
+No se publican las credenciales originales
+ni las nuevas.
+
