@@ -40,6 +40,9 @@ asociada al entorno gratuito utilizado.
 | A9-06 | Conectividad Vercel y Supabase | Panel operativo con cuenta de pruebas, según comprobación realizada. | Video no publicado en GitHub. |
 | A9-07A | Cierre de sesión | Retorno a la pantalla de inicio de sesión. | [Captura](A9_07A_cierre_sesion.png) |
 | A9-07B | Protección de la API | Mensaje de autenticación requerida, sin exposición de gestiones. | [Captura](A9_07B_api_sin_autenticacion.png) |
+| A9-08 | Creación de cuenta Smoke | Cuenta exclusiva para la prueba de humo. | [Captura](A9_08_creacion_cuenta_smoke.png) |
+| A9-09 | Asignación de perfil Smoke | Perfil Analista activo y sin gestiones previas. | [Captura](A9_09_asignacion_perfil_smoke.png) |
+| A9-10 | Verificación final de cuentas | Diez cuentas activas y confirmadas, con 19 gestiones históricas conservadas en cantidad. | [Captura](A9_10_verificacion_final_cuentas.png) |
 
 ## 4. Cuentas de evaluación
 
@@ -47,16 +50,30 @@ asociada al entorno gratuito utilizado.
 | --- | ---: | --- |
 | Participantes externos U01 a U05 | 5 | Analista |
 | Evaluación QA | 1 | Analista |
+| Evaluación Smoke | 1 | Analista |
 | Analistas del Avance 8 | 2 | Analista |
 | Supervisor del Avance 8 | 1 | Supervisor |
-| Total | 9 | |
+| Total | 10 | |
 
 Las cinco cuentas destinadas a participantes
-se mantienen sin inicios de sesión ni gestiones
-previas al momento de su verificación inicial.
+no registraban accesos ni gestiones al momento
+de su verificación inicial.
+
+En la verificación posterior se identificó un
+inicio de sesión en la cuenta U01, realizado
+por Pablo durante la preparación del entorno.
+La cuenta conserva cero gestiones asociadas.
+
+Las cuentas U02 a U05 permanecen sin accesos
+previos ni gestiones registradas.
 
 La cuenta QA se utiliza exclusivamente para
 comprobaciones técnicas.
+
+La cuenta Smoke queda reservada para la prueba
+P09-16 desde un teléfono. Su perfil Analista
+está activo y confirmado, sin accesos previos
+ni gestiones al momento de su verificación.
 
 Las contraseñas se administran de forma privada
 y no se incorporan al repositorio.
@@ -89,10 +106,11 @@ Resultado: 12 de 12 controles satisfactorios.
 | 24 | Asignación de perfil QA Avance 9. |
 | 25 | Verificación consolidada de cuentas. |
 | 26 | Verificación posterior a reactivación. |
+| 27 | Asignación de perfil Smoke Avance 9. |
+| 28 | Verificación final de cuentas Avance 9. |
+Las consultas 22, 25, 26 y 28 son de solo lectura.
 
-Las consultas 22, 25 y 26 son de solo lectura.
-
-Las consultas 23 y 24 incorporan exclusivamente
+Las consultas 23, 24 y 27 incorporan exclusivamente
 los perfiles de las nuevas cuentas, sin
 sobrescribir perfiles existentes.
 
@@ -118,11 +136,12 @@ sobrescribir perfiles existentes.
 
 | Indicador | Resultado |
 | --- | --- |
-| Cuentas activas | 9/9 |
-| Correos confirmados | 9/9 |
+| Cuentas activas | 10/10 |
+| Correos confirmados | 10/10 |
 | Cuentas reservadas para participantes | 5/5 |
+| Cuenta exclusiva para prueba de humo | 1/1 |
 | Controles posteriores a reactivación | 12/12 |
-| Capturas incorporadas al repositorio | 7 |
+| Capturas incorporadas al repositorio | 10 |
 | Conectividad con Vercel | Operativa |
 | Pruebas definitivas del MVP | Pendientes |
 
