@@ -5,7 +5,7 @@
 **Equipo:** 7  
 **Avance:** 9  
 **Fecha de preparación:** 12 de diciembre de 2026  
-**Estado:** Validación pendiente de ejecución.
+**Estado:** Preparación técnica completada. Pruebas independientes en ejecución. Validación con usuarios y stakeholder pendiente.
 
 ## 1. Objetivo
 
@@ -44,13 +44,46 @@ anomalías ni la emisión de tickets externos.
 | Parámetro | Registro |
 | --- | --- |
 | Aplicación | Aqua Trace |
-| URL de evaluación | Pendiente de confirmar |
-| Commit evaluado | Pendiente |
-| Fecha de despliegue | Pendiente |
+| Entorno | Preview protegido de Vercel |
+| URL de evaluación | Acceso compartido de forma privada |
+| Rama del despliegue | avance9/flujo-principal |
+| Commit funcional | e5c119f |
+| Commit de integración en dev | d754c2e |
+| Despliegue | dpl_4KD7VvfEodMpu3dvRtGJ9EwE5Lhi |
+| Base de datos | Supabase - aqua-trace-avance8 |
+| Migración requerida | 003_eventos_mvp aplicada |
+| Fecha de validación preliminar | 13 de diciembre de 2026 |
 | Plan de pruebas | docs/pruebas.md |
-| Resultado del plan de pruebas | Pendiente |
-| Definición de terminado | Pendiente |
+| Pruebas automatizadas | 66 de 66 aprobadas |
+| Pruebas independientes | En ejecución por Edgar |
+| Definición de terminado | Pendiente de verificación definitiva |
 | Versión posterior a las mejoras | Pendiente |
+
+
+### 3.1. Preparación del entorno
+
+La preparación técnica del entorno de evaluación
+incluyó las siguientes actividades:
+
+- Reactivación del proyecto existente en Supabase.
+- Configuración de cinco cuentas para participantes.
+- Habilitación de cuentas independientes QA y Smoke.
+- Generación y verificación de legibilidad del respaldo.
+- Aplicación controlada de la migración SQL 003.
+- Verificación de integridad de los datos históricos.
+- Conservación de políticas RLS y privilegios.
+- Validación preliminar de los perfiles Analista
+  y Supervisor.
+- Comprobación de filtros, bloqueo por respaldo
+  insuficiente y trazabilidad de las gestiones.
+
+Las evidencias y resultados se encuentran en el
+[registro de preparación](evidencias/AVANCE%209/PREPARACION/README.md).
+
+Estas actividades no sustituyen las pruebas
+independientes ni las sesiones con usuarios.
+
+
 
 Todas las sesiones deberán realizarse sobre
 la misma versión del MVP.
@@ -408,6 +441,21 @@ documentadas durante el Avance 8.
 
 Las nuevas limitaciones se incorporarán
 después de las pruebas y la priorización.
+
+
+### 13.1. Observación preliminar de usabilidad
+
+Durante las comprobaciones internas se observó
+que el panel de detalle conserva el evento
+seleccionado al cambiar el filtro de prioridad,
+incluso cuando dicho evento deja de aparecer
+en el listado filtrado.
+
+Esta observación será contrastada durante las
+pruebas independientes y las sesiones con usuarios.
+
+No constituye todavía un hallazgo validado con
+participantes ni una mejora priorizada.
 
 ## 14. Resultados consolidados
 
