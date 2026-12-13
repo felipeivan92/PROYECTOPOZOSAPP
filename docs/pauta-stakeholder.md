@@ -6,7 +6,7 @@
 **Avance:** 9  
 **Responsable propuesto:** Felipe Hernández  
 **Duración planificada:** 25 minutos  
-**Estado:** Preparación técnica completada. Reunión pendiente de ejecución, posterior a la validación con usuarios.
+**Estado:** Preparación técnica completada y primera ronda de QA aceptada con reservas. Reunión pendiente de ejecución, posterior a la validación con usuarios.
 
 ## 1. Objetivo
 
@@ -38,10 +38,10 @@ Se identificará mediante el código S01.
 ## 3. Preparación previa
 
 - [x] MVP desplegado y operativo.
-- [ ] Plan de pruebas ejecutado.
-- [ ] Definición de terminado verificada.
+- [x] Primera ronda del plan de pruebas ejecutada y aceptada con reservas.
+- [ ] Definición de terminado verificada íntegramente: 9 de 11 controles comprobados.
 - [x] Versión preliminar de evaluación identificada.
-- [ ] Versión definitiva confirmada después de QA.
+- [ ] Versión definitiva de demostración confirmada antes de la reunión.
 - [ ] Cuentas de demostración autorizadas.
 - [x] Datos ficticios preparados.
 - [x] Historias de usuario disponibles.
