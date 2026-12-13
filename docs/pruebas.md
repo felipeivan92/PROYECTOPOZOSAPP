@@ -150,12 +150,12 @@ Antes de realizar las sesiones con usuarios se deberán comprobar las siguientes
 - [x] Historias del flujo principal operativas.
 - [ ] Criterios de aceptación satisfechos en su totalidad: P09-02/P09-03 parciales.
 - [ ] Plan de pruebas ejecutado y cerrado sin reservas: 25 casos abordados, tres pendientes de cierre pleno.
-- [ ] Estados de carga gestionados: no se aisló una comprobación completa del estado de carga transitorio.
+- [ ] Estados de carga gestionados: se comprobó en el código la existencia del estado de carga, bloqueo temporal de actualización y tratamiento de errores. Pendiente comprobación visual controlada.
 - [x] Estados de error gestionados en los rechazos comprobados.
 - [x] Permisos verificados en las sesiones ensayadas.
 - [x] Despliegue de evaluación operativo.
 - [x] Ausencia de fallas que bloqueen el flujo principal en la ronda ejecutada.
-- [ ] Cuentas nuevas preparadas para todos los participantes: confirmar situación actual con Felipe/Pablo.
+- [x] Cinco cuentas de participantes creadas, activas, confirmadas y con rol Analista. Verificación realizada el 13 de diciembre de 2026. El estado inicial de cada sesión deberá confirmarse con Pablo.
 - [x] Datos ficticios disponibles.
 - [x] Versión de evaluación identificada.
 
@@ -182,7 +182,7 @@ Después de cada corrección se volverá a ejecutar el plan de pruebas para comp
 
 | Issue | Caso asociado | Falla observada | Estado |
 | --- | --- | --- | --- |
-| Pendiente de registro (H01) | P09-12, 13, 15, 16 | Comentario largo desplaza columnas y acciones; cierre/anulación completados con desplazamiento y zoom. | Observado, clasificación pendiente |
+| [#39 - H01](https://github.com/felipeivan92/PROYECTOPOZOSAPP/issues/39) | P09-12, 13, 15, 16 | Comentario largo desplaza columnas y acciones; cierre/anulación completados con desplazamiento y zoom. | Abierto, pendiente de priorización |
 | Sin Issue confirmado (H02) | Acceso inicial al MVP | Error inicial de carga, recuperado tras actualización y habilitación; causa no acreditada. | No persistente en la ronda |
 
 Las fallas se clasificarán como corrección inmediata, pendiente o limitación conocida. La clasificación será revisada por el equipo antes de decidir las acciones correspondientes. Véase la ficha H01 del [informe](evidencias/AVANCE%209/PRUEBAS%20MVP/resultados-ejecucion.md#4-hallazgos-y-limitaciones).
