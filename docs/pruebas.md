@@ -126,7 +126,7 @@ Los siguientes casos derivan de la matriz de riesgos documentada en docs/etica.m
 | P09-20 · Acceso no autorizado | Intentar ingresar al panel y consultar gestiones sin una sesión autorizada. | El acceso se rechaza sin exponer información protegida. | Satisfactorio |
 | P09-21 · Exclusión del personal de terreno | Simular una observación de terreno que no aparece en los datos digitales y revisar el procedimiento complementario. | Se identifica cómo comunicar la observación al Analista sin depender exclusivamente de la plataforma. | Satisfactorio en simulación |
 
-P09-17 verifica la coherencia de los datos ficticios, no la validez de umbrales operacionales reales. P09-21 corresponde a una verificación del proceso complementario. Su validación organizacional deberá contrastarse posteriormente con el stakeholder.
+P09-17 verifica la coherencia de los datos ficticios, no la validez de umbrales operacionales reales. P09-21 corresponde a una verificación del proceso complementario. Se realizó un contraste hipotético mediante IA, documentado en la sección 15. La validación organizacional efectiva permanece pendiente.
 
 ### 5.8. Pruebas de rotura del Avance 8
 
@@ -339,7 +339,7 @@ de los 25 escenarios originales.
 
 - Confirmar las condiciones de inicio de las
   sesiones con participantes externos.
-- Contrastar P09-21 con el stakeholder.
+- Validar P09-21 con un stakeholder real en una futura etapa. Contraste complementario mediante IA documentado en la sección 15.
 - Priorizar el hallazgo H01, registrado
   mediante el Issue #39.
 - Analizar los resultados de usuarios.
@@ -388,3 +388,39 @@ de la comprobación complementaria.
 No se publican las credenciales originales
 ni las nuevas.
 
+## 15. Contraste complementario de P09-21
+
+**Fecha:** 13 de diciembre de 2026.
+**Método:** Simulación mediante ChatGPT.
+**Referencia:** SIM-S01.
+
+Debido a restricciones de tiempo, no fue
+posible contrastar el procedimiento de
+inclusión del personal de terreno con
+un stakeholder real.
+
+La simulación mediante IA identificó las
+siguientes propuestas:
+
+- Utilizar canales iniciales de aviso.
+- Formalizar la observación mediante un
+  canal institucional autorizado.
+- Identificar al responsable de recepción.
+- Establecer la prioridad de la observación.
+- Confirmar su recepción.
+- Mantener un identificador de seguimiento.
+
+Resultado hipotético: procedimiento adecuado
+con modificaciones.
+
+Se conserva el resultado original de Edgar
+como satisfactorio en simulación.
+
+El ejercicio complementario no acredita
+la validación organizacional efectiva.
+
+No se generaron tickets reales ni se
+realizaron intervenciones operacionales.
+
+Evidencia:
+[Simulación SIM-S01](evidencias/AVANCE%209/STAKEHOLDER/simulacion-stakeholder-ia.md).
