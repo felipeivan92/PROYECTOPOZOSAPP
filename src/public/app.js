@@ -1,22 +1,10 @@
 import { decisiones } from './decisiones.js';
+import { cargarEventosMvp, mostrarDetalleEvento, mostrarTrazabilidad } from './eventos-ui.js';
 
 const MAX_TEXTO = 300;
 const MENSAJE_ROL = 'Tu rol consulta y gestiona estados. Registrar una gestión corresponde al Analista.';
 
-const ejemplos = {
-  7001: {
-    pozo: 'DEMO-01',
-    estado: 'En revisión',
-    evidencia: 'DGA: 0,72 L/s. LI-COR: 0,73 L/s. Límite: 0,60 L/s.',
-    habilitado: true
-  },
-  7002: {
-    pozo: 'DEMO-02',
-    estado: 'Pendiente',
-    evidencia: 'Falta la lectura del intervalo y el respaldo disponible es insuficiente.',
-    habilitado: false
-  }
-};
+const ejemplos = Object.create(null);
 
 const $ = selector => document.querySelector(selector);
 const evento = $('#evento');
@@ -45,10 +33,12 @@ const contadorMotivo = $('#motivo-contador');
 const cancelarAnulacion = $('#cancelar-anulacion');
 
 let solicitud;
-let puedeCrear = true;
+let puedeCrear = false;
 let rol = null;
 let ocupado = false;
 let cargaActual = 0;
+let gestionesVisibles = [];
+let trazabilidadDisponible = false;
 
 // Cuenta caracteres Unicode, igual que el servidor y la base (char_length).
 const contar = texto => Array.from(texto).length;
@@ -92,14 +82,25 @@ function ajustarResultados() {
 }
 
 function formularioHabilitado() {
-  return ejemplos[evento.value].habilitado && puedeCrear;
+  return ejemplos[evento.value]?.habilitado === true && puedeCrear;
 }
 
 function mostrarEvento() {
   const ejemplo = ejemplos[evento.value];
+  if (!ejemplo) {
+    $('#pozo').textContent = 'Sin evento seleccionado';
+    $('#estado').textContent = 'No disponible';
+    $('#evidencia').textContent = 'Selecciona un evento de la lista.';
+    mostrarDetalleEvento(null);
+    mostrarTrazabilidad([], null, false);
+    campos.disabled = true;
+    return;
+  }
   $('#pozo').textContent = ejemplo.pozo;
   $('#estado').textContent = ejemplo.estado;
-  $('#evidencia').textContent = ejemplo.evidencia;
+  $('#evidencia').textContent = ejemplo.evidencia || 'Antecedente no disponible';
+  mostrarDetalleEvento(ejemplo);
+  mostrarTrazabilidad(gestionesVisibles, evento.value, trazabilidadDisponible);
   campos.disabled = !formularioHabilitado();
   if (!puedeCrear) {
     mostrar('', MENSAJE_ROL);
@@ -135,6 +136,14 @@ comentario.addEventListener('input', () => {
   actualizarContador(comentario, contadorComentario);
 });
 mostrarEvento();
+const consultarEventos = () => cargarEventosMvp({ select: evento, mapa: ejemplos, alActualizar: () => {
+  mostrarEvento();
+  for (const boton of filas.querySelectorAll('[data-evento]')) {
+    boton.disabled = !ejemplos[boton.dataset.evento];
+  }
+} });
+document.querySelector('#actualizar-eventos').addEventListener('click', consultarEventos);
+consultarEventos();
 actualizarContador(comentario, contadorComentario);
 
 form.addEventListener('submit', async event => {
@@ -265,10 +274,23 @@ function filaDe(gestion) {
       () => abrirAnulacion(gestion.folio)));
   }
   tr.append(acciones);
+  const evidencias = document.createElement('td');
+  const enlace = boton('Ver evento', 'Revisar el evento ' + gestion.id_evento, () => {
+    evento.value = String(gestion.id_evento);
+    evento.dispatchEvent(new Event('change'));
+    $('#evento-titulo').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  enlace.dataset.evento = String(gestion.id_evento);
+  enlace.disabled = !ejemplos[String(gestion.id_evento)];
+  evidencias.append(enlace);
+  tr.append(evidencias);
   return tr;
 }
 
 function pintar(gestiones) {
+  gestionesVisibles = gestiones;
+  trazabilidadDisponible = true;
+  mostrarTrazabilidad(gestionesVisibles, evento.value, true);
   filas.replaceChildren(...gestiones.map(filaDe));
   if (gestiones.length === 0) {
     tabla.hidden = true;
@@ -311,6 +333,8 @@ async function cargarLista() {
     const datos = await respuesta.json();
     if (numero !== cargaActual) return;
     if (!respuesta.ok) {
+      trazabilidadDisponible = false;
+      mostrarTrazabilidad([], evento.value, false);
       mostrarEstadoLista('error', datos.mensaje + ' Usa Actualizar para reintentar.');
       return;
     }
@@ -319,6 +343,8 @@ async function cargarLista() {
     cargarResumen();
   } catch {
     if (numero !== cargaActual) return;
+    trazabilidadDisponible = false;
+    mostrarTrazabilidad([], evento.value, false);
     mostrarEstadoLista('error', 'No pudimos cargar las gestiones. Intenta nuevamente. Usa Actualizar para reintentar.');
   } finally {
     if (numero === cargaActual) actualizar.disabled = false;

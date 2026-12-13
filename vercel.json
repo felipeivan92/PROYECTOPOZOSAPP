@@ -1,4 +1,3 @@
-
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
@@ -13,6 +12,9 @@
     "api/panel.mjs": {
       "maxDuration": 20,
       "includeFiles": "src/private/panel.html"
+    },
+    "api/eventos.mjs": {
+      "maxDuration": 20
     }
   },
   "rewrites": [

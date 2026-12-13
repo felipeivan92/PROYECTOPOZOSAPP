@@ -53,6 +53,28 @@
       Usa solo datos ficticios.
     </p>
 
+    <section class="panel eventos-panel" aria-labelledby="eventos-titulo">
+      <div class="barra">
+        <h2 id="eventos-titulo">Eventos priorizados</h2>
+        <div class="filtros">
+          <label for="filtro-prioridad">Prioridad</label>
+          <select id="filtro-prioridad">
+            <option value="">Todas</option>
+            <option>Alta</option><option>Media</option><option>Baja</option>
+          </select>
+          <button type="button" id="actualizar-eventos">Actualizar eventos</button>
+        </div>
+      </div>
+      <p id="eventos-estado" role="status" aria-live="polite">Cargando eventos…</p>
+      <div class="tabla-scroll">
+        <table id="tabla-eventos" hidden>
+          <caption class="sr">Anomalías ordenadas por prioridad</caption>
+          <thead><tr><th>Evento</th><th>Pozo</th><th>Anomalía</th><th>Prioridad</th><th>Respaldo</th><th>Revisar</th></tr></thead>
+          <tbody id="filas-eventos"></tbody>
+        </table>
+      </div>
+    </section>
+
     <div class="layout">
 
       <section aria-labelledby="evento-titulo" class="panel">
@@ -61,14 +83,7 @@
 
         <label for="evento">Evento de prueba</label>
 
-        <select id="evento">
-          <option value="7001">
-            7001 · Sobreflujo de caudal
-          </option>
-          <option value="7002">
-            7002 · Dato faltante
-          </option>
-        </select>
+        <select id="evento" disabled></select>
 
         <dl aria-live="polite">
           <dt>Pozo</dt>
@@ -79,6 +94,15 @@
 
           <dt>Evidencia de ejemplo</dt>
           <dd id="evidencia"></dd>
+          <dt>Código de obra</dt><dd id="codigo-obra"></dd>
+          <dt>Fecha del evento</dt><dd id="fecha-evento"></dd>
+          <dt>Tipo de anomalía</dt><dd id="tipo-anomalia"></dd>
+          <dt>Prioridad</dt><dd id="prioridad-evento"></dd>
+          <dt>Valor medido</dt><dd id="valor-medido"></dd>
+          <dt>Límite o criterio</dt><dd id="limite"></dd>
+          <dt>Lectura DGA</dt><dd id="valor-dga"></dd>
+          <dt>Lectura LI-COR</dt><dd id="valor-licor"></dd>
+          <dt>Respaldo</dt><dd id="estado-respaldo"></dd>
         </dl>
 
       </section>
@@ -145,6 +169,13 @@
 
     </div>
 
+    <section class="panel lista" aria-labelledby="trazabilidad-titulo">
+      <h2 id="trazabilidad-titulo">Trazabilidad del evento seleccionado</h2>
+      <p class="ayuda">Relación entre el evento, la evidencia mostrada arriba y las gestiones visibles según tu rol. Se aplica el filtro de estado del listado de gestiones y se muestran hasta 100 registros.</p>
+      <p id="trazabilidad-estado" role="status" aria-live="polite">Cargando gestiones…</p>
+      <ul id="trazabilidad-lista" class="historial-evento"></ul>
+    </section>
+
     <section aria-labelledby="lista-titulo" class="panel lista">
 
       <div class="barra">
@@ -180,6 +211,7 @@
               <th scope="col">Comentario</th>
               <th scope="col">Estado</th>
               <th scope="col" id="columna-acciones" hidden>Acciones</th>
+              <th scope="col">Evidencia del evento</th>
             </tr>
           </thead>
           <tbody id="filas"></tbody>

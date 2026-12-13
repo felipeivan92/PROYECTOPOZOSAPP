@@ -68,3 +68,17 @@ td button { padding: .35rem .65rem; margin: 0 .35rem .25rem 0; font-size: .88rem
 #anulacion h3 { margin: 0 0 .4rem; font-size: 1.05rem; }
 button.secundario { background: #fff; color: #1D4ED8; border: 1px solid #1D4ED8; margin-left: .5rem; }
 button.secundario:disabled { background: #e0e8eb; color: #435b64; border-color: #e0e8eb; }
+
+/* Avance 9: orden de prioridades, detalle y trazabilidad. */
+.eventos-panel { margin-bottom: 1rem; }
+#eventos-estado { margin: .8rem 0 0; color: #365563; }
+.prioridad { display: inline-block; padding: .15rem .6rem; border-radius: 999px; font-weight: 700; }
+.prioridad[data-prioridad="Alta"] { color: #7f1d1d; background: #fee2e2; }
+.prioridad[data-prioridad="Media"] { color: #78350f; background: #fef3c7; }
+.prioridad[data-prioridad="Baja"] { color: #14532d; background: #dcfce7; }
+#tabla-eventos th, #tabla-eventos td { white-space: nowrap; }
+#tabla-eventos td:nth-child(3) { white-space: normal; min-width: 10rem; }
+#tabla-eventos button.secundario { margin: 0; background: #fff; }
+.historial-evento { padding-left: 1.3rem; overflow-wrap: anywhere; }
+.historial-evento li { margin-bottom: .4rem; }
+@media (max-width: 42rem) { .eventos-panel .filtros { width: 100%; } }
