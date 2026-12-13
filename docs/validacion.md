@@ -428,7 +428,6 @@ La severidad se clasificará como:
 
 | ID | Qué falla | Participantes afectados | Severidad | Evidencia y minuto |
 | --- | --- | --- | --- | --- |
-
 | H01 | Los comentarios extensos desplazan los controles de gestión fuera del área visible | Observado en QA; cantidad de usuarios afectados pendiente | Entorpece | [Issue #39](https://github.com/felipeivan92/PROYECTOPOZOSAPP/issues/39) |
 
 H01 corresponde a una observación técnica
@@ -476,19 +475,45 @@ El esfuerzo será estimado por el equipo completo.
 
 ### 9.1. Tablero de mejoras
 
-**Enlace a GitHub Projects:** Pendiente.
+**Enlace a GitHub Projects:**
+[Aqua Trace - Avance 9 - Mejoras MoSCoW](https://github.com/users/felipeivan92/projects/1/views/1).
 
-El tablero tendrá cuatro columnas correspondientes
-a MUST, SHOULD, COULD y WON'T.
+El tablero fue creado el 13 de diciembre de 2026
+y contiene las siguientes categorías:
 
-Cada tarjeta deberá estar vinculada
-al hallazgo que la originó.
+| Categoría | Tarjetas |
+| --- | ---: |
+| MUST | 2 |
+| SHOULD | 6 |
+| COULD | 1 |
+| WON'T | 2 |
+| Total | 11 |
+
+Se incorporó el Issue #39 como hallazgo
+comprobado durante las pruebas de QA.
+
+Las diez propuestas restantes se registraron
+como tarjetas de borrador.
+
+La clasificación es preliminar y deberá
+ser ratificada por el equipo, considerando
+los resultados de las sesiones con usuarios
+y la estimación del esfuerzo necesario.
+
+El tablero mantiene separadas las prioridades
+MoSCoW y los estados de implementación.
+
+Al momento de su creación, todas las tarjetas
+se encontraban en estado Todo.
+
+El tablero es privado y su acceso requiere
+los permisos correspondientes.
+
 
 ### 9.2. Decisiones de priorización
 
 | Mejora | Hallazgo | Impacto | Esfuerzo | MoSCoW | Justificación |
 | --- | --- | --- | --- | --- | --- |
-
 | M01 - Visibilidad de controles | H01 / Issue #39 | Entorpece | Pendiente | MUST candidato | Hallazgo observado durante QA; requiere decisión del equipo |
 | M02 - Revocación de sesiones anteriores | Incidencia de seguridad | Alto | Pendiente | MUST de seguridad | Verificar la eficacia de las medidas correctivas |
 | M03 - Tratamiento del historial Git | Incidencia de seguridad | Pendiente de evaluación | Pendiente | SHOULD | Contraseñas rotadas; evaluar riesgo residual y eliminación segura |
