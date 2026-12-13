@@ -82,3 +82,30 @@ button.secundario:disabled { background: #e0e8eb; color: #435b64; border-color: 
 .historial-evento { padding-left: 1.3rem; overflow-wrap: anywhere; }
 .historial-evento li { margin-bottom: .4rem; }
 @media (max-width: 42rem) { .eventos-panel .filtros { width: 100%; } }
+
+/* H01: los comentarios extensos se ajustan sin desplazar los controles de gestión. */
+#tabla th, #tabla td { padding-inline: .45rem; overflow-wrap: break-word; }
+#tabla td.col-comentario { min-width: 12rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+#tabla td.col-estado small { display: inline-block; max-width: 10rem; overflow-wrap: anywhere; }
+#tabla td button { white-space: nowrap; margin-right: 0; }
+#tabla td.col-acciones button { display: block; width: 100%; }
+
+/* Pantallas angostas: cada gestión se muestra como una tarjeta. */
+@media (max-width: 58rem) {
+  #tabla:not([hidden]), #tabla tbody, #tabla tr { display: block; }
+  #tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #tabla tr { border: 1px solid #d2e0e5; border-radius: 8px; margin-bottom: .75rem; padding: .35rem .25rem; }
+  #tabla td { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: .5rem; border: 0; padding-block: .25rem; }
+  #tabla td::before { content: attr(data-label); font-weight: 700; white-space: normal; }
+  #tabla td[hidden] { display: none; }
+  #tabla td > * { grid-column: 2; justify-self: start; }
+  #tabla td br { display: none; }
+  #tabla td.col-comentario { display: block; min-width: 0; }
+  #tabla td.col-comentario::before { display: block; white-space: normal; }
+  #tabla td.col-estado small { max-width: 100%; }
+  #tabla td.col-acciones { grid-template-columns: 1fr 1fr; }
+  #tabla td.col-acciones::before { grid-column: 1 / -1; }
+  #tabla td.col-acciones > * { grid-column: auto; justify-self: stretch; }
+  #tabla td button { min-height: 2.75rem; margin: 0; }
+  #tabla td.col-acciones:empty { display: none; }
+}
