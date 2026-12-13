@@ -5,7 +5,7 @@
 **Equipo:** 7  
 **Avance:** 9  
 **Fecha de preparación:** 12 de diciembre de 2026  
-**Estado:** Preparación técnica completada. Primera ronda de QA aceptada con reservas. Validación con usuarios y stakeholder pendiente de resultados.
+**Estado:** Preparación técnica completada. Primera ronda de QA aceptada con reservas. Simulación complementaria de stakeholder mediante IA completada. Validación con usuarios pendiente de resultados.
 
 
 ## 1. Objetivo
@@ -268,7 +268,7 @@ generalizados a una población mayor.
 | Duración | Pendiente |
 | Facilitador | Pendiente |
 | Registrador | Pendiente |
-| Estado | Pendiente |
+| Estado | Entrevista real no realizada por restricciones de tiempo. Véase simulación complementaria SIM-S01. |
 
 ### 7.2. Desarrollo de la reunión
 
@@ -318,6 +318,77 @@ Cada solicitud se clasificará como:
 Las solicitudes que no sean aceptadas deberán
 conservar su justificación, considerando
 la evidencia, el costo y el alcance afectado.
+ 
+### 7.5. Simulación de entrevista mediante IA
+
+Debido a las restricciones de tiempo asociadas
+al desarrollo y entrega del Avance 9, no fue
+posible concretar la entrevista con un
+stakeholder externo.
+
+Como actividad complementaria, el responsable
+de integración decidió utilizar ChatGPT
+para simular las respuestas de un profesional
+del ámbito de supervisión operacional y
+monitoreo de recursos hídricos.
+
+Se utilizaron los antecedentes del proyecto,
+las historias de usuario, las funcionalidades
+del MVP y los resultados de las pruebas
+técnicas disponibles.
+
+| Indicador | Resultado |
+| --- | --- |
+| Identificador | SIM-S01 |
+| Participante humano externo | No |
+| Herramienta | ChatGPT |
+| Preguntas respondidas | 8 de 8 |
+| Hipótesis de mejora | 7 |
+| Contraste simulado P09-21 | Adecuado con modificaciones |
+| Validación organizacional efectiva | Pendiente |
+
+### 7.6. Resultados preliminares de la simulación
+
+| ID | Hipótesis de mejora | Dimensión |
+| --- | --- | --- |
+| SIM-H01 | Visibilidad de controles con comentarios extensos | Usabilidad |
+| SIM-H02 | Filtros adicionales de gestiones | Eficiencia |
+| SIM-H03 | Formalización de observaciones de terreno | Inclusión |
+| SIM-H04 | Verificación de procedencia de antecedentes | Confianza |
+| SIM-H05 | Procedimientos ante problemas de conectividad | Continuidad |
+| SIM-H06 | Responsabilidades de administración y mantenimiento | Adopción |
+| SIM-H07 | Protección de credenciales y accesos | Seguridad |
+
+Las hipótesis serán consideradas como
+antecedentes complementarios para la
+priorización de mejoras.
+
+SIM-H01 coincide con el hallazgo H01
+documentado durante las pruebas de Edgar,
+sin constituir una validación independiente.
+
+### 7.7. Limitaciones metodológicas
+
+La simulación no constituye una entrevista
+real ni acredita la aceptación del MVP por
+parte de una organización.
+
+Las respuestas pueden presentar sesgos,
+omisiones o interpretaciones propias de
+la inteligencia artificial.
+
+No se contabiliza SIM-S01 como participante
+externo ni como evidencia empírica.
+
+Se reconoce que la entrevista real constituye
+una actividad no ejecutada del Avance 9.
+
+El análisis y la priorización de las mejoras
+permanecen bajo responsabilidad del equipo.
+
+Documento de respaldo:
+[Simulación de entrevista con stakeholder mediante IA](evidencias/AVANCE%209/STAKEHOLDER/simulacion-stakeholder-ia.md).
+
 
 ### 7.5. Condiciones de adopción
 
@@ -501,7 +572,11 @@ participantes ni una mejora priorizada.
 | Indicador | Resultado |
 | --- | --- |
 | Sesiones con usuarios | 0 de 5 confirmadas |
-| Reuniones con stakeholder | 0 de 1 confirmadas |
+| Reuniones reales con stakeholder | 0 de 1; no realizada por restricciones de tiempo |
+| Simulación de entrevista mediante IA | 1 completada (SIM-S01) |
+| Preguntas respondidas mediante IA | 8 de 8 |
+| Hipótesis de mejora generadas mediante IA | 7 |
+| Validación organizacional efectiva | Pendiente |
 | Hallazgos | Pendiente de análisis |
 | Insights | Pendiente de análisis |
 | Mejoras MUST | Pendiente de priorización |
