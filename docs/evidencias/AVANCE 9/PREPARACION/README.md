@@ -5,7 +5,8 @@
 **Equipo:** 7  
 **Responsable:** Felipe Hernández  
 **Fecha:** 12 de diciembre de 2026  
-**Estado:** Preparación técnica completada.
+**Estado:** Preparación técnica y validación preliminar del MVP completadas. Pruebas independientes y validación con usuarios pendientes.
+
 
 ## 1. Objetivo
 
@@ -43,6 +44,16 @@ asociada al entorno gratuito utilizado.
 | A9-08 | Creación de cuenta Smoke | Cuenta exclusiva para la prueba de humo. | [Captura](A9_08_creacion_cuenta_smoke.png) |
 | A9-09 | Asignación de perfil Smoke | Perfil Analista activo y sin gestiones previas. | [Captura](A9_09_asignacion_perfil_smoke.png) |
 | A9-10 | Verificación final de cuentas | Diez cuentas activas y confirmadas, con 19 gestiones históricas conservadas en cantidad. | [Captura](A9_10_verificacion_final_cuentas.png) |
+
+| A9-11 | MVP Analista | Visualización de los cinco eventos priorizados. | [Captura](A9_11_MVP_Analista_Eventos_Priorizados.png) |
+| A9-12 | Respaldo insuficiente | Bloqueo visual del registro de gestiones del evento 7002. | [Captura](A9_12_MVP_Analista_Bloqueo_Respaldo_Insuficiente.png) |
+| A9-13 | Filtro prioridad Alta | Dos eventos visibles: 7001 y 7002. | [Captura](A9_13_MVP_Filtro_Prioridad_Alta.png) |
+| A9-14 | Filtro prioridad Media | Dos eventos visibles: 7003 y 7005. | [Captura](A9_14_MVP_Filtro_Prioridad_Media.png) |
+| A9-15 | Filtro prioridad Baja | Un evento visible: 7004. | [Captura](A9_15_MVP_Filtro_Prioridad_Baja.png) |
+| A9-16 | Perfil Supervisor | Consulta permitida y registro de nuevas gestiones bloqueado en la interfaz. | [Captura](A9_16_MVP_Supervisor_Restriccion_Por_Rol.png) |
+| A9-17A | Gestiones históricas | Consulta de 19 gestiones y acciones disponibles según estado. | [Captura](A9_17A_MVP_Supervisor_Gestiones_Historicas.png) |
+| A9-17B | Gestiones históricas | Continuación del listado y conservación de los estados históricos. | [Captura](A9_17B_MVP_Supervisor_Gestiones_Historicas.png) |
+| A9-18 | Trazabilidad HU-04 | Navegación hacia el evento 7001 y visualización de gestiones asociadas. | [Captura](A9_18_MVP_Supervisor_Trazabilidad_Evento.png) |
 
 ## 4. Cuentas de evaluación
 
@@ -141,7 +152,7 @@ sobrescribir perfiles existentes.
 | Cuentas reservadas para participantes | 5/5 |
 | Cuenta exclusiva para prueba de humo | 1/1 |
 | Controles posteriores a reactivación | 12/12 |
-| Capturas incorporadas al repositorio | 10 |
+| Capturas incorporadas al repositorio | 19 |
 | Conectividad con Vercel | Operativa |
 | Pruebas definitivas del MVP | Pendientes |
 
@@ -153,3 +164,43 @@ sobrescribir perfiles existentes.
 - [Pauta de stakeholder](../../../pauta-stakeholder.md).
 - [Seguridad y permisos](../../../permisos.md).
 - [Validación de producción del Avance 8](../../../validacion_produccion.md).
+  
+## 10. Validación preliminar del MVP integrado
+
+La comprobación se realizó sobre el despliegue Preview
+de Vercel correspondiente al Avance 9, posterior a la
+aplicación de la migración SQL 003 en Supabase.
+
+| Control | Resultado |
+| --- | --- |
+| Acceso con perfil Analista | Satisfactorio |
+| Visualización de cinco eventos | Satisfactorio |
+| Ordenamiento por prioridad | Satisfactorio |
+| Filtros de prioridad | 4 de 4 opciones verificadas |
+| Bloqueo visual por respaldo insuficiente | Satisfactorio |
+| Acceso con perfil Supervisor | Satisfactorio |
+| Restricción visual de registro por rol | Satisfactorio |
+| Consulta de gestiones históricas | 19 gestiones |
+| Gestiones registradas | 15 |
+| Gestiones cerradas | 1 |
+| Gestiones anuladas | 3 |
+| Navegación y trazabilidad HU-04 | Satisfactorio |
+
+### Observación de usabilidad
+
+Al cambiar el filtro de prioridad, el panel de detalle
+conserva el evento seleccionado previamente, incluso
+cuando este no pertenece a la prioridad filtrada.
+
+Se registra esta observación para su evaluación durante
+las pruebas independientes y las sesiones con usuarios.
+
+### Alcance de la comprobación
+
+No se registraron, cerraron ni anularon gestiones durante
+esta validación preliminar.
+
+Las comprobaciones visuales no sustituyen las pruebas
+independientes de la API, los permisos efectivos ni
+las sesiones de validación con usuarios.
+
