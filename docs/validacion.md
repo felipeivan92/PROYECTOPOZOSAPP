@@ -5,7 +5,8 @@
 **Equipo:** 7  
 **Avance:** 9  
 **Fecha de preparación:** 12 de diciembre de 2026  
-**Estado:** Preparación técnica completada. Pruebas independientes en ejecución. Validación con usuarios y stakeholder pendiente.
+**Estado:** Preparación técnica completada. Primera ronda de QA aceptada con reservas. Validación con usuarios y stakeholder pendiente de resultados.
+
 
 ## 1. Objetivo
 
@@ -55,8 +56,8 @@ anomalías ni la emisión de tickets externos.
 | Fecha de validación preliminar | 13 de diciembre de 2026 |
 | Plan de pruebas | docs/pruebas.md |
 | Pruebas automatizadas | 66 de 66 aprobadas |
-| Pruebas independientes | En ejecución por Edgar |
-| Definición de terminado | Pendiente de verificación definitiva |
+| Pruebas independientes | Primera ronda completada por Edgar e integrada en dev |
+| Definición de terminado | 9 de 11 controles verificados; aceptación con reservas y cierre definitivo pendiente |
 | Versión posterior a las mejoras | Pendiente |
 
 
@@ -82,6 +83,44 @@ Las evidencias y resultados se encuentran en el
 
 Estas actividades no sustituyen las pruebas
 independientes ni las sesiones con usuarios.
+
+### 3.2. Resultados de la primera ronda de QA
+
+El 13 de diciembre de 2026 se consolidaron
+los resultados de las pruebas independientes
+del MVP y las comprobaciones complementarias.
+
+| Indicador | Resultado |
+| --- | ---: |
+| Casos abordados | 25 |
+| Casos satisfactorios en primera ejecución | 22 |
+| Casos con cobertura alternativa aceptada | 2 |
+| Revisión de seguridad aceptada con alcance limitado | 1 |
+| Pruebas automatizadas aprobadas | 66/66 |
+| Fallas funcionales bloqueantes confirmadas | 0 |
+
+Se verificaron adicionalmente los estados
+de carga de eventos y gestiones mediante
+conexiones simuladas 3G y Slow 4G.
+
+El hallazgo H01 permanece registrado en
+el Issue #39, pendiente de priorización.
+
+La incidencia de exposición de credenciales
+fue documentada y se confirmó el cambio
+de las contraseñas afectadas.
+
+Queda pendiente verificar la revocación de
+sesiones anteriores y evaluar el tratamiento
+del historial Git.
+
+La primera ronda de QA se acepta con reservas,
+sin declarar el cumplimiento íntegro de todos
+los escenarios originales.
+
+Los resultados y limitaciones se encuentran
+documentados en el [plan de pruebas](pruebas.md).
+
 
 
 
