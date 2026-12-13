@@ -53,6 +53,9 @@ asociada al entorno gratuito utilizado.
 | A9-17A | Gestiones históricas | Consulta de 19 gestiones y acciones disponibles según estado. | [Captura](A9_17A_MVP_Supervisor_Gestiones_Historicas.png) |
 | A9-17B | Gestiones históricas | Continuación del listado y conservación de los estados históricos. | [Captura](A9_17B_MVP_Supervisor_Gestiones_Historicas.png) |
 | A9-18 | Trazabilidad HU-04 | Navegación hacia el evento 7001 y visualización de gestiones asociadas. | [Captura](A9_18_MVP_Supervisor_Trazabilidad_Evento.png) |
+| A9-19 | Carga de eventos | Mensaje de espera y actualización deshabilitada. | [Captura](A9_19_MVP_Estado_Carga_Eventos.png) |
+| A9-20 | Carga de gestiones | Mensaje de espera y solicitud pendiente. | [Captura](A9_20_MVP_Estado_Carga_Gestiones.png) |
+| A9-21 | Carga completada | Recuperación del panel y respuestas HTTP 200. | [Captura](A9_21_MVP_Carga_Completada.png) |
 
 ## 4. Cuentas de evaluación
 
@@ -298,3 +301,37 @@ La preparación técnica y las comprobaciones visuales
 se completaron satisfactoriamente. Queda pendiente
 la ejecución independiente del plan de pruebas y la
 validación con usuarios y stakeholder.
+
+## 14. Verificación de estados de carga
+
+El 13 de diciembre de 2026 se realizó una
+comprobación complementaria utilizando la cuenta
+QA y las herramientas de desarrollo del navegador.
+
+Se simularon conexiones 3G y Slow 4G sin
+modificar el código ni la base de datos.
+
+| Control | Resultado |
+| --- | --- |
+| Mensaje de carga de eventos | Satisfactorio |
+| Mensaje de carga de gestiones | Satisfactorio |
+| Deshabilitación temporal de botones de actualización | Satisfactorio |
+| Solicitudes en estado Pending | Verificado |
+| Respuestas HTTP 200 | Verificado |
+| Recuperación del panel | Satisfactorio |
+| Habilitación posterior de controles | Satisfactorio |
+
+### Evidencias
+
+- [A9-19 - Carga de eventos](A9_19_MVP_Estado_Carga_Eventos.png).
+- [A9-20 - Carga de gestiones](A9_20_MVP_Estado_Carga_Gestiones.png).
+- [A9-21 - Carga completada](A9_21_MVP_Carga_Completada.png).
+
+Resultado: satisfactorio dentro del escenario
+de conexión lenta ensayado.
+
+Esta comprobación no constituye una evaluación
+exhaustiva de rendimiento o interrupciones de red.
+
+La carpeta de preparación contiene un total
+de 22 evidencias gráficas.
