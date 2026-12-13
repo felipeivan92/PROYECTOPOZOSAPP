@@ -150,7 +150,7 @@ Antes de realizar las sesiones con usuarios se deberán comprobar las siguientes
 
 - [x] Historias del flujo principal operativas.
 - [ ] Criterios de aceptación satisfechos en su totalidad: cobertura alternativa de P09-02 y P09-03 aceptada por el responsable de integración, conservando las limitaciones de ejecución descritas en la sección 11.
-- [ ] Plan de pruebas ejecutado y cerrado sin reservas: 25 casos abordados, tres pendientes de cierre pleno.
+- [ ] Plan de pruebas ejecutado y cerrado sin reservas: primera ronda aceptada con limitaciones documentadas. Pendiente cierre definitivo y verificación complementaria de seguridad.
 - [x] Estados de carga gestionados: comprobación visual satisfactoria mediante conexiones simuladas 3G y Slow 4G. Se verificaron los mensajes de espera, la deshabilitación temporal de los botones de actualización y la recuperación del panel. Evidencias A9-19, A9-20 y A9-21.
 - [x] Estados de error gestionados en los rechazos comprobados.
 - [x] Permisos verificados en las sesiones ensayadas.
@@ -198,12 +198,13 @@ Las fallas se clasificarán como corrección inmediata, pendiente o limitación 
 | Casos abordados con evidencia total o parcial | 25 |
 | Casos satisfactorios dentro del alcance ejecutado (incluye una simulación) | 22 |
 | Casos parciales | 2 |
-| Revisión técnica pendiente de aceptación | 1 |
+| Revisión técnica pendiente de aceptación en la primera ejecución (aceptada posteriormente) | 1 |
 | Fallas funcionales confirmadas en los casos ejecutados | 0 |
 | Casos sin abordar | 0 |
 | Pruebas automatizadas complementarias | 66/66 |
 
-No se declara 25/25 aprobados. P09-02 y P09-03 requieren aceptación de la cobertura alternativa o ejecución con fuentes aisladas; P09-25 requiere aceptación explícita del alcance. La validación organizacional de P09-21 y la decisión sobre H01 están pendientes. Regresión no realizada en esta primera ronda; repetir después de modificaciones MUST y documentar el resultado.
+No se declara 25/25 aprobados sin reservas. La cobertura alternativa de P09-02 y P09-03 fue aceptada en la sección 11 y el alcance de P09-25 en la sección 12. Se mantiene pendiente la verificación complementaria de credenciales, el contraste de P09-21 con el stakeholder y la priorización de H01. La regresión deberá ejecutarse después de las modificaciones MUST.
+
 
 Evidencias: [índice](evidencias/AVANCE%209/PRUEBAS%20MVP/README.md), [resultados detallados](evidencias/AVANCE%209/PRUEBAS%20MVP/resultados-ejecucion.md), [workflow #50](https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/49053372606).
 
@@ -306,3 +307,45 @@ de la primera ejecución del plan de pruebas.
 
 Evidencia:
 [Informe de revisión técnica](evidencias/AVANCE%209/PRUEBAS%20MVP/P09_revision_tecnica_previa.md).
+
+## 13. Consolidación de la primera ronda de QA
+
+**Fecha:** 13 de diciembre de 2026.
+**Responsable de integración:** Felipe Hernández.
+
+| Indicador | Resultado |
+| --- | ---: |
+| Casos abordados | 25 |
+| Casos satisfactorios en primera ejecución | 22 |
+| Casos con cobertura alternativa aceptada | 2 |
+| Revisión de seguridad aceptada con alcance limitado | 1 |
+| Pruebas automatizadas aprobadas | 66/66 |
+| Fallas funcionales bloqueantes confirmadas | 0 |
+| Evidencias gráficas de preparación | 22 |
+| Evidencias gráficas definitivas de QA | 23 |
+
+Se consolida la primera ronda de pruebas
+con las reservas documentadas en las
+secciones 11 y 12.
+
+No se declara el cumplimiento íntegro
+de los 25 escenarios originales.
+
+### Actividades pendientes
+
+- Confirmar la posible exposición de credenciales
+  en evidencias eliminadas de otras ramas.
+- Aplicar medidas de seguridad si corresponde.
+- Confirmar las condiciones de inicio de las
+  sesiones con participantes externos.
+- Contrastar P09-21 con el stakeholder.
+- Priorizar el hallazgo H01, registrado
+  mediante el Issue #39.
+- Analizar los resultados de usuarios.
+- Ejecutar regresión después de implementar
+  las mejoras MUST acordadas.
+
+La primera ronda de pruebas queda documentada
+y aceptada dentro de su alcance, sin constituir
+una aprobación definitiva del MVP ni una
+autorización de publicación en producción.
