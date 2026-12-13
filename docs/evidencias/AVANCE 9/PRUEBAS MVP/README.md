@@ -50,3 +50,27 @@ Como antecedente, el [workflow del PR #34](https://github.com/felipeivan92/PROYE
 ## 5. Registro de evidencias
 
 Se completará al ejecutar cada caso, indicando código, resultado obtenido, archivo de respaldo, versión e Issue asociado cuando corresponda.
+
+## 6. Revisión técnica previa
+
+Se incorpora la revisión técnica del MVP integrado en dev,
+commit d754c2e, correspondiente al Avance 9.
+
+| Control | Resultado |
+| --- | --- |
+| Pruebas automatizadas | 66/66 aprobadas |
+| Pruebas automatizadas fallidas | 0 |
+| Archivos revisados por seguridad | 30 |
+| Commits recientes inspeccionados | 8 |
+| Secretos reales detectados en el alcance revisado | 0 |
+| P09-25 | Revisión técnica realizada, pendiente de aceptación |
+| Pruebas funcionales restantes | 24 pendientes |
+
+### Evidencias
+
+- [Revisión técnica previa](P09_revision_tecnica_previa.md).
+- [GitHub Actions N.º 50](https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/49053372606).
+- [PR de integración N.º 36](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/36).
+
+La revisión tiene un alcance limitado y no sustituye
+las pruebas funcionales del entorno desplegado.
