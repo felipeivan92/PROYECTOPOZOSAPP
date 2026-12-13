@@ -148,7 +148,7 @@ La revisión de credenciales deberá indicar expresamente sus limitaciones y no 
 Antes de realizar las sesiones con usuarios se deberán comprobar las siguientes condiciones. Estado de la primera ejecución (no equivale a aprobación definitiva del equipo):
 
 - [x] Historias del flujo principal operativas.
-- [ ] Criterios de aceptación satisfechos en su totalidad: P09-02/P09-03 parciales.
+- [ ] Criterios de aceptación satisfechos en su totalidad: cobertura alternativa de P09-02 y P09-03 aceptada por el responsable de integración, conservando las limitaciones de ejecución descritas en la sección 11.
 - [ ] Plan de pruebas ejecutado y cerrado sin reservas: 25 casos abordados, tres pendientes de cierre pleno.
 - [x] Estados de carga gestionados: comprobación visual satisfactoria mediante conexiones simuladas 3G y Slow 4G. Se verificaron los mensajes de espera, la deshabilitación temporal de los botones de actualización y la recuperación del panel. Evidencias A9-19, A9-20 y A9-21.
 - [x] Estados de error gestionados en los rechazos comprobados.
@@ -221,3 +221,39 @@ Evidencias: [índice](evidencias/AVANCE%209/PRUEBAS%20MVP/README.md), [resultado
 Las pruebas técnicas del Avance 8 se conservan como antecedentes del desarrollo.
 
 El presente plan deberá ejecutarse antes de las sesiones con usuarios del Avance 9. No se modificarán las funcionalidades entre una sesión de usuario y otra. Las grabaciones, consentimientos e información identificable de los participantes no serán incorporados al repositorio.
+
+## 11. Aceptación de cobertura alternativa
+
+**Fecha:** 13 de diciembre de 2026.
+**Responsable de integración:** Felipe Hernández.
+
+Se acepta la cobertura alternativa de los casos
+P09-02 y P09-03 para continuar con la preparación
+de la validación del MVP.
+
+| Caso | Evidencia visual | Evidencia automatizada | Decisión |
+| --- | --- | --- | --- |
+| P09-02 | P09-02_01.png | Conjunto sin eventos de prioridad Alta | Cobertura alternativa aceptada |
+| P09-03 | P09-03_01.png y P09-03_02.png | Conjunto con un único evento | Cobertura alternativa aceptada |
+
+Las pruebas automatizadas se encuentran en
+src/eventos-ui.test.mjs, líneas 12 y 13.
+
+La decisión considera la cobertura combinada
+de las pruebas visuales y automatizadas.
+
+No se modificará la fuente de datos compartida
+ni se eliminarán eventos o gestiones para
+reproducir estos escenarios.
+
+Se mantienen las siguientes limitaciones:
+
+- Los escenarios originales no fueron reproducidos
+  íntegramente en el entorno desplegado.
+- Los resultados de la primera ejecución
+  permanecen clasificados como parciales.
+- La aceptación permite avanzar con reservas
+  y no equivale a declarar 25 de 25 casos aprobados.
+
+La decisión deberá comunicarse al equipo
+y conservarse como antecedente de la evaluación.
