@@ -349,3 +349,4 @@ La primera ronda de pruebas queda documentada
 y aceptada dentro de su alcance, sin constituir
 una aprobación definitiva del MVP ni una
 autorización de publicación en producción.
+https://github.com/felipeivan92/PROYECTOPOZOSAPP/edit/dev/docs/pruebas.md?utm_source=chatgpt.com
