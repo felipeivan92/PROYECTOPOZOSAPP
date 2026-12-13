@@ -8,8 +8,8 @@
 -- Version de referencia: cb4e7e0
 -- =================================================
 --
--- Respaldo de las consultas 22 a 26 ejecutadas
--- en Supabase SQL Editor.
+-- Registro de consultas y comprobaciones 22 a 31
+-- realizadas durante la preparacion del Avance 9.
 --
 -- Resultados obtenidos:
 -- Cinco cuentas de participantes configuradas.
@@ -420,4 +420,182 @@ ORDER BY control;
 --
 -- Evidencias:
 -- docs/evidencias/AVANCE 9/PREPARACION/README.md
+-- =================================================
+
+-- =================================================
+-- CONSULTA 27
+-- Asignacion de perfil Smoke
+-- =================================================
+
+-- Registro historico de una operacion ya ejecutada.
+-- Cuenta: aqua.smoke.avance9@example.com
+-- Perfil asignado: Analista activo.
+-- Cuenta reservada para la prueba P09-16.
+-- No repetir la operacion de escritura.
+
+
+-- =================================================
+-- CONSULTA 28
+-- Verificacion consolidada de cuentas
+-- =================================================
+
+SELECT
+    COUNT(*) AS usuarios_totales,
+    COUNT(*) FILTER (
+        WHERE u.email_confirmed_at IS NOT NULL
+    ) AS correos_confirmados,
+    COUNT(*) FILTER (
+        WHERE p.activo = TRUE
+    ) AS perfiles_activos
+FROM auth.users u
+LEFT JOIN public.perfil p
+    ON p.id_usuario = u.id;
+
+-- Resultado historico:
+-- 10 usuarios.
+-- 10 correos confirmados.
+-- 10 perfiles activos.
+
+
+-- =================================================
+-- CONSULTA 29
+-- Registro historico previo a la migracion 003
+-- =================================================
+
+-- Eventos: 2.
+-- Gestiones: 19.
+-- Perfiles: 10.
+-- Usuarios: 10.
+-- Eventos adicionales: 0.
+-- Columnas nuevas: 0.
+-- Tablas con RLS: 3.
+-- Politicas RLS: 5.
+
+
+-- =================================================
+-- CONSULTA 30
+-- Verificacion del motor PostgreSQL
+-- =================================================
+
+SELECT
+    current_setting('server_version') AS version,
+    current_database() AS base_datos;
+
+-- Resultado historico:
+-- PostgreSQL 17.12.
+-- Base de datos postgres.
+
+
+-- =================================================
+-- CONSULTA 31
+-- Control consolidado de la migracion SQL 003
+-- =================================================
+
+SELECT
+    (SELECT COUNT(*) FROM public.evento)
+        AS eventos_totales,
+
+    (SELECT COUNT(*) FROM public.evento
+     WHERE id_evento BETWEEN 7003 AND 7005)
+        AS eventos_nuevos,
+
+    (SELECT COUNT(*) FROM public.gestion)
+        AS gestiones_totales,
+
+    (SELECT COUNT(*) FROM public.perfil)
+        AS perfiles_totales,
+
+    (SELECT COUNT(*) FROM auth.users)
+        AS usuarios_totales,
+
+    (SELECT COUNT(*)
+     FROM information_schema.columns
+     WHERE table_schema = 'public'
+       AND table_name = 'evento'
+       AND column_name IN (
+           'codigo_obra',
+           'fecha_evento',
+           'valor_medido',
+           'limite',
+           'valor_dga',
+           'valor_licor',
+           'unidad_medida',
+           'prioridad'
+       ))
+        AS columnas_nuevas,
+
+    (SELECT COUNT(*)
+     FROM pg_tables
+     WHERE schemaname = 'public'
+       AND tablename IN (
+           'perfil', 'evento', 'gestion'
+       )
+       AND rowsecurity = TRUE)
+        AS tablas_rls,
+
+    (SELECT COUNT(*)
+     FROM pg_policies
+     WHERE schemaname = 'public'
+       AND tablename IN (
+           'perfil', 'evento', 'gestion'
+       ))
+        AS politicas_rls;
+
+-- Resultado posterior a la migracion:
+-- Eventos totales: 5.
+-- Eventos nuevos: 3.
+-- Gestiones: 19.
+-- Perfiles: 10.
+-- Usuarios: 10.
+-- Columnas nuevas: 8.
+-- Tablas con RLS: 3.
+-- Politicas RLS: 5.
+
+
+-- =================================================
+-- Verificacion de restricciones incorporadas
+-- =================================================
+
+SELECT
+    conname AS restriccion,
+    convalidated AS validada
+FROM pg_constraint
+WHERE conrelid = 'public.evento'::regclass
+  AND conname IN (
+      'evento_prioridad_valida',
+      'evento_respaldo_completo_mvp'
+  )
+ORDER BY conname;
+
+-- Resultado: dos restricciones validadas.
+
+
+-- =================================================
+-- Registro de ejecucion de la migracion 003
+-- =================================================
+
+-- Archivo original: db/003_eventos_mvp.sql
+-- Commit de referencia: e5c119f
+-- Migracion: 003_eventos_mvp
+-- Identificador: 20261213024024
+-- Estado: aplicada correctamente.
+--
+-- Respaldo previo generado mediante pg_dump.
+-- Catalogo verificado mediante pg_restore --list.
+-- Restauracion completa no ejecutada.
+--
+-- Se verifico mediante huellas digitales:
+-- Integridad de las 19 gestiones.
+-- Integridad de los 10 perfiles.
+-- Conservacion de identificadores de usuarios.
+-- Conservacion de campos originales de eventos.
+-- Conservacion de politicas RLS y privilegios.
+--
+-- Los conteos corresponden al momento de la
+-- migracion y pueden variar durante las pruebas.
+--
+-- Las consultas activas de este bloque son
+-- exclusivamente de lectura.
+--
+-- No ejecutar nuevamente la migracion 003.
 -- =================================================
