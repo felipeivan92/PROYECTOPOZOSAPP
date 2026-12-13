@@ -150,7 +150,7 @@ Antes de realizar las sesiones con usuarios se deberán comprobar las siguientes
 - [x] Historias del flujo principal operativas.
 - [ ] Criterios de aceptación satisfechos en su totalidad: P09-02/P09-03 parciales.
 - [ ] Plan de pruebas ejecutado y cerrado sin reservas: 25 casos abordados, tres pendientes de cierre pleno.
-- [ ] Estados de carga gestionados: se comprobó en el código la existencia del estado de carga, bloqueo temporal de actualización y tratamiento de errores. Pendiente comprobación visual controlada.
+- [x] Estados de carga gestionados: comprobación visual satisfactoria mediante conexiones simuladas 3G y Slow 4G. Se verificaron los mensajes de espera, la deshabilitación temporal de los botones de actualización y la recuperación del panel. Evidencias A9-19, A9-20 y A9-21.
 - [x] Estados de error gestionados en los rechazos comprobados.
 - [x] Permisos verificados en las sesiones ensayadas.
 - [x] Despliegue de evaluación operativo.
