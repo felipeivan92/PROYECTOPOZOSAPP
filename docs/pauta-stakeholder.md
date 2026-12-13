@@ -6,7 +6,7 @@
 **Avance:** 9  
 **Responsable propuesto:** Felipe Hernández  
 **Duración planificada:** 25 minutos  
-**Estado:** Pendiente de ejecución.
+**Estado:** Preparación técnica completada. Reunión pendiente de ejecución, posterior a la validación con usuarios.
 
 ## 1. Objetivo
 
@@ -37,16 +37,20 @@ Se identificará mediante el código S01.
 
 ## 3. Preparación previa
 
-- [ ] MVP desplegado y operativo.
+- [x] MVP desplegado y operativo.
 - [ ] Plan de pruebas ejecutado.
 - [ ] Definición de terminado verificada.
-- [ ] Versión de evaluación identificada.
+- [x] Versión preliminar de evaluación identificada.
+- [ ] Versión definitiva confirmada después de QA.
 - [ ] Cuentas de demostración autorizadas.
-- [ ] Datos ficticios preparados.
-- [ ] Historias de usuario disponibles.
-- [ ] Criterios de aceptación disponibles.
+- [x] Datos ficticios preparados.
+- [x] Historias de usuario disponibles.
+- [x] Criterios de aceptación disponibles.
+- [ ] Validación con cinco usuarios completada.
 - [ ] Facilitador y registrador definidos.
+- [ ] Stakeholder S01 confirmado.
 - [ ] Consentimiento informado cuando corresponda.
+- [ ] Acceso al despliegue verificado antes de la reunión.
 
 No se utilizarán datos operacionales reales
 ni se expondrán credenciales durante la reunión.
@@ -126,6 +130,35 @@ creados específicamente para la evaluación.
 
 No se modificarán registros históricos
 ni se alterará la versión durante la reunión.
+
+### 6.4. Escenarios de demostración preparados
+
+| Evento | Prioridad | Respaldo | Propósito |
+| --- | --- | --- | --- |
+| 7001 | Alta | Suficiente | Revisión de anomalía y registro de decisión. |
+| 7002 | Alta | Insuficiente | Demostrar el bloqueo preventivo. |
+| 7003 | Media | Suficiente | Mostrar un valor igual al límite. |
+| 7004 | Baja | Suficiente | Demostrar disponibilidad de eventos de menor prioridad. |
+| 7005 | Media | Insuficiente | Mostrar ausencia de un antecedente indispensable. |
+
+Para la demostración del flujo completo se utilizará
+el evento 7001 y una gestión ficticia creada
+específicamente para la reunión.
+
+El Supervisor consultará y cerrará únicamente
+esa nueva gestión, conservando su folio y
+trazabilidad.
+
+No se modificarán las gestiones históricas ni
+los registros generados por Edgar o los
+participantes externos.
+
+La versión definitiva de demostración deberá
+confirmarse después de las pruebas independientes
+y antes de realizar la reunión.
+
+La preparación técnica se encuentra documentada
+en el [registro de evidencias](evidencias/AVANCE%209/PREPARACION/README.md).
 
 ## 7. Preguntas de validación · 9 min
 
