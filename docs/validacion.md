@@ -390,9 +390,9 @@ Documento de respaldo:
 [Simulación de entrevista con stakeholder mediante IA](evidencias/AVANCE%209/STAKEHOLDER/simulacion-stakeholder-ia.md).
 
 
-### 7.5. Condiciones de adopción
+### 7.8. Condiciones de adopción
 
-Pendiente de completar después de la reunión.
+Las condiciones de adopción generadas mediante SIM-S01 son hipotéticas. Su validación con una organización real permanece pendiente.
 
 ## 8. Hallazgos e insights
 
@@ -428,7 +428,16 @@ La severidad se clasificará como:
 
 | ID | Qué falla | Participantes afectados | Severidad | Evidencia y minuto |
 | --- | --- | --- | --- | --- |
-| Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
+
+| H01 | Los comentarios extensos desplazan los controles de gestión fuera del área visible | Observado en QA; cantidad de usuarios afectados pendiente | Entorpece | [Issue #39](https://github.com/felipeivan92/PROYECTOPOZOSAPP/issues/39) |
+
+H01 corresponde a una observación técnica
+de Edgar, no a un patrón confirmado mediante
+sesiones con usuarios externos.
+
+Los hallazgos de usuarios se incorporarán
+cuando sus evidencias estén disponibles.
+
 
 ### 8.2. Insights
 
@@ -479,7 +488,33 @@ al hallazgo que la originó.
 
 | Mejora | Hallazgo | Impacto | Esfuerzo | MoSCoW | Justificación |
 | --- | --- | --- | --- | --- | --- |
-| Pendiente | Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
+
+| M01 - Visibilidad de controles | H01 / Issue #39 | Entorpece | Pendiente | MUST candidato | Hallazgo observado durante QA; requiere decisión del equipo |
+| M02 - Revocación de sesiones anteriores | Incidencia de seguridad | Alto | Pendiente | MUST de seguridad | Verificar la eficacia de las medidas correctivas |
+| M03 - Tratamiento del historial Git | Incidencia de seguridad | Pendiente de evaluación | Pendiente | SHOULD | Contraseñas rotadas; evaluar riesgo residual y eliminación segura |
+| M04 - Filtros adicionales | SIM-H02 | Hipotético | Pendiente | SHOULD | Mejorar consulta y seguimiento |
+| M05 - Formalización de avisos de terreno | P09-21 / SIM-H03 | Hipotético | Pendiente | SHOULD | Favorecer la inclusión y trazabilidad |
+| M06 - Procedencia de antecedentes | SIM-H04 | Hipotético | Pendiente | SHOULD | Fortalecer la confianza en los registros |
+| M07 - Continuidad ante problemas de conexión | SIM-H05 | Hipotético | Pendiente | SHOULD | Definir procedimientos alternativos |
+| M08 - Responsables de mantenimiento | SIM-H06 | Hipotético | Pendiente | SHOULD | Establecer responsabilidades organizacionales |
+| M09 - Antigüedad de gestiones | SIM-S01 | Hipotético | Pendiente | COULD | Facilitar el seguimiento de pendientes |
+| M10 - Integración automática DGA y LI-COR | Ampliación de alcance | No evaluado | Pendiente | WON'T | Fuera del alcance del MVP actual |
+| M11 - Generación automática de tickets externos | Ampliación de alcance | No evaluado | Pendiente | WON'T | Fuera del alcance del MVP actual |
+
+La presente clasificación es preliminar.
+
+Las propuestas derivadas de SIM-S01 no
+constituyen hallazgos empíricos de usuarios
+ni de un stakeholder real.
+
+La clasificación definitiva y la estimación
+del esfuerzo deberán acordarse con el equipo
+después de incorporar los resultados de
+las sesiones con usuarios.
+
+Los controles de seguridad se gestionarán
+independientemente de la priorización de
+mejoras funcionales.
 
 ## 10. Implementación y verificación
 
