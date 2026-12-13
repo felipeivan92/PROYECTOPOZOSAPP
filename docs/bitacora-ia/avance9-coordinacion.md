@@ -400,6 +400,109 @@ Las pruebas independientes se mantienen bajo
 responsabilidad de Edgar y la validación con
 usuarios bajo responsabilidad de Pablo.
 
+
+### Uso 18 · Consolidación de pruebas independientes
+
+- **Objetivo:** revisar los resultados de QA
+  entregados por Edgar.
+- **Instrucción:** verificar las evidencias,
+  resultados, limitaciones y commits.
+- **Propuesta de IA:** aceptar la cobertura
+  alternativa de P09-02 y P09-03 y el alcance
+  limitado de P09-25, conservando las reservas.
+- **Decisión humana:** Felipe autorizó
+  expresamente ambas decisiones.
+- **Verificación y resultado:** se consolidaron
+  los 25 casos abordados y se registró el
+  hallazgo H01 mediante el Issue #39.
+
+No se declaró el cumplimiento íntegro
+de los 25 escenarios originales.
+
+### Uso 19 · Comprobaciones complementarias del MVP
+
+- **Objetivo:** verificar los estados transitorios
+  de carga y recuperación del panel.
+- **Instrucción:** revisar el código y las capturas
+  obtenidas durante las pruebas.
+- **Propuesta de IA:** simular conexiones lentas
+  mediante las herramientas del navegador.
+- **Decisión humana:** ejecutar las comprobaciones
+  utilizando la cuenta QA, sin modificar los
+  datos compartidos.
+- **Verificación y resultado:** se obtuvieron
+  tres evidencias gráficas adicionales,
+  alcanzando un total de 22.
+
+También se verificó mediante una consulta
+de solo lectura en Supabase la existencia
+y estado de las cinco cuentas de participantes.
+
+### Uso 20 · Revisión complementaria de seguridad
+
+- **Objetivo:** identificar y documentar una
+  posible exposición de credenciales.
+- **Instrucción:** revisar el historial de GitHub
+  y las evidencias eliminadas de la rama
+  de validación con usuarios.
+- **Propuesta de IA:** confirmar la exposición,
+  rotar las credenciales afectadas y documentar
+  los riesgos residuales.
+- **Decisión humana:** Felipe confirmó que la
+  imagen contenía contraseñas y que estas
+  habían sido modificadas.
+- **Verificación y resultado:** se comprobó
+  la eliminación del archivo de la rama y
+  se documentó la rotación informada.
+
+La IA no verificó independientemente el
+cambio de contraseñas ni la revocación
+de sesiones anteriores.
+
+El tratamiento del historial Git permanece
+pendiente.
+
+### Uso 21 · Simulación de entrevista con stakeholder
+
+- **Fecha:** 13 de diciembre de 2026.
+- **Herramienta:** ChatGPT.
+- **Objetivo:** identificar posibles necesidades
+  organizacionales, condiciones de adopción
+  y oportunidades de mejora.
+- **Instrucción:** asumir el perfil hipotético
+  de un supervisor operacional relacionado
+  con el monitoreo de recursos hídricos y
+  responder las preguntas de la entrevista.
+- **Antecedentes proporcionados:** contexto
+  del proyecto, historias de usuario,
+  funcionalidades del MVP, pauta de entrevista
+  y resultados de las pruebas técnicas.
+- **Propuesta de IA:** generar ocho respuestas
+  hipotéticas, contrastar P09-21 e identificar
+  siete hipótesis de mejora.
+- **Decisión humana:** Felipe determinó
+  realizar la simulación debido a las
+  restricciones de tiempo que impidieron
+  concretar la entrevista real.
+- **Verificación y resultado:** se documentó
+  el ejercicio utilizando el código SIM-S01
+  y se incorporaron sus limitaciones al
+  informe de validación.
+
+La simulación no constituye una entrevista
+efectiva ni evidencia empírica de aceptación
+organizacional.
+
+No se generaron consentimientos, grabaciones
+ni testimonios atribuidos a participantes
+reales.
+
+Las hipótesis serán consideradas antecedentes
+complementarios para el análisis del equipo.
+
+Documento de respaldo:
+[Simulación SIM-S01](../evidencias/AVANCE%209/STAKEHOLDER/simulacion-stakeholder-ia.md).
+
 ## 4. Control humano del trabajo
 
 La IA propuso documentos, consultas SQL,
@@ -438,8 +541,12 @@ posteriormente mediante la IA.
 ## 5. Resguardos y limitaciones
 
 - Se utilizan exclusivamente datos ficticios.
-- Las credenciales se mantienen fuera
-  del repositorio.
+- Las credenciales no deben publicarse en el
+  repositorio. Se confirmó una incidencia de
+  exposición en una evidencia gráfica, con
+  rotación de las contraseñas afectadas.
+  Los riesgos residuales se documentaron
+  en el plan de pruebas.
 - No se generan resultados ficticios
   de sesiones con usuarios.
 - No se generan testimonios ni hallazgos
@@ -461,29 +568,31 @@ posteriormente mediante la IA.
 
 | Indicador | Resultado |
 | --- | --- |
-| Usos de IA documentados | 17 |
+| Usos de IA documentados | 21 |
 | Cuentas de evaluación y pruebas nuevas | 7 |
 | Cuentas totales activas verificadas | 10 |
 | Controles SQL posteriores a reactivación | 12/12 |
-| Evidencias gráficas de preparación | 19 |
+| Evidencias gráficas de preparación | 22 |
 | Respaldo previo a migración | Generado y verificado |
 | Migración SQL 003 | Aplicada |
 | Eventos ficticios disponibles | 5 |
 | Gestiones conservadas durante la migración | 19/19 |
 | Pruebas automatizadas | 66/66 aprobadas |
 | Casos de prueba planificados | 25 |
-| Pruebas independientes | En ejecución |
+| Pruebas independientes | Primera ronda aceptada con reservas |
 | Sesiones con usuarios | Pendiente |
-| Reunión con stakeholder | Pendiente |
+| Reunión con stakeholder | No realizada por restricciones de tiempo |
+| Simulación mediante IA | SIM-S01 completada |
 | Priorización MoSCoW | Pendiente |
 
 
 ## 7. Actividades pendientes
 
 - [x] Completar el flujo principal y verificarlo preliminarmente.
-- [ ] Ejecutar el plan de pruebas.
-- [ ] Realizar las sesiones con usuarios.
-- [ ] Realizar la reunión con stakeholder.
+- [x] Ejecutar y consolidar la primera ronda del plan de pruebas con reservas.
+- [ ] Consolidar los resultados de las sesiones con usuarios.
+- [ ] Realizar la entrevista con un stakeholder real: no concretada por restricciones de tiempo.
+- [x] Documentar la simulación complementaria de stakeholder mediante IA.
 - [ ] Analizar los hallazgos reales.
 - [ ] Priorizar las mejoras con el equipo.
 - [ ] Implementar y verificar las mejoras MUST.
