@@ -567,15 +567,15 @@ a la profesora por correo electrónico.
 
 ## Validación con Usuarios (Avance 9)
 
-Se ejecutaron **5 sesiones individuales de validación** (20 minutos cada una vía Google Meet) con profesionales de **Unisource Ingeniería** (`P01` a `P05`), evaluando el flujo principal del MVP desplegado en [https://proyecto-pozos-app.vercel.app](https://proyecto-pozos-app.vercel.app).
+Se ejecutaron **5 sesiones individuales de validación** (20 minutos cada una vía Google Meet) con profesionales de **Unisource Ingeniería** (`P01` a `P05`), evaluando el flujo principal del MVP desplegado en [https://proyecto-pozos-app.vercel.app](https://proyecto-pozos-app.vercel.app)[cite: 4].
 
 ### Resumen de resultados
 - **Tarea 1 (Evento respaldado `7001`):** 100 % de éxito operativo sin asistencia.
 - **Tarea 2 (Evento sin respaldo `7002`):** 100 % bloqueado correctamente por regla de negocio; se identificó fricción de comprensión (`H-01`, `H-02`) al faltar un aviso explícito que explique el motivo del bloqueo y el paso siguiente.
-- **Tarea 3 (Trazabilidad y cierre):** 100 % de éxito; se detectó oportunidad de mejora (`H-03`) en la visualización del usuario activo y filtro por autor en el historial.
+- **Tarea 3 (Trazabilidad y cierre):** 100 % de éxito; se detectó oportunidad de mejora (`H-03`) en la visualización del usuario activo y filtro por autor en el historial[cite: 4].
 
 ### Entregables y enlaces
-- **Informe de validación y hallazgos:** [`docs/validacion.md`](docs/validacion.md)
+- **Informe de validación y hallazgos:** [`docs/informe_de_validacion_con_usuarios_mvp_Aquatrace.md`](docs/informe_de_validacion_con_usuarios_mvp_Aquatrace.md)[cite: 4]
 - **Tablero de priorización MoSCoW:** [Priorización MoSCoW · Aqua Trace](https://github.com/users/purrutiaa/projects/1)
 - **Bitácora de uso de IA (Uso 10):** [`docs/bitacora-ia/bitacora_ia.md`](docs/bitacora-ia/bitacora_ia.md)
-- **Respaldo institucional (consentimientos y grabaciones anonimizadas):** [Carpeta Google Drive USACH](https://drive.google.com/drive/folders/1JGGylH3NJrs3Ak8h1F9HfqWLAI82AFnl?usp=sharing) *(acceso restringido por resguardo de datos personales)*.
+- **Respaldo institucional (consentimientos y grabaciones anonimizadas):** [Carpeta Google Drive USACH](https://drive.google.com/drive/folders/1JGGylH3NJrs3Ak8h1F9HfqWLAI82AFnl?usp=sharing) *(acceso restringido por resguardo de datos personales)*[cite: 4].
