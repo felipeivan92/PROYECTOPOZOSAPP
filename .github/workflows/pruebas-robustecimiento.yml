@@ -3,12 +3,16 @@ name: Pruebas de robustecimiento
 on:
   push:
     branches:
+      - 'main'
+      - 'dev'
       - 'avance8/robustecimiento'
       - 'avance8/apoyo-seguridad'
   pull_request:
     branches:
+      - 'main'
       - 'dev'
       - 'avance8/robustecimiento'
+
 
 permissions:
   contents: read

@@ -17,8 +17,7 @@ El problema fue identificado a partir de la experiencia directa de un integrante
 
 ### Datos y detección de anomalías
 
-Para el MVP, los datos serán incorporados mediante archivos exportados desde las fuentes de monitoreo, principalmente en formatos CSV o Excel. En esta etapa no se considera necesaria una conexión directa en tiempo real con los sistemas de origen.
-
+La solución proyectada considera la incorporación de datos mediante archivos exportados desde las fuentes de monitoreo, principalmente en formatos CSV o Excel. Para la evaluación del MVP del Avance 9 se utilizarán datos ficticios, sin implementar todavía la importación de archivos ni la conexión directa con los sistemas de origen.
 Una anomalía corresponde a una condición detectada mediante reglas definidas y verificables sobre los datos. Entre ellas se consideran registros faltantes, valores duplicados, lecturas en cero, superación de umbrales, inconsistencias entre caudal y totalizador y cambios bruscos en las variables monitoreadas.
 
 El sistema busca identificar y priorizar estas condiciones para facilitar su revisión, pero la validación final y la decisión sobre su gestión permanecen en el responsable del proceso.
@@ -287,12 +286,12 @@ El proyecto cuenta con los siguientes avances:
 - Resumen operativo y campos de auditoría.
 - Pruebas automatizadas.
 - Verificaciones reales de integración.
-
-El alcance actual se concentra en el objeto GESTION y sus tablas asociadas, de acuerdo con los requisitos del Avance 8.
+  
+El Avance 8 se concentró en el objeto GESTION y sus tablas asociadas. El Avance 9 amplía este alcance hacia la validación del flujo principal definido en las cuatro historias de usuario del Avance 4.
 
 El desarrollo integrado fue verificado en Vercel Preview y Supabase.
 
-La detección automática de anomalías, carga de archivos y emisión de tickets corresponden al alcance restante del MVP y continúan en diseño.
+La detección automática de anomalías, la carga de archivos operacionales y la emisión de tickets externos corresponden a futuras ampliaciones de la solución y quedan fuera del alcance de evaluación del MVP definido para el Avance 9.
 
 
 Las pruebas independientes fueron integradas y el video
@@ -564,3 +563,228 @@ constituyen una auditoría exhaustiva de seguridad.
 La aplicación utiliza exclusivamente datos ficticios.
 Las credenciales de evaluación serán entregadas
 a la profesora por correo electrónico.
+
+## Avance 9 · Validación del MVP e iteración
+
+El Avance 9 tiene como objetivo validar el flujo
+principal de Aqua Trace mediante pruebas técnicas,
+sesiones con usuarios del perfil objetivo y una
+reunión con un stakeholder.
+
+Se mantiene la arquitectura, autenticación,
+seguridad y persistencia desarrolladas durante
+el Avance 8.
+
+### Alcance del MVP
+
+El flujo principal considera las siguientes
+historias de usuario:
+
+| Historia | Funcionalidad |
+| --- | --- |
+| HU-01 | Revisar y validar una anomalía. |
+| HU-02 | Visualizar anomalías priorizadas. |
+| HU-03 | Registrar el resultado de la revisión. |
+| HU-04 | Verificar el cierre y la trazabilidad. |
+
+El MVP utiliza eventos, antecedentes y cuentas
+ficticias para demostrar el flujo principal.
+
+Quedan fuera del alcance de esta versión:
+
+- Conexión directa con DGA y LI-COR.
+- Importación automática de archivos operacionales.
+- Detección automática de nuevas anomalías.
+- Generación de tickets en sistemas externos.
+- Procesamiento de información operacional real.
+
+Estas funcionalidades corresponden a futuras
+ampliaciones de la solución.
+
+### Preparación técnica del entorno
+
+El 12 de diciembre de 2026 se realizó la
+reactivación del proyecto existente en Supabase,
+la configuración de cuentas de evaluación y
+la comprobación de conectividad con Vercel.
+
+| Indicador | Resultado |
+| --- | --- |
+| Cuentas activas y confirmadas | 9/9 |
+| Cuentas nuevas para participantes | 5 |
+| Cuenta independiente para pruebas QA | 1 |
+| Controles posteriores a reactivación | 12/12 |
+| Gestiones históricas conservadas en cantidad | 19 |
+| Evidencias gráficas de preparación | 7 |
+| Conectividad Vercel y Supabase | Operativa |
+
+Los controles SQL permitieron comprobar
+la conservación de cantidades, estados,
+una gestión histórica de referencia y la
+configuración básica de seguridad.
+
+Estas comprobaciones no sustituyen las
+pruebas definitivas del MVP ni constituyen
+una auditoría exhaustiva de seguridad.
+
+### Plan de pruebas
+
+Se definieron cinco criterios de aceptación
+asociados a las cuatro historias de usuario
+del flujo principal.
+
+| Categoría | Casos planificados |
+| --- | ---: |
+| Criterios de aceptación | 15 |
+| Prueba de humo | 1 |
+| Riesgos éticos | 5 |
+| Pruebas de rotura | 4 |
+| Total | 25 |
+
+El plan contempla la ejecución previa a las
+sesiones con usuarios, el registro de fallas
+mediante Issues y las pruebas de regresión
+posteriores a las correcciones.
+
+### Definición de terminado
+
+La primera ejecución de QA permitió
+aceptar 9 de las 11 condiciones de la
+definición de terminado.
+
+- [x] Historias del flujo principal operativas.
+- [ ] Criterios de aceptación satisfechos íntegramente.
+- [ ] Plan de pruebas cerrado sin reservas.
+- [x] Estados de carga gestionados.
+- [x] Estados de error gestionados.
+- [x] Permisos verificados en sesiones ensayadas.
+- [x] Despliegue de evaluación operativo.
+- [x] Ausencia de fallas bloqueantes confirmadas.
+- [x] Cuentas de evaluación configuradas.
+- [x] Datos ficticios disponibles.
+- [x] Versión de evaluación técnica identificada.
+
+Las reservas de QA se mantienen
+documentadas en el plan de pruebas.
+
+La versión utilizada efectivamente
+por los participantes externos permanece
+pendiente de confirmación.
+
+### Validación con usuarios y stakeholder
+
+Se realizarán cinco sesiones con usuarios externos
+del perfil objetivo y al menos una reunión
+con un stakeholder.
+
+Las sesiones utilizarán la misma versión
+del MVP, sin introducir modificaciones
+entre participantes.
+
+Los resultados serán analizados considerando
+las conductas observadas, las declaraciones,
+la severidad de los problemas y las evidencias.
+
+Las mejoras se priorizarán mediante MoSCoW.
+
+Durante esta iteración se implementarán
+únicamente las mejoras acordadas como MUST,
+seguidas de pruebas de regresión y
+retroalimentación a los participantes.
+
+### Distribución propuesta de responsabilidades
+
+| Integrante | Responsabilidad principal |
+| --- | --- |
+| Omar Carvajal | Completar el MVP e implementar mejoras MUST. |
+| Felipe Hernández | Coordinación, seguridad, stakeholder, integración y publicación. |
+| Edgar Romero | Ejecución del plan de pruebas y verificación de mejoras. |
+| Pablo Urrutia | Coordinación de sesiones, análisis de resultados y tablero MoSCoW. |
+
+El análisis de hallazgos y la priorización
+de mejoras corresponden al equipo completo.
+
+### Documentación y evidencias
+
+| Documento | Enlace |
+| --- | --- |
+| Plan de pruebas del MVP | [Consultar](docs/pruebas.md) |
+| Informe de validación | [Consultar](docs/validacion.md) |
+| Pauta de sesiones con usuarios | [Consultar](docs/pauta-validacion.md) |
+| Pauta de reunión con stakeholder | [Consultar](docs/pauta-stakeholder.md) |
+| Evidencias de preparación | [Consultar](docs/evidencias/AVANCE%209/PREPARACION/README.md) |
+| Consultas SQL de preparación | [Consultar](db/prueba_09_preparacion_mvp.sql) |
+| Historias de usuario | [Consultar](docs/historias.md) |
+| Análisis ético | [Consultar](docs/etica.md) |
+| Seguridad y permisos | [Consultar](docs/permisos.md) |
+| Bitácora de IA del Avance 9 | [Consultar](docs/bitacora-ia/avance9-coordinacion.md) |
+| Informe de validación con usuarios | [Consultar](docs/informe_de_validacion_con_usuarios_mvp_Aquatrace.md) |
+| Registro IA de validación con usuarios | [Consultar](docs/bitacora-ia/bitacora_ia.md#uso-10---validación-con-usuarios-del-mvp-y-priorización-moscow-avance-9) |
+| Resultados de QA | [Consultar](docs/evidencias/AVANCE%209/PRUEBAS%20MVP/resultados-ejecucion.md) |
+| Regresión independiente M01 / H01 | [Consultar](docs/evidencias/AVANCE%209/PRUEBAS%20MVP/regresion-h01.md) |
+| Regresión M12 | [Consultar](docs/evidencias/AVANCE%209/PRUEBAS%20MVP/regresion-m12.md) |
+| Verificación de seguridad M02 | [Consultar](docs/pruebas.md#16-verificación-de-seguridad-m02) |
+| Evaluación del riesgo residual M03 | [Consultar](docs/pruebas.md#17-evaluación-del-riesgo-residual-m03) |
+| Simulación de stakeholder | [Consultar](docs/evidencias/AVANCE%209/STAKEHOLDER/simulacion-stakeholder-ia.md) |
+| Tablero oficial MoSCoW | [Consultar](https://github.com/users/felipeivan92/projects/1/views/1) |
+| Evidencias de priorización MoSCoW | [Consultar](docs/evidencias/AVANCE%209/MOSCOW/README.md) |
+
+### Estado del Avance 9
+
+| Entregable | Estado |
+| --- | --- |
+| Preparación técnica del entorno | Completada |
+| MVP del flujo principal | Implementado e integrado |
+| Plan de pruebas | Completado |
+| Ejecución del plan de pruebas | Aceptada con reservas |
+| Instrumentos de validación | Preparados |
+| Cuentas de evaluación | Configuradas |
+| Sesiones con usuarios | 5 de 5 reportadas |
+| Reunión con stakeholder | No realizada; simulación IA documentada |
+| Hallazgos e insights | Consolidados |
+| Priorización MoSCoW | 15 propuestas consolidadas |
+| Prioridades MUST | 3 de 3 ejecutadas |
+| Implementación M01 / H01 | PR #40 integrado |
+| Implementación M02 | Revocación selectiva verificada |
+| Implementación M12 | PR #44 integrado |
+| Regresiones REG01 y REG02 | Satisfactorias dentro de su alcance |
+| Pruebas automatizadas | 68/68 aprobadas en rama M12 |
+| Retroalimentación inicial | Reportada para 5 participantes |
+| Retroalimentación posterior | Gestionada; entrega pendiente de confirmación |
+| Bitácora de IA | 26 usos de coordinación documentados |
+| Riesgo residual M03 | Evaluado; tratamiento pendiente |
+| Conclusiones de validación | Documentadas |
+| Verificación final | Pendiente |
+| Publicación definitiva | Pendiente |
+
+
+La validación con usuarios reporta los siguientes
+resultados:
+
+- Registro de gestión en evento respaldado: 5/5.
+- Bloqueo correcto de evento sin respaldo: 5/5.
+- Consulta de trazabilidad y cierre de sesión: 5/5.
+
+Se identificaron dificultades recurrentes
+relacionadas con la comprensión de restricciones,
+la orientación al usuario y la trazabilidad
+por autor.
+
+La versión evaluada, los tiempos individuales
+y los puntajes SUS permanecen pendientes
+de confirmación.
+
+
+### Protección de los participantes
+
+Las grabaciones y consentimientos informados
+se conservarán exclusivamente en la carpeta
+institucional de Google Drive con acceso restringido.
+
+No se incorporarán datos personales,
+contraseñas, firmas ni grabaciones identificables
+al repositorio.
+
+La evidencia identificable será eliminada
+dentro del plazo de conservación comprometido
+y, como máximo, el 31 de enero de 2027.

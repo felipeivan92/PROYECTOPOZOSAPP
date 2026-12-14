@@ -335,3 +335,88 @@ Ante las observaciones previas de la profesora sobre la necesidad de evidenciar 
 ### Resultado
 
 La PoC quedó operativa y verificada en `https://proyecto-pozos-app.vercel.app`, demostrando de extremo a extremo el flujo `pantalla → backend → validación → base de datos → respuesta visible`. El caso válido (`7001`) persiste en Turso asociado a un folio único, los casos inválidos o sin respaldo (`7002`) son rechazados antes de escribir en la base, los datos son íntegramente ficticios y las decisiones humanas de diseño, seguridad y alcance quedaron trazadas en el repositorio.
+
+---
+
+## Uso 10 - Validación con usuarios del MVP y priorización MoSCoW (Avance 9)
+
+**Responsable:** Pablo Urrutia Albornoz.
+
+**Origen:** PR #42.
+
+### Objetivo
+
+Sistematizar las observaciones y respuestas
+de las cinco sesiones de validación con usuarios,
+diferenciando los comportamientos observados
+de las percepciones declaradas.
+
+### Prompts principales utilizados
+
+1. Analizar la tabulación de los cinco participantes,
+   considerando la incidencia de audio del
+   facilitador durante la sesión P02.
+
+2. Documentar el análisis en formato Markdown
+   para su incorporación al repositorio GitHub.
+
+### Respuesta obtenida
+
+La IA colaboró en la organización de los resultados,
+la redacción de las limitaciones metodológicas,
+la agrupación de hallazgos recurrentes y la
+propuesta preliminar de priorización MoSCoW.
+
+Se identificaron tres hallazgos reportados:
+
+- H-01: confusión ante el bloqueo del evento
+  sin respaldo suficiente (5/5).
+- H-02: ausencia de instrucciones explícitas
+  para continuar ante restricciones (4/5).
+- H-03: baja visibilidad de identidad y
+  autoría de las gestiones (4/5).
+
+### Decisiones y criterio crítico del autor
+
+Pablo reportó las siguientes decisiones humanas:
+
+- Realización de cinco sesiones individuales
+  mediante Google Meet.
+- Conservación de la sesión P02, pese a la
+  ausencia de audio del facilitador.
+- Agrupación de patrones presentes en tres
+  o más participantes.
+- Propuesta de priorización MUST para mejorar
+  la comunicación de las restricciones.
+- Rechazo de generar tickets sin respaldo
+  suficiente, conservando la regla de negocio.
+- Anonimización de los participantes y
+  resguardo privado de las grabaciones
+  y consentimientos informados.
+
+### Verificación reportada por el autor
+
+Pablo informa haber contrastado la tabulación
+de los participantes con los resultados del
+informe y las propuestas de mejora.
+
+### Revisión de coordinación
+
+Felipe recuperó este registro desde el PR #42
+mediante una rama limpia creada desde dev.
+
+La versión evaluada, los tiempos individuales
+y los resultados SUS permanecen pendientes
+de confirmación.
+
+La revisión documental no incluyó acceso
+directo a las grabaciones ni consentimientos.
+
+La priorización definitiva deberá ser acordada
+por el equipo.
+
+### Documento asociado
+
+[Informe de validación con usuarios](../informe_de_validacion_con_usuarios_mvp_Aquatrace.md).
+
+[Registro original de Pablo](https://github.com/felipeivan92/PROYECTOPOZOSAPP/blob/2fb93d696fb0f0c724846555d943add2d65fdd85/docs/bitacora-ia/bitacora_ia.md#L339).
