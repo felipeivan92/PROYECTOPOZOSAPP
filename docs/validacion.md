@@ -647,21 +647,42 @@ retroalimentación posterior a los usuarios.
 
 ## 11. Retroalimentación a los participantes
 
-Se informará a quienes participaron sobre
-las modificaciones realizadas a partir
-de sus observaciones.
+### Retroalimentación inicial
 
-También se explicarán las mejoras que no
-fueron incorporadas y sus motivos.
+Según el informe de Pablo, los cinco
+participantes recibieron retroalimentación
+al finalizar sus respectivas sesiones.
 
-| Participante | Fecha | Medio | Cambios comunicados | Estado |
-| --- | --- | --- | --- | --- |
-| U01 | Pendiente | Pendiente | Pendiente | Pendiente |
-| U02 | Pendiente | Pendiente | Pendiente | Pendiente |
-| U03 | Pendiente | Pendiente | Pendiente | Pendiente |
-| U04 | Pendiente | Pendiente | Pendiente | Pendiente |
-| U05 | Pendiente | Pendiente | Pendiente | Pendiente |
-| S01 | Pendiente | Pendiente | Pendiente | Pendiente |
+### Retroalimentación posterior
+
+El 14 de diciembre de 2026 se gestionó
+la comunicación de las mejoras ejecutadas
+durante el Avance 9.
+
+El mensaje contempla:
+
+- M01: ajuste visual de comentarios extensos.
+- M02: refuerzo de seguridad de las sesiones.
+- M12: aviso explícito de respaldo insuficiente.
+- Justificación de las propuestas postergadas.
+- Conservación de las reglas de negocio.
+
+| Participante | Retroalimentación inicial | Comunicación posterior |
+| --- | --- | --- |
+| P01 | Reportada | Pendiente de confirmar entrega |
+| P02 | Reportada | Pendiente de confirmar entrega |
+| P03 | Reportada | Pendiente de confirmar entrega |
+| P04 | Reportada | Pendiente de confirmar entrega |
+| P05 | Reportada | Pendiente de confirmar entrega |
+
+La comunicación fue gestionada por
+coordinación. La confirmación individual
+de entrega permanece pendiente.
+
+No corresponde registrar retroalimentación
+a un stakeholder real, debido a que la
+entrevista SIM-S01 fue una simulación con IA.
+
 
 ## 12. Resguardo de evidencias
 
