@@ -748,14 +748,63 @@ de mejoras corresponden al equipo completo.
 | Implementación M02 | Revocación selectiva verificada |
 | Implementación M12 | PR #44 integrado |
 | Regresiones REG01 y REG02 | Satisfactorias dentro de su alcance |
-| Pruebas automatizadas | 68/68 aprobadas en rama M12 |
+| Pruebas automatizadas | 68/68 aprobadas en main |
 | Retroalimentación inicial | Reportada para 5 participantes |
 | Retroalimentación posterior | Gestionada; entrega pendiente de confirmación |
 | Bitácora de IA | 26 usos de coordinación documentados |
 | Riesgo residual M03 | Evaluado; tratamiento pendiente |
 | Conclusiones de validación | Documentadas |
-| Verificación final | Pendiente |
-| Publicación definitiva | Pendiente |
+| Verificación final | Satisfactoria: 68/68 pruebas automatizadas y 6/6 comprobaciones manuales |
+| Publicación definitiva | Completada mediante PR #45 |
+
+### Cierre del Avance 9
+
+**Fecha:** 14 de diciembre de 2026.
+**Responsable:** Felipe Hernández.
+**Versión funcional publicada:** 61908a9.
+**Pull Request definitivo:** #45.
+**Rama:** main.
+
+La integración definitiva fue realizada
+a las 01:46 horas de Chile.
+
+El despliegue de producción fue verificado
+mediante Vercel, con estado READY.
+
+Las 68 pruebas automatizadas ejecutadas
+en main resultaron satisfactorias.
+
+El coordinador confirmó las siguientes
+comprobaciones manuales en producción:
+
+- Inicio de sesión.
+- Visualización de los cinco eventos.
+- Aviso de respaldo insuficiente en evento 7002.
+- Formulario habilitado en evento 7001.
+- Visualización de gestiones.
+- Cierre de sesión.
+
+Resultado: 6 de 6 comprobaciones satisfactorias.
+
+El coordinador confirmó el acceso restringido
+a las evidencias institucionales y el estado
+Done de las tres prioridades MUST.
+
+Se aceptó mantener M03 como riesgo residual
+pendiente de tratamiento.
+
+Se conservan las limitaciones metodológicas
+y de seguridad documentadas anteriormente.
+
+Este registro complementa los informes
+elaborados antes de la publicación definitiva.
+
+### Referencias de cierre
+
+- [Aplicación en producción](https://proyecto-pozos-app.vercel.app/).
+- [Pull Request definitivo](https://github.com/felipeivan92/PROYECTOPOZOSAPP/pull/45).
+- [Pruebas automatizadas finales](https://github.com/felipeivan92/PROYECTOPOZOSAPP/actions/runs/49214630311).
+
 
 
 La validación con usuarios reporta los siguientes
