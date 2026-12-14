@@ -648,20 +648,28 @@ posteriores a las correcciones.
 
 ### Definición de terminado
 
-Antes de iniciar las sesiones se deberá verificar:
+La primera ejecución de QA permitió
+aceptar 9 de las 11 condiciones de la
+definición de terminado.
 
-- [ ] Flujo principal operativo.
-- [ ] Criterios de aceptación satisfechos.
-- [ ] Plan de pruebas ejecutado.
-- [ ] Estados de carga y error gestionados.
-- [ ] Permisos efectivos verificados.
-- [ ] Ausencia de fallas bloqueantes.
-- [ ] Versión de evaluación identificada.
-- [x] Cuentas nuevas de evaluación configuradas.
-- [x] Entorno de evaluación preparado.
+- [x] Historias del flujo principal operativas.
+- [ ] Criterios de aceptación satisfechos íntegramente.
+- [ ] Plan de pruebas cerrado sin reservas.
+- [x] Estados de carga gestionados.
+- [x] Estados de error gestionados.
+- [x] Permisos verificados en sesiones ensayadas.
+- [x] Despliegue de evaluación operativo.
+- [x] Ausencia de fallas bloqueantes confirmadas.
+- [x] Cuentas de evaluación configuradas.
+- [x] Datos ficticios disponibles.
+- [x] Versión de evaluación técnica identificada.
 
-La definición de terminado deberá actualizarse
-después de ejecutar las pruebas correspondientes.
+Las reservas de QA se mantienen
+documentadas en el plan de pruebas.
+
+La versión utilizada efectivamente
+por los participantes externos permanece
+pendiente de confirmación.
 
 ### Validación con usuarios y stakeholder
 
@@ -713,11 +721,13 @@ de mejoras corresponden al equipo completo.
 | Informe de validación con usuarios | [Consultar](docs/informe_de_validacion_con_usuarios_mvp_Aquatrace.md) |
 | Registro IA de validación con usuarios | [Consultar](docs/bitacora-ia/bitacora_ia.md#uso-10---validación-con-usuarios-del-mvp-y-priorización-moscow-avance-9) |
 | Resultados de QA | [Consultar](docs/evidencias/AVANCE%209/PRUEBAS%20MVP/resultados-ejecucion.md) |
-| Regresión independiente H01 | [Consultar](docs/evidencias/AVANCE%209/PRUEBAS%20MVP/regresion-h01.md) |
+| Regresión independiente M01 / H01 | [Consultar](docs/evidencias/AVANCE%209/PRUEBAS%20MVP/regresion-h01.md) |
+| Regresión M12 | [Consultar](docs/evidencias/AVANCE%209/PRUEBAS%20MVP/regresion-m12.md) |
+| Verificación de seguridad M02 | [Consultar](docs/pruebas.md#16-verificación-de-seguridad-m02) |
+| Evaluación del riesgo residual M03 | [Consultar](docs/pruebas.md#17-evaluación-del-riesgo-residual-m03) |
 | Simulación de stakeholder | [Consultar](docs/evidencias/AVANCE%209/STAKEHOLDER/simulacion-stakeholder-ia.md) |
 | Tablero oficial MoSCoW | [Consultar](https://github.com/users/felipeivan92/projects/1/views/1) |
-| Evidencia del tablero MoSCoW | [Consultar](docs/evidencias/AVANCE%209/MOSCOW/A9_01_MoSCoW_Tablero_Preliminar.png) |
-
+| Evidencias de priorización MoSCoW | [Consultar](docs/evidencias/AVANCE%209/MOSCOW/README.md) |
 
 ### Estado del Avance 9
 
@@ -729,16 +739,24 @@ de mejoras corresponden al equipo completo.
 | Ejecución del plan de pruebas | Aceptada con reservas |
 | Instrumentos de validación | Preparados |
 | Cuentas de evaluación | Configuradas |
-| Sesiones con usuarios | 5 de 5 reportadas por Pablo |
+| Sesiones con usuarios | 5 de 5 reportadas |
 | Reunión con stakeholder | No realizada; simulación IA documentada |
-| Hallazgos e insights | Documentados, pendientes de consolidación |
-| Priorización MoSCoW | Preliminar, pendiente de ratificación |
-| Implementación H01 | Desarrollada en PR #40 |
-| Regresión H01 | Satisfactoria en el alcance evaluado |
+| Hallazgos e insights | Consolidados |
+| Priorización MoSCoW | 15 propuestas consolidadas |
+| Prioridades MUST | 3 de 3 ejecutadas |
+| Implementación M01 / H01 | PR #40 integrado |
+| Implementación M02 | Revocación selectiva verificada |
+| Implementación M12 | PR #44 integrado |
+| Regresiones REG01 y REG02 | Satisfactorias dentro de su alcance |
+| Pruebas automatizadas | 68/68 aprobadas en rama M12 |
 | Retroalimentación inicial | Reportada para 5 participantes |
-| Bitácora de IA | Actualizada |
-| Seguridad residual | Pendiente de cierre |
-| Integración y publicación definitiva | En proceso |
+| Retroalimentación posterior | Gestionada; entrega pendiente de confirmación |
+| Bitácora de IA | 26 usos de coordinación documentados |
+| Riesgo residual M03 | Evaluado; tratamiento pendiente |
+| Conclusiones de validación | Documentadas |
+| Verificación final | Pendiente |
+| Publicación definitiva | Pendiente |
+
 
 La validación con usuarios reporta los siguientes
 resultados:
