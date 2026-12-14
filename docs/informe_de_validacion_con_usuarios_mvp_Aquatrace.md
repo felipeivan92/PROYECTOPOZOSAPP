@@ -5,9 +5,11 @@
 * **Equipo:** Equipo N° 7
 * **Rama de trabajo:** `avance9/validacion-usuarios` → `avance9/validacion-mvp`
 * **Respaldo institucional (Privado – Drive USACH):**
-  * Carpeta raíz de validación: [Carpeta Google Drive USACH](https://drive.google.com/drive/folders/1JGGylH3NJrs3Ak8h1F9HfqWLAI82AFnl?usp=sharing)
-  * Subcarpeta `01-consentimientos-firmados`: `P1` a `P5` más `Inicialnombre_Inicialapellido.pdf`
-  * Subcarpeta `02-grabaciones-sesiones`: `P01_grabacion` a `P05_grabacion`
+  * Consentimientos y grabaciones resguardados en el entorno institucional, según lo informado por el facilitador.
+  * Acceso reservado a las personas autorizadas.
+  * Las referencias públicas utilizan exclusivamente códigos anonimizados P01 a P05.
+  * No se publica el enlace directo a la carpeta de evidencias privadas.
+
 * **Tablero de priorización MoSCoW:** [Priorización MoSCoW · Aqua Trace](https://github.com/users/purrutiaa/projects/1)
 
 ---
