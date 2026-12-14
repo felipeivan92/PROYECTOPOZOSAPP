@@ -485,3 +485,60 @@ pueden conservar validez hasta su expiración.
 
 El tratamiento del historial Git permanece
 como una actividad independiente M03.
+
+---
+
+## 17. Evaluación del riesgo residual M03
+
+**Fecha:** 14 de diciembre de 2026.
+**Responsable:** Felipe Hernández.
+**Prioridad:** SHOULD.
+
+### Medidas ejecutadas
+
+- Rotación de las contraseñas expuestas,
+  confirmada por coordinación.
+- Revocación selectiva de sesiones anteriores.
+- Verificación de las cinco cuentas de evaluación.
+- Integración documental mediante una rama limpia.
+- Cierre del PR #42 sin fusionar.
+
+### Verificación del repositorio
+
+Se comprobó que el commit identificado
+con credenciales no forma parte del
+historial de dev ni de main.
+
+La imagen no se encuentra en los archivos
+actuales de dev.
+
+El commit permanece en el historial
+de la rama original de validación.
+
+El repositorio es público y registra un fork.
+
+### Riesgo residual
+
+No se acredita la eliminación definitiva
+de todas las copias históricas.
+
+La rotación de contraseñas y revocación
+de sesiones mitigan el riesgo asociado
+a las credenciales anteriormente expuestas.
+
+No se verificó el contenido del fork.
+
+### Tratamiento pendiente
+
+Se propone coordinar una eventual limpieza
+del historial con los integrantes del equipo,
+considerando las copias externas y las
+referencias de Pull Requests.
+
+No se ejecutaron operaciones de reescritura
+del historial ni eliminaciones de ramas.
+
+M03 permanece pendiente de tratamiento.
+
+Referencia:
+https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository
