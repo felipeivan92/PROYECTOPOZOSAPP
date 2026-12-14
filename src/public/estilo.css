@@ -109,3 +109,29 @@ button.secundario:disabled { background: #e0e8eb; color: #435b64; border-color: 
   #tabla td button { min-height: 2.75rem; margin: 0; }
   #tabla td.col-acciones:empty { display: none; }
 }
+
+/* M12: aviso de respaldo insuficiente. */
+#aviso-respaldo {
+  margin: 0 0 1rem;
+  padding: 1rem;
+  border: 1px solid #d97706;
+  border-left: 4px solid #d97706;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #78350f;
+  overflow-wrap: anywhere;
+}
+
+#aviso-respaldo[hidden] {
+  display: none;
+}
+
+#aviso-respaldo > strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: .5rem;
+}
+
+#aviso-respaldo p {
+  margin: .5rem 0 0;
+}

@@ -61,6 +61,7 @@ for (const rol of ['Analista', 'Supervisor']) {
     const [enlace] = $('#filas').querySelectorAll('[data-evento]');
     assert.equal(enlace.disabled, true);
     assert.equal($('#campos').disabled, true);
+    assert.equal($('#aviso-respaldo').hidden, true);
     carga.resolve(Response.json({ eventos: [parcial, completo] }));
     await ciclo();
     assert.equal(enlace.disabled, false);
@@ -68,6 +69,7 @@ for (const rol of ['Analista', 'Supervisor']) {
     assert.equal($('#valor-dga').textContent, '0,72 L/s');
     assert.equal($('#valor-licor').textContent, '0,73 L/s');
     assert.equal($('#campos').disabled, rol !== 'Analista');
+    assert.equal($('#aviso-respaldo').hidden, true);
     $('#filtro-prioridad').value = 'Media';
     $('#filtro-prioridad').onchange();
     const filas = $('#filas-eventos').children;
@@ -77,11 +79,17 @@ for (const rol of ['Analista', 'Supervisor']) {
     assert.equal($('#valor-dga').textContent, 'Antecedente no disponible');
     assert.equal($('#estado').textContent, 'Pendiente');
     assert.equal($('#campos').disabled, true);
+    assert.equal($('#aviso-respaldo').hidden, false);
+    assert.match($('#mensaje').textContent,
+      rol === 'Analista'
+        ? /Se requieren antecedentes adicionales/
+        : /Registrar una gestión corresponde al Analista/);
     assert.equal($('#trazabilidad-lista').children.length, 0);
     enlace.dispatchEvent(new Event('click'));
     assert.equal($('#codigo-obra').textContent, completo.codigo_obra);
     assert.equal($('#evidencia').textContent, completo.evidencia);
     assert.match($('#trazabilidad-lista').children[0].textContent, /F-7001 · Cerrada/);
     assert.equal($('#campos').disabled, rol !== 'Analista');
+    assert.equal($('#aviso-respaldo').hidden, true);
   });
 }

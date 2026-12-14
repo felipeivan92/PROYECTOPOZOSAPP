@@ -110,6 +110,25 @@
       <section aria-labelledby="decision-titulo" class="panel">
 
         <h2 id="decision-titulo">Decisión del analista</h2>
+        <!-- M12: orientación ante respaldo insuficiente -->
+        <div id="aviso-respaldo" role="status"
+             aria-live="polite" aria-atomic="true" hidden>
+          <strong>Respaldo insuficiente</strong>
+
+          <p>
+            No se puede registrar una gestión porque
+            faltan antecedentes para validar este evento.
+          </p>
+
+          <p><strong>¿Qué debes hacer?</strong></p>
+
+          <p>
+            Revisa los antecedentes disponibles.
+            Cuando exista respaldo suficiente,
+            selecciona Actualizar eventos y vuelve a revisar.
+          </p>
+        </div>
+
 
         <form id="gestion" novalidate>
 
