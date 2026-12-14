@@ -210,6 +210,34 @@ aunque supere el tiempo objetivo.
 | U05 | T02 | Pendiente | Pendiente | Pendiente |
 | U05 | T03 | Pendiente | Pendiente | Pendiente |
 
+### Resultados reportados de las sesiones ejecutadas
+
+Según el informe de Pablo Urrutia,
+se realizaron cinco sesiones individuales
+con participantes identificados como P01 a P05.
+
+| Actividad ejecutada | Resultado reportado |
+| --- | --- |
+| Registro de gestión sobre evento 7001 | 5/5 completada |
+| Revisión del evento 7002 sin respaldo | 5/5 bloqueada correctamente |
+| Consulta de trazabilidad y cierre de sesión | 5/5 completada |
+
+Los resultados corresponden a las actividades
+descritas por el facilitador y no permiten
+acreditar directamente el cumplimiento
+de todos los criterios originales T01 a T03.
+
+No se dispone todavía de tiempos individuales,
+puntajes SUS ni una clasificación definitiva
+de las intervenciones del facilitador.
+
+La sesión P02 presenta una limitación
+de registro por ausencia del audio
+del facilitador.
+
+Fuente: [Informe de validación con usuarios](informe_de_validacion_con_usuarios_mvp_Aquatrace.md).
+
+
 ### 6.2. Registro de observaciones
 
 Se mantendrá separado lo que cada participante
@@ -631,18 +659,25 @@ participantes ni una mejora priorizada.
 
 | Indicador | Resultado |
 | --- | --- |
-| Sesiones con usuarios | 0 de 5 confirmadas |
-| Reuniones reales con stakeholder | 0 de 1; no realizada por restricciones de tiempo |
+| Sesiones con usuarios | 5 de 5 reportadas por Pablo |
+| Registro de gestión en evento respaldado | 5/5 reportado |
+| Bloqueo de gestión sin respaldo | 5/5 reportado |
+| Consulta de trazabilidad y cierre de sesión | 5/5 reportado |
+| Cumplimiento de tiempos objetivo | No acreditado |
+| Puntaje SUS | Pendiente de confirmación |
+| Reuniones reales con stakeholder | 0 de 1; no realizada |
 | Simulación de entrevista mediante IA | 1 completada (SIM-S01) |
 | Preguntas respondidas mediante IA | 8 de 8 |
 | Hipótesis de mejora generadas mediante IA | 7 |
 | Validación organizacional efectiva | Pendiente |
-| Hallazgos | Pendiente de análisis |
-| Insights | Pendiente de análisis |
-| Mejoras MUST | Pendiente de priorización |
-| Mejoras MUST implementadas | Pendiente |
-| Pruebas posteriores | Pendiente |
-| Retroalimentación entregada | Pendiente |
+| Hallazgos de QA | 1 hallazgo H01 documentado |
+| Hallazgos de usuarios | 3 patrones reportados |
+| Mejoras MUST | Pendientes de ratificación |
+| Corrección H01 | Desarrollada en PR #40 |
+| Regresión H01 | Satisfactoria; PR #41 integrado |
+| Retroalimentación inicial | Reportada para 5 participantes |
+| Retroalimentación posterior a mejoras | Pendiente |
+
 
 ## 15. Conclusiones
 
