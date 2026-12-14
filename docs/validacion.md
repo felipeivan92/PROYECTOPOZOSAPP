@@ -535,43 +535,41 @@ El esfuerzo será estimado por el equipo completo.
 [Aqua Trace - Avance 9 - Mejoras MoSCoW](https://github.com/users/felipeivan92/projects/1/views/1).
 
 El tablero fue creado el 13 de diciembre de 2026
-y contiene las siguientes categorías:
+y actualizado el 14 de diciembre de 2026.
 
 | Categoría | Tarjetas |
 | --- | ---: |
-| MUST | 2 |
-| SHOULD | 6 |
-| COULD | 1 |
-| WON'T | 2 |
-| Total | 11 |
+| MUST | 3 |
+| SHOULD | 7 |
+| COULD | 2 |
+| WON'T | 3 |
+| Total | 15 |
 
-Se incorporó el Issue #39 como hallazgo
-comprobado durante las pruebas de QA.
+Se incorporaron cuatro propuestas derivadas
+de la validación con usuarios.
 
-Las diez propuestas restantes se registraron
-como tarjetas de borrador.
-
-La clasificación es preliminar y deberá
-ser ratificada por el equipo, considerando
-los resultados de las sesiones con usuarios
-y la estimación del esfuerzo necesario.
+Las tres prioridades MUST fueron aprobadas
+por el coordinador del equipo.
 
 El tablero mantiene separadas las prioridades
 MoSCoW y los estados de implementación.
 
-Al momento de su creación, todas las tarjetas
-se encontraban en estado Todo.
+Evidencias:
+
+- [Tablero preliminar](evidencias/AVANCE%209/MOSCOW/A9_01_MoSCoW_Tablero_Preliminar.png).
+- [Tablero consolidado](evidencias/AVANCE%209/MOSCOW/A9_02_MoSCoW_Tablero_Consolidado.png).
 
 El tablero es privado y su acceso requiere
 los permisos correspondientes.
+
 
 
 ### 9.2. Decisiones de priorización
 
 | Mejora | Hallazgo | Impacto | Esfuerzo | MoSCoW | Justificación |
 | --- | --- | --- | --- | --- | --- |
-| M01 - Visibilidad de controles | H01 / Issue #39 | Entorpece | Pendiente | MUST candidato | Hallazgo observado durante QA; requiere decisión del equipo |
-| M02 - Revocación de sesiones anteriores | Incidencia de seguridad | Alto | Pendiente | MUST de seguridad | Verificar la eficacia de las medidas correctivas |
+| M01 - Visibilidad de controles | H01 / Issue #39 | Entorpece | Bajo restante | MUST aprobado por coordinación | Corrección desarrollada y regresión independiente satisfactoria |
+| M02 - Revocación de sesiones anteriores | Incidencia de seguridad | Alto | Bajo | MUST de seguridad aprobado | Verificar la eficacia de las medidas correctivas |
 | M03 - Tratamiento del historial Git | Incidencia de seguridad | Pendiente de evaluación | Pendiente | SHOULD | Contraseñas rotadas; evaluar riesgo residual y eliminación segura |
 | M04 - Filtros adicionales | SIM-H02 | Hipotético | Pendiente | SHOULD | Mejorar consulta y seguimiento |
 | M05 - Formalización de avisos de terreno | P09-21 / SIM-H03 | Hipotético | Pendiente | SHOULD | Favorecer la inclusión y trazabilidad |
@@ -581,26 +579,39 @@ los permisos correspondientes.
 | M09 - Antigüedad de gestiones | SIM-S01 | Hipotético | Pendiente | COULD | Facilitar el seguimiento de pendientes |
 | M10 - Integración automática DGA y LI-COR | Ampliación de alcance | No evaluado | Pendiente | WON'T | Fuera del alcance del MVP actual |
 | M11 - Generación automática de tickets externos | Ampliación de alcance | No evaluado | Pendiente | WON'T | Fuera del alcance del MVP actual |
-| M12 - Aviso explícito ante respaldo insuficiente | HUVAL01 y HUVAL02 | Alto; 5/5 afectados según informe | Pendiente | MUST candidato | Explicar el bloqueo y orientar al usuario sin alterar la regla de negocio |
+| M12 - Aviso explícito ante respaldo insuficiente | HUVAL01 y HUVAL02 | Alto; 5/5 afectados según informe | Bajo a medio | MUST aprobado por coordinación | Explicar el bloqueo sin modificar la regla de negocio |
 | M13 - Identidad y autoría de gestiones | HUVAL03 | Medio | Pendiente | SHOULD | Mejorar la identificación del usuario y la consulta de gestiones propias |
 | M14 - Contexto técnico y tendencias de caudal | Retroalimentación P02 y P05 | Deseable | Pendiente | COULD | Complementar los antecedentes y umbrales existentes |
 | M15 - Registro automático sin respaldo suficiente | Retroalimentación P01 | Contrario a regla de negocio | No aplica | WON'T | Mantener la restricción de registro ante antecedentes insuficientes |
 
 
-La presente clasificación es preliminar.
+### 9.3. Aprobación de coordinación
 
-Las propuestas derivadas de SIM-S01 no
-constituyen hallazgos empíricos de usuarios
-ni de un stakeholder real.
+El 14 de diciembre de 2026, Felipe Hernández,
+como coordinador del Equipo 7, aprobó
+las siguientes prioridades para el Avance 9:
 
-La clasificación definitiva y la estimación
-del esfuerzo deberán acordarse con el equipo
-después de incorporar los resultados de
-las sesiones con usuarios.
+| Mejora | Prioridad aprobada | Responsable propuesto | Esfuerzo restante estimado |
+| --- | --- | --- | --- |
+| M01 | MUST | Omar / Felipe | Bajo |
+| M02 | MUST de seguridad | Felipe | Bajo |
+| M12 | MUST | Felipe | Bajo a medio |
 
-Los controles de seguridad se gestionarán
-independientemente de la priorización de
-mejoras funcionales.
+La implementación inmediata se limitará
+a estas tres prioridades.
+
+Las restantes propuestas SHOULD, COULD
+y WON'T se mantienen documentadas.
+
+Las hipótesis derivadas de SIM-S01 no
+constituyen evidencia empírica.
+
+La aprobación corresponde al coordinador.
+No se acredita una votación individual
+ni una ratificación unánime del equipo.
+
+Los controles de seguridad se mantienen
+independientemente de las mejoras funcionales.
 
 ## 10. Implementación y verificación
 
