@@ -717,8 +717,11 @@ a la evidencia original.
 Se mantienen las limitaciones técnicas
 documentadas durante el Avance 8.
 
-Las nuevas limitaciones se incorporarán
-después de las pruebas y la priorización.
+Las limitaciones metodológicas, técnicas
+y de seguridad identificadas durante
+el Avance 9 se documentan en las
+conclusiones de este informe y en
+el plan de pruebas del MVP.
 
 
 ### 13.1. Observación preliminar de usabilidad
@@ -761,15 +764,84 @@ participantes ni una mejora priorizada.
 | Pruebas automatizadas | 68/68 aprobadas en la rama M12 |
 | Verificación final de versión consolidada | Pendiente |
 | Retroalimentación inicial | Reportada para 5 participantes |
-| Retroalimentación posterior a mejoras | Pendiente |
-
+| Retroalimentación posterior a mejoras | Gestionada; entrega individual pendiente de confirmación |
+| Evaluación del riesgo residual M03 | Documentada; tratamiento pendiente |
 
 ## 15. Conclusiones
 
-Pendientes de elaborar después de finalizar
-las sesiones, analizar sus resultados,
-priorizar las mejoras e implementar
-las correcciones imprescindibles.
+El Avance 9 permitió evaluar el
+funcionamiento, la usabilidad y la
+seguridad del MVP de Aqua Trace.
+
+La ejecución del plan de pruebas permitió
+identificar oportunidades de mejora y
+verificar el comportamiento del flujo
+principal dentro del alcance evaluado.
+
+Las cinco sesiones con usuarios reportadas
+permitieron identificar dificultades
+relacionadas con la comprensión de las
+restricciones, la orientación al usuario
+y la trazabilidad de las gestiones.
+
+Se consolidaron 15 propuestas mediante
+la metodología MoSCoW:
+
+- 3 MUST.
+- 7 SHOULD.
+- 2 COULD.
+- 3 WON'T.
+
+Las tres prioridades MUST aprobadas
+por coordinación fueron ejecutadas.
+
+Las regresiones dirigidas REG01 y REG02
+resultaron satisfactorias dentro de
+su alcance y se registraron 68 pruebas
+automatizadas aprobadas, sin fallas,
+en la rama de implementación M12.
+
+Se reforzó la seguridad mediante la
+rotación de credenciales reportada y
+la revocación selectiva de sesiones.
+
+El riesgo residual asociado al historial
+Git quedó documentado como M03.
+
+### Limitaciones de la validación
+
+No se acreditó el cumplimiento de los
+tiempos objetivo ni el puntaje SUS.
+
+La versión utilizada en las sesiones
+con usuarios permanece pendiente de
+confirmación.
+
+La entrevista con stakeholder real no
+se realizó. La simulación mediante IA
+constituyó un ejercicio complementario,
+sin validez empírica organizacional.
+
+La retroalimentación posterior fue
+gestionada, aunque su entrega individual
+permanece pendiente de confirmación.
+
+### Evaluación general
+
+Los resultados respaldan la viabilidad
+funcional del MVP dentro de las
+condiciones evaluadas.
+
+No constituyen una validación integral
+del sistema ni una certificación para
+su utilización operacional real.
+
+Se recomienda continuar con las mejoras
+priorizadas, completar las verificaciones
+pendientes y mantener los principios de
+seguridad, trazabilidad y protección
+de los participantes.
+
 
 ## 16. Referencias
 
