@@ -424,3 +424,64 @@ realizaron intervenciones operacionales.
 
 Evidencia:
 [Simulación SIM-S01](evidencias/AVANCE%209/STAKEHOLDER/simulacion-stakeholder-ia.md).
+
+---
+
+## 16. Verificación de seguridad M02
+
+**Fecha:** 14 de diciembre de 2026.
+
+**Responsable:** Felipe Hernández.
+
+**Prioridad:** MUST de seguridad.
+
+### Autorización
+
+El coordinador autorizó expresamente la
+revocación exclusiva de las dos sesiones
+anteriores de la cuenta ficticia U01,
+confirmando el término de las sesiones
+de validación con usuarios.
+
+### Ejecución
+
+Se identificaron y revocaron las dos
+sesiones mediante una operación SQL
+selectiva en Supabase.
+
+La operación devolvió dos sesiones revocadas.
+
+No se eliminaron usuarios, perfiles,
+eventos ni gestiones.
+
+### Verificación posterior
+
+| Indicador | Antes | Después |
+| --- | ---: | ---: |
+| Usuarios | 10 | 10 |
+| Perfiles | 10 | 10 |
+| Eventos | 5 | 5 |
+| Gestiones | 28 | 28 |
+| Sesiones totales | 25 | 23 |
+| Tokens de renovación afectados | 2 | 0 |
+
+Las cinco cuentas de evaluación, U01 a U05,
+presentan cero sesiones registradas y cero
+sesiones con renovación no revocada.
+
+### Resultado y limitaciones
+
+Revocación selectiva satisfactoria.
+
+Se verificó la conservación de las cantidades
+de registros y la eliminación de las sesiones
+objetivo y sus tokens de renovación asociados.
+
+No se modificaron las políticas RLS,
+los permisos ni la estructura de la base.
+
+Los tokens de acceso emitidos previamente
+pueden conservar validez hasta su expiración.
+
+El tratamiento del historial Git permanece
+como una actividad independiente M03.
