@@ -622,13 +622,28 @@ Cada modificación deberá conservar
 su relación con el hallazgo original,
 el commit y el Pull Request correspondiente.
 
-| Mejora | Hallazgo | Commit o PR | Prueba repetida | Resultado |
+| Mejora | Hallazgo | Commit o PR | Verificación | Resultado |
 | --- | --- | --- | --- | --- |
-| Pendiente | Pendiente | Pendiente | Pendiente | Pendiente |
+| M01 | H01 / Issue #39 | PR #40 / 8d670c2 | REG01 | Satisfactorio |
+| M02 | Incidencia de seguridad | 4587583 | Revocación selectiva y verificación SQL | Satisfactorio |
+| M12 | HUVAL01 y HUVAL02 | PR #44 / 7a98d0a | REG02 | Satisfactorio |
 
-Después de las correcciones se ejecutará
-nuevamente el plan de pruebas para verificar
-que no existan regresiones.
+### Evidencias de verificación
+
+- [Regresión M01](evidencias/AVANCE%209/PRUEBAS%20MVP/regresion-h01.md).
+- [Verificación de seguridad M02](pruebas.md#16-verificación-de-seguridad-m02).
+- [Regresión M12](evidencias/AVANCE%209/PRUEBAS%20MVP/regresion-m12.md).
+
+Las tres prioridades MUST aprobadas por
+coordinación fueron ejecutadas.
+
+Las regresiones dirigidas resultaron
+satisfactorias dentro del alcance evaluado.
+
+Se mantiene pendiente la comprobación
+final de la versión consolidada y la
+retroalimentación posterior a los usuarios.
+
 
 ## 11. Retroalimentación a los participantes
 
@@ -716,9 +731,14 @@ participantes ni una mejora priorizada.
 | Validación organizacional efectiva | Pendiente |
 | Hallazgos de QA | 1 hallazgo H01 documentado |
 | Hallazgos de usuarios | 3 patrones reportados |
-| Mejoras MUST | Pendientes de ratificación |
-| Corrección H01 | Desarrollada en PR #40 |
-| Regresión H01 | Satisfactoria; PR #41 integrado |
+| Mejoras MUST aprobadas | 3: M01, M02 y M12 |
+| Mejoras MUST ejecutadas | 3 de 3 |
+| Corrección H01 / M01 | Integrada mediante PR #40 |
+| Seguridad M02 | Revocación selectiva ejecutada y verificada |
+| Mejora M12 | Integrada mediante PR #44 |
+| Regresiones dirigidas | REG01 y REG02 satisfactorias |
+| Pruebas automatizadas | 68/68 aprobadas en la rama M12 |
+| Verificación final de versión consolidada | Pendiente |
 | Retroalimentación inicial | Reportada para 5 participantes |
 | Retroalimentación posterior a mejoras | Pendiente |
 
