@@ -87,6 +87,10 @@ function formularioHabilitado() {
 
 function mostrarEvento() {
   const ejemplo = ejemplos[evento.value];
+
+  // M12: mostrar el aviso solo si existe un evento sin respaldo suficiente.
+  $('#aviso-respaldo').hidden = !ejemplo || ejemplo.habilitado === true;
+
   if (!ejemplo) {
     $('#pozo').textContent = 'Sin evento seleccionado';
     $('#estado').textContent = 'No disponible';
@@ -94,14 +98,19 @@ function mostrarEvento() {
     mostrarDetalleEvento(null);
     mostrarTrazabilidad([], null, false);
     campos.disabled = true;
+    mostrar('', '');
     return;
   }
+
   $('#pozo').textContent = ejemplo.pozo;
   $('#estado').textContent = ejemplo.estado;
   $('#evidencia').textContent = ejemplo.evidencia || 'Antecedente no disponible';
+
   mostrarDetalleEvento(ejemplo);
   mostrarTrazabilidad(gestionesVisibles, evento.value, trazabilidadDisponible);
+
   campos.disabled = !formularioHabilitado();
+
   if (!puedeCrear) {
     mostrar('', MENSAJE_ROL);
   } else if (ejemplo.habilitado) {
