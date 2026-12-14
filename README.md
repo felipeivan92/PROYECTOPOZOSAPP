@@ -710,28 +710,52 @@ de mejoras corresponden al equipo completo.
 | Análisis ético | [Consultar](docs/etica.md) |
 | Seguridad y permisos | [Consultar](docs/permisos.md) |
 | Bitácora de IA del Avance 9 | [Consultar](docs/bitacora-ia/avance9-coordinacion.md) |
+| Informe de validación con usuarios | [Consultar](docs/informe_de_validacion_con_usuarios_mvp_Aquatrace.md) |
+| Registro IA de validación con usuarios | [Consultar](docs/bitacora-ia/bitacora_ia.md#uso-10---validación-con-usuarios-del-mvp-y-priorización-moscow-avance-9) |
+| Resultados de QA | [Consultar](docs/evidencias/AVANCE%209/PRUEBAS%20MVP/resultados-ejecucion.md) |
+| Regresión independiente H01 | [Consultar](docs/evidencias/AVANCE%209/PRUEBAS%20MVP/regresion-h01.md) |
+| Simulación de stakeholder | [Consultar](docs/evidencias/AVANCE%209/STAKEHOLDER/simulacion-stakeholder-ia.md) |
+| Tablero oficial MoSCoW | [Consultar](https://github.com/users/felipeivan92/projects/1/views/1) |
+| Evidencia del tablero MoSCoW | [Consultar](docs/evidencias/AVANCE%209/MOSCOW/A9_01_MoSCoW_Tablero_Preliminar.png) |
+
 
 ### Estado del Avance 9
 
 | Entregable | Estado |
 | --- | --- |
 | Preparación técnica del entorno | Completada |
-| MVP del flujo principal | Pendiente de completar y verificar |
-| Plan de pruebas | Preparado |
-| Ejecución del plan de pruebas | Pendiente |
+| MVP del flujo principal | Implementado e integrado |
+| Plan de pruebas | Completado |
+| Ejecución del plan de pruebas | Aceptada con reservas |
 | Instrumentos de validación | Preparados |
 | Cuentas de evaluación | Configuradas |
-| Sesiones con usuarios | Pendientes |
-| Reunión con stakeholder | Pendiente |
-| Hallazgos e insights | Pendientes |
-| Priorización MoSCoW | Pendiente |
-| Implementación de mejoras MUST | Pendiente |
-| Regresión y retroalimentación | Pendientes |
-| Bitácora de IA | Preparación documentada. Pendiente de actualización final. |
-| Integración y publicación definitiva | Pendiente |
+| Sesiones con usuarios | 5 de 5 reportadas por Pablo |
+| Reunión con stakeholder | No realizada; simulación IA documentada |
+| Hallazgos e insights | Documentados, pendientes de consolidación |
+| Priorización MoSCoW | Preliminar, pendiente de ratificación |
+| Implementación H01 | Desarrollada en PR #40 |
+| Regresión H01 | Satisfactoria en el alcance evaluado |
+| Retroalimentación inicial | Reportada para 5 participantes |
+| Bitácora de IA | Actualizada |
+| Seguridad residual | Pendiente de cierre |
+| Integración y publicación definitiva | En proceso |
 
-Los resultados se actualizarán conforme
-se ejecuten las actividades del Avance 9.
+La validación con usuarios reporta los siguientes
+resultados:
+
+- Registro de gestión en evento respaldado: 5/5.
+- Bloqueo correcto de evento sin respaldo: 5/5.
+- Consulta de trazabilidad y cierre de sesión: 5/5.
+
+Se identificaron dificultades recurrentes
+relacionadas con la comprensión de restricciones,
+la orientación al usuario y la trazabilidad
+por autor.
+
+La versión evaluada, los tiempos individuales
+y los puntajes SUS permanecen pendientes
+de confirmación.
+
 
 ### Protección de los participantes
 
