@@ -7,7 +7,8 @@
 **Responsable:** Felipe Hernández Álvarez  
 **Fecha:** 12 de diciembre de 2026  
 **Herramienta utilizada:** ChatGPT  
-**Estado:** Registro parcial, en desarrollo.
+**Estado:** Registro consolidado; publicación definitiva pendiente.
+
 
 ## 1. Objetivo
 
@@ -503,6 +504,83 @@ complementarios para el análisis del equipo.
 Documento de respaldo:
 [Simulación SIM-S01](../evidencias/AVANCE%209/STAKEHOLDER/simulacion-stakeholder-ia.md).
 
+### Uso 22 · Consolidación y priorización MoSCoW
+
+- **Objetivo:** consolidar los hallazgos
+  técnicos y las observaciones de usuarios.
+- **Instrucción:** revisar los resultados
+  y organizar las propuestas de mejora.
+- **Propuesta de IA:** consolidar 15 mejoras
+  distribuidas en las cuatro categorías.
+- **Decisión humana:** aprobar M01, M02
+  y M12 como prioridades imprescindibles.
+- **Resultado:** priorización documentada
+  en el informe y tablero GitHub Projects.
+
+### Uso 23 · Revisión de la regresión H01
+
+- **Objetivo:** comprobar la corrección M01.
+- **Instrucción:** revisar los cambios,
+  pruebas y evidencias entregados por el equipo.
+- **Propuesta de IA:** verificar controles,
+  comentarios extensos y permisos por rol.
+- **Decisión humana:** integrar los cambios
+  y las evidencias de regresión.
+- **Resultado:** PR #40 y PR #41 integrados.
+  REG01 satisfactoria dentro de su alcance.
+
+### Uso 24 · Seguridad de sesiones e historial
+
+- **Objetivo:** mitigar la incidencia de
+  exposición de credenciales de evaluación.
+- **Instrucción:** verificar las sesiones
+  anteriores y evaluar el riesgo residual.
+- **Propuesta de IA:** revocación selectiva
+  y comprobación de los registros conservados.
+- **Decisión humana:** autorizar expresamente
+  la revocación de dos sesiones de U01.
+- **Resultado:** dos sesiones revocadas
+  mediante Supabase y conservación de las
+  cantidades de usuarios, perfiles, eventos
+  y gestiones.
+
+La IA también verificó el historial Git
+y documentó el riesgo residual M03.
+
+No se ejecutó una reescritura del historial.
+
+### Uso 25 · Implementación y regresión M12
+
+- **Objetivo:** mejorar la comunicación
+  ante respaldo insuficiente.
+- **Instrucción:** incorporar un aviso
+  explicativo sin modificar las restricciones.
+- **Propuesta de IA:** ajustar HTML, CSS,
+  JavaScript y pruebas automatizadas.
+- **Decisión humana:** implementar los
+  cambios, ejecutar verificaciones visuales
+  e integrar el PR #44.
+- **Resultado:** 68 pruebas automatizadas
+  aprobadas y regresión REG02 documentada.
+
+### Uso 26 · Consolidación documental
+
+- **Objetivo:** preparar el cierre del Avance 9.
+- **Instrucción:** actualizar los informes,
+  evidencias y registros de coordinación.
+- **Propuesta de IA:** consolidar resultados,
+  redactar conclusiones y preparar un mensaje
+  de retroalimentación para los participantes.
+- **Decisión humana:** incorporar los
+  documentos y gestionar la comunicación.
+- **Resultado:** informes actualizados
+  mediante commits verificados en GitHub.
+
+Se mantiene pendiente la confirmación
+individual de la retroalimentación y la
+verificación final de la versión consolidada.
+
+
 ## 4. Control humano del trabajo
 
 La IA propuso documentos, consultas SQL,
@@ -568,7 +646,7 @@ posteriormente mediante la IA.
 
 | Indicador | Resultado |
 | --- | --- |
-| Usos de IA documentados | 21 |
+| Usos de IA documentados | 26 |
 | Cuentas de evaluación y pruebas nuevas | 7 |
 | Cuentas totales activas verificadas | 10 |
 | Controles SQL posteriores a reactivación | 12/12 |
@@ -577,28 +655,40 @@ posteriormente mediante la IA.
 | Migración SQL 003 | Aplicada |
 | Eventos ficticios disponibles | 5 |
 | Gestiones conservadas durante la migración | 19/19 |
-| Pruebas automatizadas | 66/66 aprobadas |
+| Pruebas automatizadas iniciales | 66/66 |
+| Pruebas automatizadas posteriores | 68/68 |
 | Casos de prueba planificados | 25 |
-| Pruebas independientes | Primera ronda aceptada con reservas |
-| Sesiones con usuarios | Pendiente |
-| Reunión con stakeholder | No realizada por restricciones de tiempo |
+| Pruebas independientes | Aceptadas con reservas |
+| Sesiones con usuarios | 5 de 5 reportadas |
+| Reunión con stakeholder | No realizada |
 | Simulación mediante IA | SIM-S01 completada |
-| Priorización MoSCoW | Pendiente |
+| Propuestas MoSCoW | 15 |
+| Prioridades MUST ejecutadas | 3 de 3 |
+| Regresiones dirigidas | REG01 y REG02 |
+| Sesiones anteriores revocadas | 2 |
+| Riesgo residual M03 | Evaluado y documentado |
+| Retroalimentación posterior | Gestionada |
+
 
 
 ## 7. Actividades pendientes
 
-- [x] Completar el flujo principal y verificarlo preliminarmente.
-- [x] Ejecutar y consolidar la primera ronda del plan de pruebas con reservas.
-- [ ] Consolidar los resultados de las sesiones con usuarios.
-- [ ] Realizar la entrevista con un stakeholder real: no concretada por restricciones de tiempo.
-- [x] Documentar la simulación complementaria de stakeholder mediante IA.
-- [ ] Analizar los hallazgos reales.
-- [ ] Priorizar las mejoras con el equipo.
-- [ ] Implementar y verificar las mejoras MUST.
-- [ ] Registrar la retroalimentación.
-- [ ] Actualizar esta bitácora.
+- [x] Completar el flujo principal.
+- [x] Consolidar las pruebas con reservas.
+- [x] Consolidar los resultados reportados por Pablo.
+- [ ] Realizar entrevista con stakeholder real.
+- [x] Documentar la simulación SIM-S01.
+- [x] Analizar los hallazgos reportados.
+- [x] Priorizar las mejoras mediante MoSCoW.
+- [x] Implementar y verificar las tres MUST.
+- [x] Gestionar la retroalimentación posterior.
+- [ ] Confirmar su entrega individual.
+- [x] Evaluar el riesgo residual M03.
+- [ ] Ejecutar el tratamiento del historial Git.
+- [x] Actualizar esta bitácora.
+- [ ] Verificar la versión consolidada.
 - [ ] Integrar y publicar el Avance 9.
+
 
 ## 8. Documentación relacionada
 
@@ -611,18 +701,25 @@ posteriormente mediante la IA.
 - [Consultas SQL de preparación](../../db/prueba_09_preparacion_mvp.sql).
 - [Bitácora de seguridad del Avance 8](avance8-seguridad.md).
 
-## 9. Cierre parcial
+## 9. Cierre de coordinación
 
-La inteligencia artificial permitió apoyar
-la preparación técnica y documental del Avance 9.
+La inteligencia artificial apoyó la
+preparación técnica, la revisión de
+evidencias, la implementación de mejoras
+y la consolidación documental del Avance 9.
 
-Las comprobaciones realizadas permitieron
-recuperar el entorno de evaluación y configurar
-las cuentas necesarias para las pruebas.
+Las decisiones de priorización,
+autorización e integración permanecieron
+bajo control humano.
 
-La validación del MVP y las decisiones
-sobre sus mejoras permanecen bajo
-responsabilidad del equipo.
+Se ejecutaron las tres prioridades MUST
+y sus verificaciones correspondientes.
 
-Esta bitácora será complementada después
-de ejecutar las actividades restantes.
+La simulación de stakeholder mediante IA
+no sustituye una entrevista real.
+
+Se mantienen documentadas las limitaciones
+metodológicas y de seguridad, junto con
+las actividades pendientes de verificación
+final y publicación.
+
