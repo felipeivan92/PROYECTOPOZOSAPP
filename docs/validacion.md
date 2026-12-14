@@ -462,8 +462,30 @@ H01 corresponde a una observación técnica
 de Edgar, no a un patrón confirmado mediante
 sesiones con usuarios externos.
 
-Los hallazgos de usuarios se incorporarán
-cuando sus evidencias estén disponibles.
+### Hallazgos reportados durante la validación con usuarios
+
+| ID | Qué falla | Frecuencia reportada | Severidad | Referencia temporal aproximada |
+| --- | --- | --- | --- | --- |
+| HUVAL01 | Confusión ante el bloqueo de eventos sin respaldo | 5/5 | Alta en comprensión operativa | 04:30 a 09:00 |
+| HUVAL02 | Falta de orientación explícita para continuar | 4/5 | Entorpece | 07:00 a 13:00 |
+| HUVAL03 | Baja visibilidad de identidad y autoría de gestiones | 4/5 | Entorpece | 09:30 a 14:30 |
+
+Los identificadores HUVAL01 a HUVAL03
+corresponden respectivamente a H-01,
+H-02 y H-03 del informe original de Pablo.
+
+Las frecuencias y referencias temporales
+fueron reportadas por el facilitador.
+
+HUVAL01 no constituye una falla funcional
+del bloqueo, sino una dificultad de comprensión.
+
+En HUVAL03, las solicitudes explícitas de
+identificación y autoría corresponden a
+P01 y P04.
+
+Fuente: [Informe de validación con usuarios](informe_de_validacion_con_usuarios_mvp_Aquatrace.md).
+
 
 
 ### 8.2. Insights
@@ -474,10 +496,16 @@ como afirmaciones sustentadas en evidencia.
 
 | ID | Hallazgo asociado | Insight | Fundamento |
 | --- | --- | --- | --- |
-| Pendiente | Pendiente | Pendiente | Pendiente |
+| I01 | HUVAL01 y HUVAL02 | La falta de orientación ante restricciones genera confusión sobre cómo continuar. | 5/5 participantes reportados con dudas ante el bloqueo. |
+| I02 | HUVAL03 | Una identificación más visible del usuario puede fortalecer la confianza en la trazabilidad. | Observaciones de consulta y solicitudes explícitas de P01 y P04. |
+| I03 | Flujo principal | La estructura del MVP facilita el registro y la consulta de gestiones respaldadas. | 5/5 completaron las actividades según el informe. |
+| I04 | Observaciones P02 y P05 | Un mayor contexto técnico podría facilitar la toma de decisiones. | Solicitudes de parámetros de referencia y tendencias. |
 
-No se formularán conclusiones sin contar
-con los registros efectivos de las sesiones.
+Los insights se sustentan en los resultados
+reportados por el facilitador. La revisión
+independiente de las grabaciones permanece
+pendiente.
+
 
 ## 9. Priorización de mejoras
 
@@ -553,6 +581,11 @@ los permisos correspondientes.
 | M09 - Antigüedad de gestiones | SIM-S01 | Hipotético | Pendiente | COULD | Facilitar el seguimiento de pendientes |
 | M10 - Integración automática DGA y LI-COR | Ampliación de alcance | No evaluado | Pendiente | WON'T | Fuera del alcance del MVP actual |
 | M11 - Generación automática de tickets externos | Ampliación de alcance | No evaluado | Pendiente | WON'T | Fuera del alcance del MVP actual |
+| M12 - Aviso explícito ante respaldo insuficiente | HUVAL01 y HUVAL02 | Alto; 5/5 afectados según informe | Pendiente | MUST candidato | Explicar el bloqueo y orientar al usuario sin alterar la regla de negocio |
+| M13 - Identidad y autoría de gestiones | HUVAL03 | Medio | Pendiente | SHOULD | Mejorar la identificación del usuario y la consulta de gestiones propias |
+| M14 - Contexto técnico y tendencias de caudal | Retroalimentación P02 y P05 | Deseable | Pendiente | COULD | Complementar los antecedentes y umbrales existentes |
+| M15 - Registro automático sin respaldo suficiente | Retroalimentación P01 | Contrario a regla de negocio | No aplica | WON'T | Mantener la restricción de registro ante antecedentes insuficientes |
+
 
 La presente clasificación es preliminar.
 
