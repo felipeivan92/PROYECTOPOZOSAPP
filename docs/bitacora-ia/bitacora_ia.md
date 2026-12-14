@@ -335,3 +335,32 @@ Ante las observaciones previas de la profesora sobre la necesidad de evidenciar 
 ### Resultado
 
 La PoC quedó operativa y verificada en `https://proyecto-pozos-app.vercel.app`, demostrando de extremo a extremo el flujo `pantalla → backend → validación → base de datos → respuesta visible`. El caso válido (`7001`) persiste en Turso asociado a un folio único, los casos inválidos o sin respaldo (`7002`) son rechazados antes de escribir en la base, los datos son íntegramente ficticios y las decisiones humanas de diseño, seguridad y alcance quedaron trazadas en el repositorio.
+
+Uso 10 - Validación con usuarios del MVP, sistematización de hallazgos y priorización MoSCoW (Avance 9)
+
+Objetivo
+Sistematizar la tabulación de observaciones y respuestas de las cinco sesiones de validación realizadas con profesionales de Unisource Ingeniería, documentar los hallazgos agrupados en `docs/validacion.md` (anonimizando identidades) y estructurar la priorización de mejoras en el tablero MoSCoW.
+
+Prompts principales utilizados
+Se utilizaron dos instrucciones principales de apoyo para ordenar y documentar los resultados obtenidos en las pruebas:
+1. Sistematización preliminar de la tabulación de resultados y registro de incidencia técnica en P02:
+   «esta es la tabulación de los datos. Mencionar que en el caso de [Participante P02], erróneamente olvidé activar el micrófono, por ende mi voz nunca se escucha en el video, pero lo más importante son las respuestas del usuario, ya que la prueba fue la misma para todos. Podrías tener esa consideración. aparte menciona que fue a las 10:00 AM y no se pudo volver a grabar la prueba. hazme un análisis de la tabulación de datos, mencionando lo ocurrido con el usuario 02»
+2. Estructuración de reporte técnico para el repositorio:
+   «podrías documentar todo este analisis, en un archivo .md para poder subirlo a github»
+
+Qué nos respondió la IA
+- A partir de la planilla de tabulación de los 5 participantes (`P01`–`P05`), ordenó los resultados separando comportamientos observados de percepciones declaradas, redactó una nota metodológica sobre la ausencia de audio del facilitador en la sesión `P02` y agrupó los patrones recurrentes en tres hallazgos principales (`H-01` sobre fricción conceptual en el evento `7002` sin respaldo, `H-02` sobre ausencia de guía explícita ante bloqueos y `H-03` sobre visibilidad de identidad y autoría en el historial).
+- Elaboró una propuesta inicial de `docs/validacion.md` junto con una clasificación preliminar de mejoras bajo el esquema MoSCoW (`Must Have`, `Should Have`, `Could Have` y `Won't Have`).
+
+Qué aceptamos y qué corregimos (Decisiones y criterio crítico del autor)
+La IA asistió en el ordenamiento inicial de los datos, pero la planificación, la ejecución en terreno, las decisiones metodológicas y los ajustes documentales definitivos fueron realizados directamente por el autor (**Pablo Urrutia Albornoz**):
+1. Diseño y conducción operacional de las sesiones: se ejecutaron las 5 sesiones de 20 minutos de forma individual mediante **Google Meet**, asumiendo personalmente el rol de facilitador y registrador diferido sobre las grabaciones para ajustarse a la disponibilidad horaria de los participantes de Unisource Ingeniería y evitar intimidarlos durante la prueba.
+2. Criterio de validez metodológica ante incidente de audio en `P02`: al detectar que durante la sesión `P02` (realizada a las 10:00 AM) el micrófono del facilitador permaneció desactivado por error y confirmar que el participante no contaba con horario laboral para repetirla, se decidió conservar la sesión como evidencia válida, fundamentando que el guion aplicado fue idéntico al de toda la muestra y que la grabación conserva íntegras tanto la interacción en pantalla como todas las respuestas verbales del usuario.
+3. Corrección y alineación estricta de `docs/validacion.md` con la pauta ejecutada: se auditó el borrador generado por la IA y se corrigieron manualmente el canal de convocatoria (Google Meet), la estructura de roles (facilitador único) y la tabla real de ejecución de sesiones para asegurar consistencia total entre la pauta aplicada, las grabaciones y el informe versionado en GitHub.
+4. Criterio de agrupación y priorización MoSCoW: se mantuvo la regla de considerar hallazgos estructurales únicamente a los patrones repetidos en 3 o más participantes (`H-01` en 5/5, `H-02` en 4/5 y `H-03` en 4/5). Bajo este criterio, se priorizó como *Must Have* la retroalimentación explícita ante eventos sin respaldo (`7002`) y se descartó (*Won't Have*) la generación automática de tickets sin respaldo sugerida aisladamente por `P01`, preservando la regla de negocio central del sistema.
+5. Anonimización total y resguardo de confidencialidad: aunque las planillas internas de tabulación y consentimientos contenían nombres reales para control administrativo, se eliminó toda información personal identificable antes de publicar `docs/validacion.md` en GitHub, reemplazándola por los códigos `P01` a `P05` y resguardando consentimientos firmados y videos exclusivamente en Google Drive institucional.
+
+Cómo lo verificamos
+- Se contrastó fila por fila la planilla de tabulación de los cinco participantes (`P01`–`P05`) contra el contenido de `docs/validacion.md`, comprobando que cada frecuencia (`5/5`, `4/5`) y evidencia citada correspondiera fielmente a lo registrado en las sesiones.
+- Se verificó mediante lectura completa de `docs/validacion.md` y de los archivos a integrar en la rama `avance9/validacion-usuarios` que no existiera ningún nombre real de participante, correo personal, firma ni archivo de video dentro del repositorio GitHub.
+- Se comprobó la correspondencia directa entre los códigos de hallazgos (`H-01`, `H-02`, `H-03`) documentados en `docs/validacion.md` y las tarjetas creadas en el tablero MoSCoW de GitHub Projects.
