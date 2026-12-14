@@ -43,7 +43,7 @@ Se conserva la numeración de `docs/pruebas.md`, que difiere de la enumeración 
 | H01 escritorio — Supervisor | Cerrar y Anular visibles junto al comentario extenso, dentro de la tabla. | Satisfactorio visual | REG01_H01_01 |
 | P09-13: cierre | La gestión pasa de Registrada a Cerrada; se conserva folio abreviado, evento, decisión y comentario. Permanece disponible Anular. | Satisfactorio | REG01_P09-13_01 |
 | P09-15: anulación | La gestión pasa a Anulada, muestra motivo y ya no ofrece Cerrar ni Anular. SQL confirma el estado y la integridad final. | Satisfactorio | REG01_P09-15_01; SQL |
-| P09-15: intento de reapertura | Se entregó un script PATCH sobre el mismo folio para esperar HTTP 409 y comprobar que el registro permanezca idéntico. Edgar informa que guardó la captura final; no se inspeccionó su resultado al redactar este informe. | Pendiente de cotejo de evidencia (409, Sin_cambios=true, OK) | REG01_P09-15_02 |
+| P09-15: intento de reapertura | HTTP 409 obtenido; la consola reporta Sin_cambios=true y OK. Evidencia gráfica cotejada durante la revisión de coordinación. | Satisfactorio | REG01_P09-15_02 |
 | P09-16: presentación móvil | La gestión anulada se presenta en tarjeta; comentario ajustado, estado, motivo y botón Ver evento visibles. | Satisfactorio en alcance visual | REG01_P09-16_01 |
 | Permisos por rol | Analista sin controles Cerrar/Anular; Supervisor con controles según estado. Se confirma rol actualizador Supervisor en SQL. | Satisfactorio visual y respaldo automatizado; matriz API no repetida íntegramente | REG01_P09-12_03, REG01_H01_01, REG01_P09-13_01, REG01_P09-15_01; Actions #52 |
 
@@ -79,12 +79,14 @@ Conservar las extensiones reales de los archivos (PNG, JPEG o WEBP), sin necesid
 | REG01_P09-13_01 | Estado Cerrada |
 | REG01_P09-15_01 | Estado Anulada y motivo |
 | REG01_P09-16_01 | Tarjeta de gestión en teléfono |
-| REG01_P09-15_02 | Resultado de intento de reapertura; captura informada por Edgar, pendiente de revisión visual |
+| REG01_P09-15_02 | Rechazo de reapertura verificado: HTTP 409, Sin_cambios=true y OK |
 
-Siete capturas fueron revisadas durante la conversación. La octava fue informada como guardada, pero no se ha inspeccionado aún. No incluir credenciales, cookies, tokens ni datos identificables de participantes.
+
+Las ocho capturas fueron revisadas. La última evidencia confirma el rechazo de reapertura mediante HTTP 409 y muestra el resultado Sin_cambios=true y OK en la consola.
 
 ## 6. Conclusión y límites
 
-La corrección H01 se observa satisfactoria en escritorio y teléfono para el registro de prueba: texto completo ajustado, controles de Supervisor visibles cuando corresponden, cierre y anulación realizados. La base de datos conserva íntegramente el comentario de 300 caracteres después de las transiciones. Se recomienda al equipo revisar la última evidencia de rechazo de reapertura antes de cerrar esta comprobación y decidir la aceptación formal del hallazgo.
+La corrección H01 resulta satisfactoria dentro del alcance de la regresión dirigida. Se verificó la presentación en escritorio y teléfono, la integridad del comentario de 300 caracteres, la visibilidad de los controles según el rol, el cierre, la anulación y el rechazo de reapertura mediante HTTP 409. La aceptación definitiva de la mejora queda sujeta al acuerdo del equipo.
+
 
 La prueba móvil es una comprobación de presentación, no una nueva prueba de humo completa con cuenta recién creada. No se repitieron todas las combinaciones de permisos por API, no se verificó lector de pantalla ni navegación completa por teclado, ni se ejecutaron nuevamente los 25 casos manuales. Las 68 pruebas automatizadas complementan, pero no reemplazan, estas verificaciones. No se acredita un zoom medido instrumentalmente. No se verificó por auditoría global la ausencia de cambios de terceros; las operaciones de esta ronda se limitaron al nuevo folio indicado. El PR #40 no debe fusionarse ni el Issue #39 cerrarse por esta entrega sin decisión del equipo.
