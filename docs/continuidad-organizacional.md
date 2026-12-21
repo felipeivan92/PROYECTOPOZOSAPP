@@ -153,7 +153,7 @@ No publicar métricas como resultados reales hasta ejecutar el piloto y recopila
 |---|---|---|
 | MVP disponible | URL y verificación de despliegue. | Disponible según cierre Avance 9. |
 | Pruebas técnicas | Resultados automatizados y manuales. | Reportados en README de cierre. |
-| Manual de uso | Guía revisada por usuario no desarrollador. | En preparación con este entregable. |
+| Manual de uso | Guía revisada por usuario no desarrollador. | Revisión realizada el 20/12/2026, según evidencia [A10-10](evidencias/AVANCE%2010/README.md). Se incorporó un glosario a partir de las observaciones reportadas. |
 | Responsable operacional | Designación formal. | Pendiente. |
 | Responsable TI | Designación y canal de soporte. | Pendiente. |
 | Autorización de datos | Aprobación formal y clasificación. | Pendiente. |
