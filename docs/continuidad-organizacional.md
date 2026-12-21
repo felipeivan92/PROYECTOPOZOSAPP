@@ -254,6 +254,19 @@ Esta estimación no representa un gasto actual del equipo ni un compromiso finan
 | Publicación defectuosa | Con autorización, volver al despliegue anterior en Vercel y corregir mediante Pull Request. |
 | Pérdida de datos | Restaurar en entorno aislado, verificar y recién entonces decidir el reemplazo. |
 
+### Paquete de traspaso
+
+| Componente | Estado actual | Acción pendiente |
+|---|---|---|
+| Titularidad de cuentas | Servicios habilitados para el proyecto académico. | Definir titularidad institucional y responsables permanentes. |
+| Repositorio | Código, documentación, pruebas y evidencias centralizados en GitHub. | Revisar permisos y formalizar un eventual traspaso. |
+| Credenciales | Procedimientos de seguridad y rotación documentados. | Verificar vigencia de accesos y revocar los que ya no correspondan. |
+| Decisiones de arquitectura | Arquitectura, limitaciones y deuda técnica documentadas. | Mantener actualizados los antecedentes ante futuras modificaciones. |
+
+El paquete documental permite preparar la transferencia del proyecto a otro equipo. No implica que la titularidad de los servicios o las responsabilidades organizacionales hayan sido transferidas formalmente.
+
+La entrega de accesos deberá realizarse mediante canales seguros y autorizados, sin publicar credenciales en el repositorio.
+
 ## 10. Riesgos
 
 | Riesgo | Tratamiento propuesto |
