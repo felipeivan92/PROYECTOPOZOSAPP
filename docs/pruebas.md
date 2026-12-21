@@ -1,9 +1,9 @@
 # Plan de pruebas del MVP · Aqua Trace
 
-**Proyecto:** Aqua Trace  
-**Equipo:** 7  
-**Avance:** 9  
-**Fecha de preparación:** 12 de diciembre de 2026  
+**Proyecto:** Aqua Trace\
+**Equipo:** 7\
+**Avance:** 9\
+**Fecha de preparación:** 12 de diciembre de 2026\
 **Estado:** Primera ejecución documentada (12–13 de diciembre de 2026); limitaciones y decisiones de cierre pendientes.
 
 ## 1. Objetivo
@@ -213,7 +213,7 @@ Evidencias: [índice](evidencias/AVANCE%209/PRUEBAS%20MVP/README.md), [resultado
 - [Historias de usuario del Avance 4](historias.md)
 - [Diseño de prueba de usuarios](prueba-usuarios.md)
 - [Pauta de validación](pauta-validacion.md)
-- [Arquitectura de la prueba de concepto](arquitectura.md)
+- [Arquitectura de la prueba de concepto](arquitectura-poc-avance7.md)
 - [Robustecimiento funcional](robustecimiento.md)
 - [Seguridad y permisos](permisos.md)
 - [Validación de producción del Avance 8](validacion_produccion.md)
@@ -351,7 +351,7 @@ y aceptada dentro de su alcance, sin constituir
 una aprobación definitiva del MVP ni una
 autorización de publicación en producción.
 
- 
+
 ## 14. Comprobación complementaria de seguridad
 
 **Fecha:** 13 de diciembre de 2026.
