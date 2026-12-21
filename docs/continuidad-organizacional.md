@@ -52,6 +52,20 @@ La simulación de stakeholder mediante IA está documentada como ejercicio compl
 | Equipo desarrollador | Transferencia de conocimiento. | Entregar documentación y resolver observaciones. |
 
 Los cargos describen funciones necesarias, no personas que hayan aceptado asumirlas.
+### Clasificación de actores según poder e interés
+
+| Actor | Poder | Interés | Estrategia de involucramiento |
+|---|---|---|---|
+| Patrocinador o jefatura | Alto | Alto | Gestionar de cerca y acordar recursos. |
+| Responsable del proceso | Alto | Alto | Involucrar en decisiones y validaciones. |
+| Analista | Bajo | Alto | Mantener informado y recoger retroalimentación. |
+| Supervisor | Alto | Alto | Involucrar en la validación del flujo. |
+| Responsable de datos | Alto | Alto | Acordar permisos y condiciones de uso. |
+| Soporte TI | Alto | Alto | Coordinar mantenimiento, seguridad y disponibilidad. |
+| Equipo desarrollador | Bajo | Alto | Facilitar la transferencia de conocimiento. |
+
+La clasificación corresponde a una estimación del equipo para una eventual implementación organizacional. Debe validarse con los actores reales antes de iniciar un piloto.
+
 
 ## 4. Matriz RACI propuesta
 
