@@ -13,7 +13,7 @@ Esta carpeta está destinada a capturas y registros que acrediten documentación
 | A10-07 | Supervisor | Acciones Cerrar y Anular según estado. | [Capturada](A10_07_supervisor.jpg): 21/12/2026, producción, rol Supervisor, evento 7001, folio b37ce869. Acciones Cerrar y Anular visibles, sin ejecutarlas. |
 | A10-08 | Gestión anulada | Motivo y estado, sin datos personales. | [Capturada](A10_08_gestion_anulada.jpg): 20/12/2026, producción, rol Analista, anulaciones previas con su motivo. |
 | A10-09 | README | Portada con enlaces a documentos del Avance 10. | [Capturada](A10_09_readme_documentacion.jpg): 20/12/2026, GitHub, rama `avance10/documentacion-continuidad`. |
-| A10-10 | Transferencia | Persona distinta del desarrollador siguiendo la guía. | Pendiente |
+| A10-10 | Transferencia | Persona distinta del desarrollador siguiendo la guía. | [Capturada](A10_10_transferencia.jpg): 20/12/2026. Según el reporte de la prueba, la participante completó las actividades siguiendo la guía de manera prácticamente autónoma, con dudas sobre algunos conceptos técnicos. Se propone incorporar un glosario para facilitar la comprensión. |
 
 Las capturas del Avance 9 usadas en la [guía de uso](../../guia-uso.md) son antecedentes reales, pero **no** cuentan como evidencia del Avance 10.
 
