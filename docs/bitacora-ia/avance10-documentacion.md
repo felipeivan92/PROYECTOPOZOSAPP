@@ -25,3 +25,27 @@ Resume solo el trabajo hecho en esta sesión con Claude. Las instrucciones son r
 ## Incidencia
 
 Durante la sesión se compartió en el chat la contraseña de una cuenta de prueba. No se publicó en el repositorio. Se recomendó cambiarla; el cambio no está confirmado.
+## Actualización de cierre — 21/12/2026
+
+**Herramienta:** ChatGPT (OpenAI).
+
+**Responsable de la continuación:** Felipe Hernández.
+
+| Actividad | Apoyo de IA | Decisión y verificación humana |
+|---|---|---|
+| Revisión de entregables | Contraste de la documentación con las presentaciones de las clases 8.1 y 9.1/9.2. | Se mantienen los requisitos acreditados y se explicitan los pendientes. |
+| Mejoras documentales | Propuesta de glosario, mapa de actores, costos referenciales y paquete de traspaso. | Felipe incorporó los cambios mediante commits en GitHub. |
+| Transferencia documental | Actualización de los registros asociados a A10-10. | Se conserva el resultado reportado y se declara pendiente la reevaluación del glosario. |
+| Seguridad | Orientación para rotar la contraseña U01 mediante la API administrativa de Supabase. | Felipe autorizó y ejecutó el cambio, verificando el acceso con la nueva contraseña. |
+| Verificación de sesiones | Consulta de solo lectura en Supabase. | Se verificaron cero sesiones registradas y cero refresh tokens no revocados para U01. |
+| Preparación del cierre | Revisión de archivos, enlaces relativos, comprobaciones automáticas y descripción del PR #46. | Felipe actualizó la descripción. El merge queda sujeto a autorización expresa. |
+
+### Resolución de la incidencia de seguridad
+
+La rotación de la contraseña de U01 fue completada el 21/12/2026. Se verificó el inicio de sesión con la nueva contraseña y la ausencia de sesiones registradas y refresh tokens no revocados.
+
+No se incluyen credenciales en esta bitácora. Los tokens de acceso previamente emitidos podrían conservar validez hasta su expiración.
+
+Por decisión de Felipe, se mantiene la gestión ficticia del evento 7001 y la distribución propuesta de responsabilidades.
+
+La revisión de esta bitácora por el equipo completo permanece pendiente.
