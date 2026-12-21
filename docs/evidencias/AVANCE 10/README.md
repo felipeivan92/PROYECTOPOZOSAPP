@@ -1,0 +1,33 @@
+# Evidencias del Avance 10 · Aqua Trace
+
+Esta carpeta está destinada a capturas y registros que acrediten documentación y transferencia de conocimiento. No se incluyen capturas simuladas: deben obtenerse desde el entorno real autorizado.
+
+| ID | Evidencia | Qué debe mostrar | Estado |
+|---|---|---|---|
+| A10-01 | Inicio de sesión | Pantalla de acceso sin correo personal visible. | Pendiente |
+| A10-02 | Eventos priorizados | Tabla con prioridades y eventos ficticios. | Pendiente |
+| A10-03 | Detalle del evento | Código de obra, fecha, anomalía, valor, límite y comparación ficticia DGA/LI-COR. | Pendiente |
+| A10-04 | Bloqueo de respaldo | Aviso y formulario bloqueado para 7002 o 7005. | Pendiente |
+| A10-05 | Registro Analista | Formulario ficticio y confirmación de folio. | Pendiente |
+| A10-06 | Trazabilidad | Evento relacionado con gestión y estado. | Pendiente |
+| A10-07 | Supervisor | Acciones Cerrar y Anular según estado. | Pendiente |
+| A10-08 | Gestión anulada | Motivo y estado, sin datos personales. | Pendiente |
+| A10-09 | README | Portada con enlaces a documentos del Avance 10. | Pendiente |
+| A10-10 | Transferencia | Persona distinta del desarrollador siguiendo la guía. | Pendiente |
+
+Las capturas del Avance 9 usadas en la [guía de uso](../../guia-uso.md) son antecedentes reales, pero **no** cuentan como evidencia del Avance 10.
+
+## Reglas
+- Utilizar cuentas de prueba y datos ficticios.
+- No mostrar contraseñas, tokens, cookies, claves, correos personales ni información operacional real.
+- No publicar grabaciones privadas ni consentimientos.
+- Nombrar archivos `A10_01_...png`, `A10_02_...png`, etc.
+- Indicar fecha, entorno (Preview/Producción), rol y descripción.
+- No declarar una captura existente hasta incorporarla y revisarla.
+
+## Referencias
+- [Guía de uso](../../guia-uso.md)
+- [Guía técnica](../../guia-tecnica.md)
+- [Arquitectura](../../arquitectura.md)
+- [Continuidad organizacional](../../continuidad-organizacional.md)
+- [Roadmap](../../roadmap.md)
