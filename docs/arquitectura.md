@@ -1,80 +1,124 @@
-# Arquitectura y PoC de Aqua Trace
+# Arquitectura actual de Aqua Trace
 
-Equipo 7 · Ingeniería Digital en Acción · USACH
+**Equipo:** 7 · Ingeniería Digital en Acción · USACH\
+**Versión:** MVP integrado del Avance 9\
+**Producción:** https://proyecto-pozos-app.vercel.app\
+**Revisión documental:** 20 de diciembre de 2026
 
-## Diagrama de componentes
+> Este documento describe la arquitectura integrada basada en Vercel y Supabase. La PoC del Avance 7, basada en Turso/SQLite, se conserva en [`arquitectura-poc-avance7.md`](arquitectura-poc-avance7.md).
+
+## 1. Vista general
+
+Aqua Trace permite consultar eventos ficticios de monitoreo, revisar antecedentes y registrar o supervisar gestiones. La decisión operacional permanece en manos del usuario.
 
 ```mermaid
 flowchart TD
-  A["Analista"]
-  V["Vercel · publicación desde main"]
-  F["Frontend · detalle y formulario"]
-  B["Backend · registrar gestión"]
-  D[("Turso · eventos y gestiones")]
-  A -->|"Abre la URL HTTPS"| V
-  V -->|"Sirve HTML, CSS y JavaScript"| F
-  V -->|"Ejecuta la función"| B
-  A -->|"Revisa y completa los campos"| F
-  F -->|"POST /api/gestion"| B
-  B -->|"SQL parametrizado por HTTPS"| D
-  D -->|"Devuelve el registro guardado"| B
-  B -->|"Devuelve folio o mensaje de error"| F
-  F -->|"Muestra el resultado"| A
+    U[Analista o Supervisor] --> B[Navegador]
+    B -->|HTTPS| V[Vercel]
+    V --> UI[Interfaz HTML CSS JavaScript]
+    B -->|"/api/auth y /api/panel"| API[Funciones API Node.js]
+    B -->|"/api/eventos y /api/gestion"| API
+    API --> AUTH[Supabase Auth]
+    API -->|JWT del usuario y clave publicable| DB[(Supabase PostgreSQL)]
+    DB --> RLS[Políticas RLS y restricciones]
+    RLS --> API
+    API --> B
 ```
 
-| Pieza | Qué hace en Aqua Trace | Con qué está hecha | Con quién se comunica |
-|---|---|---|---|
-| Frontend | Muestra dos eventos ficticios y su respaldo. Recoge la acción realizada, el resultado de la revisión y el comentario. Presenta el folio o el error. | HTML, CSS y JavaScript en `src/public/`. | Analista, Vercel y backend. |
-| Backend | Comprueba que la acción y el resultado sean compatibles y que el comentario sea válido. Permite guardar solo en un evento con respaldo suficiente y devuelve el registro por su folio. | Función HTTP de Node.js 24. La lógica está en `src/gestion.mjs` y el punto de entrada para Vercel en `api/gestion.mjs`. | Frontend y base de datos. |
-| Datos y servicio externo | Guarda el historial de gestiones con una referencia al evento. Mantiene la condición de respaldo de cada evento de ejemplo. | Turso (SQLite administrado) en Vercel y un archivo SQLite en local. Esquema y ejemplos en `src/datos.sql`. | Backend mediante SQL parametrizado. |
-| Publicación | Sirve el formulario por HTTPS y ejecuta la función de registro. | Vercel vinculado a la rama de producción `main`. Configuración en `vercel.json`. | GitHub, navegador y función de registro. |
+## 2. Componentes
 
-Si Turso no responde, la pantalla avisa que el guardado no pudo confirmarse y conserva los datos en el formulario. El analista puede reintentar con el mismo folio mientras mantenga el envío en ese formulario. Si la base ya había guardado la primera solicitud, el backend devuelve el mismo registro y evita duplicarlo.
+| Componente | Responsabilidad | Archivos |
+|---|---|---|
+| Interfaz pública | Inicio de sesión y recursos estáticos. | `src/public/login.html`, `login.js`, `estilo.css` |
+| Panel privado | Eventos, detalle, formulario e historial. | `src/private/panel.html`, `src/public/app.js`, `eventos-ui.js` |
+| Autenticación | Iniciar, verificar y cerrar sesiones. | `api/auth.mjs`, `src/auth.mjs` |
+| Sesión | Cookie y validación de origen. | `src/sesion.mjs` |
+| Autorización | Identidad, perfil activo y rol. | `src/autorizacion.mjs` |
+| API eventos | Consulta y orden por prioridad. | `api/eventos.mjs`, `src/eventos-rest.mjs` |
+| API gestiones | Registro, consulta, resumen, cierre y anulación. | `api/gestion.mjs`, `src/gestion-rest.mjs`, `src/gestion.mjs` |
+| Persistencia | Perfiles, eventos y gestiones. | Supabase PostgreSQL; SQL `db/001`, `002`, `003` |
+| Publicación | Archivos y funciones serverless. | `vercel.json` |
+| Pruebas | Pruebas Node.js. | `src/*.test.mjs`, `npm test` |
 
-## Camino delgado
+## 3. Autenticación y acceso
+1. El usuario envía credenciales a `POST /api/auth`.
+2. El backend autentica mediante Supabase Auth.
+3. El servidor establece la cookie `__Host-aqua_session`.
+4. La cookie usa `Path=/`, `HttpOnly`, `Secure` y `SameSite=Lax`; la duración se limita a 3.600 segundos.
+5. `api/panel.mjs` y las API protegidas utilizan `src/autorizacion.mjs`.
+6. Se verifica token, identidad, perfil único, activo y rol operativo.
+7. Si la autorización falla, el servidor no entrega el panel ni los datos protegidos.
 
-**Acción.** Registrar una gestión sobre una anomalía con respaldo suficiente y mostrar el folio asociado al evento. Corresponde a HU-03 y verifica el vínculo de trazabilidad descrito en HU-04.
+## 4. Endpoints principales
 
-**Supuesto técnico.** La decisión tomada después de revisar los antecedentes debe quedar asociada al evento correcto. Si el sistema admite una gestión sin respaldo o pierde la relación con el evento, el siguiente turno no puede reconstruir lo ocurrido a partir del registro. Por eso la comprobación se hace en el servidor al momento de guardar.
+| Método | Ruta | Función |
+|---|---|---|
+| GET | `/api/auth` | Verificar sesión actual. |
+| POST | `/api/auth` | Iniciar o cerrar sesión según la acción. |
+| GET | `/api/panel` | Entregar panel privado si hay autorización. |
+| GET | `/api/eventos` | Consultar eventos; admite `id_evento`. |
+| GET | `/api/gestion` | Consultar gestiones o resumen. |
+| POST | `/api/gestion` | Registrar gestión. |
+| PATCH | `/api/gestion` | Cambiar estado de gestión. |
 
-**Alcance.** Se usan dos eventos ficticios y la comparación de lecturas se presenta como evidencia precargada. Quedan para etapas siguientes la detección automática, la lectura de fuentes reales, la carga de archivos, el inicio de sesión, la emisión de tickets, el cambio de estado en la base y el tablero. «Ticket requerido» puede quedar registrado como decisión del analista para una etapa posterior.
+`vercel.json` reescribe `/`, `/panel` e `/index.html` hacia `/api/panel`.
 
-**Respuesta ante errores.** Para un comentario vacío se muestra «Escribe por qué tomaste esta decisión» debajo del campo. Para el evento 7002 se muestra el estado «Pendiente» y el mensaje «Se requieren antecedentes adicionales para continuar». Una petición directa con ese evento también se rechaza en el backend.
+## 5. Modelo de datos
 
-## Evidencia
-
-| Prueba | Resultado observado en local |
+| Entidad | Propósito |
 |---|---|
-| Enviar acción, resultado y comentario válidos para el evento 7001 | HTTP 201. El backend devuelve un folio vinculado al evento. Al reabrir el archivo SQLite se recupera el mismo registro. |
-| Enviar solo espacios como comentario | HTTP 422. El backend devuelve el mensaje asociado al campo. No se crea un registro. |
-| Enviar directamente una solicitud válida para el evento 7002 | HTTP 409. Se requieren antecedentes adicionales. No se crea un registro. |
-| Repetir el mismo folio con los mismos datos | HTTP 200. Devuelve el registro original y la base conserva una sola fila para ese folio. |
-| Simular un fallo de conexión con la base | HTTP 503. Se puede reintentar y el servidor devuelve un mensaje sin confirmar el guardado. |
+| `perfil` | Relaciona usuario Supabase Auth con nombre, rol y estado activo. |
+| `evento` | Conserva antecedentes del evento de monitoreo. |
+| `gestion` | Registra decisión, comentario, estado y auditoría. |
 
-Ejecutar `npm test` para repetir las pruebas. Para la comprobación en el despliegue, se puede enviar el caso de respaldo insuficiente desde la consola del navegador abierto en la URL de la PoC:
+La gestión mantiene `folio`, `id_evento`, `id_usuario`, `fecha_hora`, `estado`, `fecha_actualizacion`, `actualizado_por` y `motivo_anulacion`. No se concede eliminación física desde la aplicación.
 
-```js
-const respuesta = await fetch('/api/gestion', {
-  method: 'POST',
-  headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({
-    folio: crypto.randomUUID(),
-    id_evento: 7002,
-    accion: 'Validar evento',
-    resultado: 'Sin ticket',
-    comentario: 'Prueba con un evento ficticio'
-  })
-});
-console.log(respuesta.status, await respuesta.json());
-```
+## 6. Roles
 
-Para comprobar el caso exitoso en la base, copia el folio de pantalla y consulta `SELECT * FROM gestion WHERE folio = 'FOLIO_COPIADO';` en la consola SQL de la base de prueba.
+| Operación | Analista | Supervisor | Administrador |
+|---|---:|---:|---:|
+| Consultar eventos | Sí | Sí | No |
+| Registrar gestión respaldada | Sí | No | No |
+| Consultar gestiones propias | Sí | Sí | No |
+| Consultar todas las gestiones | No | Sí | No |
+| Cerrar gestión | No | Sí | No |
+| Anular con motivo | No | Sí | No |
 
-**Dirección pública y video.** 
-Dirección pública: https://proyecto-pozos-app.vercel.app
+La autorización se aplica en servidor y se refuerza en PostgreSQL mediante RLS, permisos mínimos, restricciones y trigger de transiciones.
 
-La PoC fue probada en producción con el evento 7001, obteniendo un folio asociado al registro guardado en Turso. También se verificó el rechazo por comentario vacío y el bloqueo del evento 7002 por respaldo insuficiente.
+## 7. Estados y trazabilidad
 
-Video: https://drive.google.com/file/d/18-KrztY35g75AMe-iVTkiagLQ9COtO_B/view
+Transiciones permitidas:
+- `Registrada → Cerrada`
+- `Registrada → Anulada`
+- `Cerrada → Anulada`
 
+La anulación exige motivo no vacío de hasta 300 caracteres, conserva el registro y no permite reapertura desde la aplicación.
 
+## 8. Datos ficticios
+La migración `db/003_eventos_mvp.sql` agrega antecedentes y prioridades a los eventos 7001–7005. Son escenarios demostrativos, no mediciones reales ni validación de umbrales operacionales.
+
+| Evento | Prioridad | Respaldo |
+|---|---|---|
+| 7001 | Alta | Suficiente |
+| 7002 | Alta | Insuficiente |
+| 7003 | Media | Suficiente |
+| 7004 | Baja | Suficiente |
+| 7005 | Media | Insuficiente |
+
+## 9. Seguridad
+- Supabase Auth verifica identidad.
+- La cookie protege el token de sesión.
+- El backend verifica perfil y rol.
+- Las API validan cada operación.
+- PostgreSQL aplica RLS, restricciones y auditoría.
+- No se concede `DELETE` sobre tablas operativas.
+- No se deben publicar claves, tokens ni contraseñas.
+
+## 10. Publicación
+Vercel utiliza `src/public` como directorio de salida y ejecuta las funciones de `api/`. Dominio documentado: https://proyecto-pozos-app.vercel.app. La rama de producción indicada en el README es `main`.
+
+## 11. Límites del MVP
+No hay importación CSV/Excel, conexión directa a DGA o LI-COR, detección automática sobre telemetría real, emisión de tickets externos, paginación del historial ni administración operativa de usuarios Administrador.
+
+La PoC del Avance 7 utilizaba Turso/SQLite y `src/local.mjs`; esa ruta es histórica y no reproduce el flujo integrado actual.
