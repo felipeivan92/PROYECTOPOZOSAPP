@@ -212,7 +212,31 @@ La existencia de proyectos Vercel/Supabase no implica acuerdo de soporte, presup
 | Soporte a usuarios | Sin canal formal. | Responsable, horario y canal. |
 | Mantenimiento | Equipo académico. | Horas y responsable después de la asignatura. |
 
-No se han cotizado montos; no se presenta presupuesto.
+### Estimación de costos de continuidad
+
+Se propone un escenario referencial para mantener Aqua Trace durante un eventual piloto de alcance reducido.
+
+| Concepto | Base de cálculo | Costo mensual CLP |
+|---|---|---:|
+| Hosting Vercel | Supuesto de USD 20 mensuales | $19.000 |
+| Supabase | Supuesto de USD 25 mensuales | $23.750 |
+| Dominio propio opcional | Provisión equivalente a USD 2 mensuales | $1.900 |
+| Mantenimiento y soporte técnico | 5 horas mensuales a $25.000 por hora | $125.000 |
+| Reserva para contingencias | Provisión mensual | $20.000 |
+| **Total mensual estimado** | | **$189.650** |
+| **Total anual estimado** | 12 meses | **$2.275.800** |
+
+Supuestos y consideraciones:
+
+- Tipo de cambio referencial: $950 CLP por USD.
+- Los valores son supuestos presupuestarios, no cotizaciones comerciales verificadas.
+- Las horas de mantenimiento consideran revisión de servicios, accesos, respaldos, dependencias e incidencias menores.
+- El dominio propio es opcional.
+- No se incluyen impuestos, integraciones externas, desarrollo de nuevas funcionalidades ni consumos adicionales.
+- El costo definitivo depende del volumen de uso, los planes contratados y las condiciones del piloto.
+- La organización patrocinadora deberá aprobar el presupuesto y designar al responsable de su administración.
+
+Esta estimación no representa un gasto actual del equipo ni un compromiso financiero de Codelco o Unisource.
 
 ### Seguridad y privacidad
 - Solo datos ficticios hasta contar con autorización formal.
