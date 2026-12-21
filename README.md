@@ -1,5 +1,54 @@
+# Aqua Trace · Apoyo al monitoreo y trazabilidad de pozos
 
-# Sistema de apoyo al monitoreo y trazabilidad de pozos - Equipo 7
+Equipo 7 · Ingeniería Digital en Acción (vespertino) · USACH · Profesora: Andrea Arredondo Navarrete
+
+**Aplicación:** https://proyecto-pozos-app.vercel.app
+
+## Problema que resuelve
+Revisar a mano las lecturas de muchos pozos hace que una anomalía pueda detectarse tarde y que se pierda el rastro de qué se decidió y con qué respaldo. Aqua Trace ordena los eventos por prioridad, muestra sus antecedentes y deja cada decisión asociada a su evento, autor y fecha.
+
+## Funcionalidades implementadas
+- Inicio y cierre de sesión, con roles Analista y Supervisor.
+- Eventos priorizados, con filtro y detalle de antecedentes (incluye lecturas DGA y LI-COR ficticias).
+- Registro de gestiones con folio; bloqueo cuando el respaldo es insuficiente.
+- Trazabilidad por evento, cierre y anulación justificada.
+
+## Estado actual del MVP
+Publicado en producción al cierre del Avance 9 (PR #45), con 68/68 pruebas automatizadas y 6/6 comprobaciones manuales reportadas. Usa **solo datos ficticios** y no está autorizado para operación real.
+
+## Tecnologías
+HTML, CSS y JavaScript · Node.js 24 · Vercel Functions · Supabase Auth · PostgreSQL con RLS.
+
+## Cómo comenzar
+1. Abrir la aplicación e iniciar sesión con una cuenta de evaluación (se entregan por separado).
+2. Seguir la [guía de uso](docs/guia-uso.md).
+3. Para instalar o mantener el proyecto, seguir la [guía técnica](docs/guia-tecnica.md).
+
+## Documentación del Avance 10
+- [Guía de uso](docs/guia-uso.md)
+- [Guía técnica y de mantenimiento](docs/guia-tecnica.md)
+- [Arquitectura actual](docs/arquitectura.md)
+- [Arquitectura histórica del Avance 7](docs/arquitectura-poc-avance7.md)
+- [Roadmap de continuidad](docs/roadmap.md)
+- [Continuidad organizacional, adopción y piloto](docs/continuidad-organizacional.md)
+- [Cierre de la validación del Avance 9](docs/validacion-cierre-avance9.md)
+- [Evidencias del Avance 10](docs/evidencias/AVANCE%2010/README.md)
+
+## Mantenimiento
+No hay un responsable permanente designado. Existe una [propuesta para la etapa académica](docs/continuidad-organizacional.md), pendiente de ratificación.
+
+## Limitaciones actuales
+- Sin entrevista real con stakeholder; la simulación con IA no es validación organizacional.
+- Tiempos individuales y puntajes SUS pendientes de confirmación.
+- M03 permanece como riesgo residual de seguridad.
+- Sin conexión a DGA o LI-COR, importación de CSV/Excel ni tickets externos.
+- `npm run dev` ejecuta la arquitectura histórica SQLite, no el MVP integrado.
+
+---
+
+# Historial del proyecto por avance
+
+Las secciones siguientes conservan la documentación de cada avance y describen el estado de su momento.
 
 ## Qué es la solución
 
@@ -131,6 +180,7 @@ Archivos de implementación:
 
 - [Esquema inicial](db/001_esquema_inicial.sql)
 - [Seguridad y validaciones](db/002_seguridad_y_validaciones.sql)
+- [Eventos del MVP (Avance 9)](db/003_eventos_mvp.sql)
 
 Estos archivos están destinados a configurar un entorno nuevo. No deben ejecutarse nuevamente sobre una base existente sin revisar previamente su configuración.
 
@@ -286,7 +336,7 @@ El proyecto cuenta con los siguientes avances:
 - Resumen operativo y campos de auditoría.
 - Pruebas automatizadas.
 - Verificaciones reales de integración.
-  
+\
 El Avance 8 se concentró en el objeto GESTION y sus tablas asociadas. El Avance 9 amplía este alcance hacia la validación del flujo principal definido en las cuatro historias de usuario del Avance 4.
 
 El desarrollo integrado fue verificado en Vercel Preview y Supabase.
@@ -335,7 +385,7 @@ Equipo N° 7:
 
 ## Avance 7 · Arquitectura y prueba de concepto
 
-- [Diagrama de componentes, camino delgado y casos de prueba](docs/arquitectura.md)
+- [Diagrama de componentes, camino delgado y casos de prueba](docs/arquitectura-poc-avance7.md)
 
 - [Video de la prueba de concepto del Avance 7](https://drive.google.com/file/d/18-KrztY35g75AMe-iVTkiagLQ9COtO_B/view)
 
