@@ -4,7 +4,7 @@ Esta carpeta está destinada a capturas y registros que acrediten documentación
 
 | ID | Evidencia | Qué debe mostrar | Estado |
 |---|---|---|---|
-| A10-01 | Inicio de sesión | Pantalla de acceso sin correo personal visible. | Pendiente |
+| A10-01 | Inicio de sesión | Pantalla de acceso sin correo personal visible. | [Capturada](A10_01_inicio_sesion.jpg): 20/12/2026, producción, sin sesión. |
 | A10-02 | Eventos priorizados | Tabla con prioridades y eventos ficticios. | Pendiente |
 | A10-03 | Detalle del evento | Código de obra, fecha, anomalía, valor, límite y comparación ficticia DGA/LI-COR. | Pendiente |
 | A10-04 | Bloqueo de respaldo | Aviso y formulario bloqueado para 7002 o 7005. | Pendiente |
@@ -12,7 +12,7 @@ Esta carpeta está destinada a capturas y registros que acrediten documentación
 | A10-06 | Trazabilidad | Evento relacionado con gestión y estado. | Pendiente |
 | A10-07 | Supervisor | Acciones Cerrar y Anular según estado. | Pendiente |
 | A10-08 | Gestión anulada | Motivo y estado, sin datos personales. | Pendiente |
-| A10-09 | README | Portada con enlaces a documentos del Avance 10. | Pendiente |
+| A10-09 | README | Portada con enlaces a documentos del Avance 10. | [Capturada](A10_09_readme_documentacion.jpg): 20/12/2026, GitHub, rama `avance10/documentacion-continuidad`. |
 | A10-10 | Transferencia | Persona distinta del desarrollador siguiendo la guía. | Pendiente |
 
 Las capturas del Avance 9 usadas en la [guía de uso](../../guia-uso.md) son antecedentes reales, pero **no** cuentan como evidencia del Avance 10.
