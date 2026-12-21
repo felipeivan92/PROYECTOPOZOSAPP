@@ -156,3 +156,18 @@ El MVP no importa archivos CSV/Excel, no se conecta directamente a DGA o LI-COR,
 
 ## 14. Evidencias
 Las capturas anteriores pertenecen al Avance 9. Las capturas propias del Avance 10 y su estado se registran en [`evidencias/AVANCE 10`](evidencias/AVANCE%2010/README.md).
+
+## Glosario de términos
+
+| Término | Significado |
+|---|---|
+| Evento | Situación identificada en los datos de monitoreo de un pozo que requiere revisión. |
+| Anomalía | Lectura o condición que se aparta del comportamiento esperado. |
+| Respaldo | Antecedentes disponibles para revisar un evento y justificar una decisión. |
+| Gestión | Registro de la acción y decisión tomada por el Analista. |
+| Folio | Identificador único de una gestión registrada. |
+| Trazabilidad | Historial que permite conocer qué se hizo, cuándo y quién lo realizó. |
+| Ticket | Registro formal de una situación que requiere atención o seguimiento. El MVP no genera tickets externos. |
+| Anulación | Invalidación justificada de una gestión, conservando su registro original. |
+| DGA | Dirección General de Aguas. |
+| LI-COR | Referencia a una fuente de antecedentes de monitoreo representada mediante datos ficticios en el MVP. |
